@@ -1026,50 +1026,8 @@ button.gq-sel:hover{box-shadow:0 2px 10px rgba(20,90,180,0.28);}
 #moduleLeader .chartlg .lg-note .bi{font-size:12px}
 /* 2026-11-17 按需求：关键管理指标左右双图名称栏改顶格卡头 .chd（与「营业收入」模块名称栏同款，
    蓝渐变满铺至卡边缘由 #v-ins .chd 全局规则命中），独立标题栏 .km-chart-t 已废除 */
-/* 2026-11-16 按需求：关键管理指标左图三折线图例（线型色样与 datasets 配置一一对应） */
-#moduleLeader .chartlg.lg-lines .ll{display:inline-block;width:18px;height:0;margin-left:14px;flex:none}
-#moduleLeader .chartlg.lg-lines .ll:first-child{margin-left:0}
-#moduleLeader .chartlg.lg-lines .ll.l1{border-top:2.5px solid #0d6ef0}
-#moduleLeader .chartlg.lg-lines .ll.l2{border-top:2.5px dashed #0f9d6e}
-#moduleLeader .chartlg.lg-lines .ll.l3{border-top:2.5px solid #f59e0b}
-/* 2026-11-17 按需求：产融板块渠道明细表格模块（替换原双列树纵深明细版式）——
-   两级表头（组表头中蓝/列头淡蓝）+综合费率独立列（rate/rate-h）、标准细线横竖网格、层级缩进、小计与合计行加左蓝条；2026-11-17 二次优化：占比移至同比后、佣金组加占比、费率出组、8 列横向收紧防溢出 */
-#moduleLeader .ins-ch-tbl{width:100%;border-collapse:collapse;font-size:12px;color:var(--ink)}
-#moduleLeader .ins-ch-tbl th,#moduleLeader .ins-ch-tbl td{padding:8px 8px;border:1px solid var(--line);text-align:right;white-space:nowrap}
-/* 2026-11-17 综合费率单独成列：表头独立（纵向合并）、单元格与佣金组间以 gsep 竖线分隔；
-   同日按需求：费率列表头并入全表统一底色规则、数值改黑体去粗见块尾黑字规则 */
-#moduleLeader .ins-ch-tbl .nm,#moduleLeader .ins-ch-tbl th.nm{text-align:left;white-space:nowrap}
-#moduleLeader .ins-ch-tbl thead th{background:linear-gradient(90deg,#eaf4ff,#dcebfb);color:#16427d;font-weight:700;text-align:center}
-#moduleLeader .ins-ch-tbl th.rate-h{background:linear-gradient(90deg,#eaf4ff,#dcebfb)} /* 2026-11-18 按需求：声明独立保留（原#ddebfa 删除），显式同款渐变 */
-#moduleLeader .ins-ch-tbl thead tr:first-child th{background:linear-gradient(90deg,#eaf4ff,#dcebfb);font-size:12.5px}
-#moduleLeader .ins-ch-tbl .gsep{border-left:1px solid #bcd9f2}
-#moduleLeader .ins-ch-tbl tbody tr:nth-child(even){background:#f7fbff}
-#moduleLeader .ins-ch-tbl td.nm{padding-left:14px}
-#moduleLeader .ins-ch-tbl tr.lv1 td.nm{padding-left:31px}
-#moduleLeader .ins-ch-tbl tr.lv2 td.nm{padding-left:48px}
-#moduleLeader .ins-ch-tbl tr.lv2.cont td.nm{padding-left:calc(48px + 3em)}  /* 2026-11-18 按需求：续行删「其中：」后文字起始对齐首条冒号后（48px+3em=3全角字宽） */
-#moduleLeader .ins-ch-tbl tr.sec td.nm{position:relative;padding-left:20px;font-weight:700}
-#moduleLeader .ins-ch-tbl tr.sec td.nm::before{content:'';position:absolute;left:8px;top:50%;transform:translateY(-50%);
-  width:3px;height:13px;border-radius:2px;background:linear-gradient(180deg,#39a1f7,#0d6ef0)}
-#moduleLeader .ins-ch-tbl tr.chd-row{font-weight:600}
-#moduleLeader .ins-ch-tbl tr.total td{border-top:2px solid #bcd9f2;font-weight:700;background:#f0f7ff}
-#moduleLeader .ins-ch-tbl td small{color:var(--dim);font-size:10px;margin-left:1px}
-#moduleLeader .ins-ch-tbl td.sh{color:#8a7248}
-#moduleLeader .ins-ch-tbl td.y i.yoy{font-style:normal;font-weight:400;font-size:11.5px}  /* 2026-11-18 按需求：累计同比列全部行不加粗（600→400） */
-/* 2026-11-17 按需求：本年累计(v)/占比(sh)/综合费率(rate) 三列数值=黑色非加粗（含 % 上标；
-   置于 tr.total/tr.chd-row 粗体规则之后压过行级继承，合计行三列同样黑体常规，合计行强调保留其深色顶边线与底色）；
-   累计同比列(td.y ▲▼红绿)不在此列、保持原样 */
-#moduleLeader .ins-ch-tbl tr.lv0 td.v,#moduleLeader .ins-ch-tbl tr.lv1 td.v,#moduleLeader .ins-ch-tbl tr.lv2 td.v,
-#moduleLeader .ins-ch-tbl tr.lv0 td.sh,#moduleLeader .ins-ch-tbl tr.lv1 td.sh,#moduleLeader .ins-ch-tbl tr.lv2 td.sh,
-#moduleLeader .ins-ch-tbl tr.lv0 td.rate,#moduleLeader .ins-ch-tbl tr.lv1 td.rate,#moduleLeader .ins-ch-tbl tr.lv2 td.rate,
-#moduleLeader .ins-ch-tbl tr.total td.v,#moduleLeader .ins-ch-tbl tr.total td.sh,#moduleLeader .ins-ch-tbl tr.total td.rate,
-#moduleLeader .ins-ch-tbl td.v,#moduleLeader .ins-ch-tbl td.sh,#moduleLeader .ins-ch-tbl td.rate{color:#000;font-weight:400}
-#moduleLeader .ins-ch-tbl td.sh small,#moduleLeader .ins-ch-tbl td.rate small{color:inherit}
-/* 2026-11-18 按需求：累计同比列(td.y)全部行不加粗——合计行 tr.total 700 行级粗体下显式压回 400 */
-#moduleLeader .ins-ch-tbl tr.total td.y,#moduleLeader .ins-ch-tbl tr.lv0 td.y,#moduleLeader .ins-ch-tbl tr.lv1 td.y,#moduleLeader .ins-ch-tbl tr.lv2 td.y,#moduleLeader .ins-ch-tbl td.y{font-weight:400}
-/* 2026-11-18 按需求：全渠道合计行数值加粗（v/sh/rate 黑体常规规则之后覆盖回粗体） */
-#moduleLeader .ins-ch-tbl tr.total.bold td.v,#moduleLeader .ins-ch-tbl tr.total.bold td.sh,#moduleLeader .ins-ch-tbl tr.total.bold td.rate{font-weight:700}
-#moduleLeader .ins-ch-tbl .bdg{margin-right:4px;font-size:11px}
+/* 2026-11-30 按需求：关键管理指标模块删除，三折线图例 .lg-lines 专属 CSS 随删（唯一使用者=该模块图例，外部零命中） */
+/* 2026-11-30 按需求：产融板块渠道明细模块删除，.ins-ch-tbl 专属 CSS 整块随删（选择器全部限定于该表，外部零命中） */
 #moduleLeader .grid{display:grid;gap:12px}
 #moduleLeader .g2{grid-template-columns:1fr 1fr}
 #moduleLeader .g3{grid-template-columns:repeat(3,1fr)}
@@ -1901,11 +1859,7 @@ button.gq-sel:hover{box-shadow:0 2px 10px rgba(20,90,180,0.28);}
 /* 同比+较年初 双小注强制一行（净资产/总资产/资产负债率三卡）：不换行，窄卡下字号收至 11px、间距 8px 保证容纳 */
 #moduleLeader .fkk-st .s-dlrow{display:flex;flex-direction:column;align-items:flex-start;gap:1px;flex-wrap:nowrap} /* 2026-11-12 按需求：两项对比字段上下分行 */
 #moduleLeader .fkk-st .s-dlrow .s-dlt{font-size:11px}
-/* 2026-11-18 按需求（附图样式）：效益与价值四卡对比行=标签靠左、涨跌值靠右缘（margin-left:auto 推送、
-   距右缘 8px 内衬=金融总览页右对齐惯例同款）；两行间隙（gap 2px）与卡片边框保留 */
-#moduleLeader #ins-fin-cards .fkk-st .s-dlrow{gap:3px}
-#moduleLeader #ins-fin-cards .fkk-st .s-dlrow .s-dlt{display:flex;align-items:baseline;width:100%;padding-right:8px;box-sizing:border-box}
-#moduleLeader #ins-fin-cards .fkk-st .s-dlrow .s-dlt em{margin-left:auto}
+/* 2026-11-27 按需求：效益与价值模块删除，#ins-fin-cards 专属三条微调 CSS 随删（选择器仅命中该容器，外部零牵连） */
 #moduleLeader .fkk-st .s-dlrow em{margin-left:1px}
 #moduleLeader .fkk-st .s-dlt em{font-style:normal;font-weight:700;font-variant-numeric:tabular-nums}
 #moduleLeader .fkk-st .s-dlt em.up{color:var(--up)}
@@ -2087,6 +2041,80 @@ button.gq-sel:hover{box-shadow:0 2px 10px rgba(20,90,180,0.28);}
   #moduleLeader #v-ins #in-prem-rows .strow b.cols3 .c-y,#moduleLeader #v-ins #in-comm-rows .strow b.cols3 .c-y{width:96px;margin-left:6px}
   #moduleLeader #v-ins #in-prem-rows .strow b.cols3 .c-p,#moduleLeader #v-ins #in-comm-rows .strow b.cols3 .c-p{width:60px;margin-left:6px}
 }
+
+/* 2026-11-30 按需求：保费规模结构三卡——专属列宽（值列去单位后 84 容 10 位数字/同比列 106 容四字标签/占比 66；
+   组总宽+最长名「其中：华润燃气业务」预算 1600 视口三卡并排无挤压）；≤1599（笔记本 100% 缩放宽档）退单列堆叠，科目全展开无截断 */
+/* 2026-12-01 参考图终版：Grid 固定六列（定列宽恒定→五字段全行/全卡同竖线）；名称列 minmax(84px,auto)+overflow:visible 永不省略号 */
+/* 2026-12-01 按需求（对齐银行基准样板条线卡机制）：名称列改按卡定宽（机构/香港 96px、产融 144px=最长名「市场燃气业务」72px 缩进+6字×12px（2026-12-01 产融阶梯缩进轮复测）），数值五列全卡同宽=92/39/50/30/66+列距5——每行独立 grid 下只有定宽才能保证同卡跨行、等宽卡跨卡五字段同一竖线（旧 minmax(auto) 按行内容取宽=线不对齐根因）。列宽按 CJK=字号、tabular 数字≈0.55×字号 保守度量收敛（较上年值去「 万元」重复后缀——卡头 tag 已注万元）。
+   2026-12-01 按需求（市场行缩进两字宽）：市场行内联缩进 22→36px（=合计行文本起点12+两汉字24，首字紧跟「构/融/港」后）；名称列 min 88→96px（36+5字×12 恰容=防省略号）；≤1440 卡距 8→5+cbd 10→8 补回 1351 档预算。
+   2026-12-01 按需求（值组右移）：名称列 minmax(X,1fr) 吸收富余 → 数值五列成组贴行右缘（仅剩 cbd 内衬+行右衬 2px 少量留白）；
+   名称起点与五列定宽/对齐全不变、字号颜色三角不动 */
+#moduleLeader #v-ins .in-struct .strow.sgrid{display:grid;grid-template-columns:minmax(96px,1fr) 92px 39px 50px 30px 66px;gap:0 5px;align-items:baseline;flex:none}
+#moduleLeader #v-ins #in-struct-corp .strow.sgrid,#moduleLeader #v-ins #in-comm-struct-corp .strow.sgrid{grid-template-columns:minmax(144px,1fr) 92px 39px 50px 30px 66px}
+#moduleLeader #v-ins .in-struct .strow.sgrid .c{min-width:0;white-space:nowrap;overflow:visible}
+#moduleLeader #v-ins .in-struct .strow.sgrid .c1{font-size:12px;overflow:hidden;text-overflow:ellipsis}  /* 兜底：物理极限外名称省略号防压叠数值（当前各档预算内不触发） */
+#moduleLeader #v-ins .in-struct .strow.sgrid .c2{text-align:right;font-size:12.5px;font-weight:800;color:#17427d;font-variant-numeric:tabular-nums}
+#moduleLeader #v-ins .in-struct .strow.sgrid .c2 small{font-size:9px;font-weight:500;color:var(--dim);margin-left:2px}
+#moduleLeader #v-ins .in-struct .strow.sgrid .c3,#moduleLeader #v-ins .in-struct .strow.sgrid .c5{font-size:9.5px;font-weight:400;color:#7a8ba6}
+#moduleLeader #v-ins .in-struct .strow.sgrid .c4{font-size:10.5px;font-weight:700;font-variant-numeric:tabular-nums}
+#moduleLeader #v-ins .in-struct .strow.sgrid .c4 i.yoy{margin-left:0}
+#moduleLeader #v-ins .in-struct .strow.sgrid .c6{font-size:10px;font-weight:700;color:var(--dim);font-variant-numeric:tabular-nums}
+#moduleLeader #v-ins .in-struct .strow.sgrid .c6.up{color:var(--up)}
+#moduleLeader #v-ins .in-struct .strow.sgrid .c6.down{color:var(--down)}
+#moduleLeader #v-ins .in-struct .strow.sgrid.stb>.c1{font-weight:700}
+/* 2026-11-30 按需求：三卡常驻同行并排（撤 1599 单列堆叠）——不等宽比例 1.1:1.45:1.05：产融卡名最长（其中：华润燃气业务+值/同比/占比 需求≈476px）分得宽列，
+   机构/香港卡需求≈339px 分窄列；1351px 视口起三卡行宽预算全满足（留 ≥3px 容差）（ cbd：机构≈340/产融≈497/香港≈340），模块内部字号/颜色/缩进零改动；
+   ≤1350（1280 档物理极限，强并排必截断）仍退单列 */
+/* 2026-12-01 按需求：三卡常驻横向并排（一行三卡），仅 ≤1350（1280 物理极限档，强并排必截断）退单列。预算（保守度量）：行需求 org/hk=96+302=398、corp=144+302=446（数值组 92+39+50+30+66+4×5=302）；卡=行+边框2+cbd(≤1440 收紧 8×2)+行右衬2 → 418/466；1362 档可用=1362−52−8(卡距 4×2)=1302=需求闭合；1366 余 4、1440 余 78、1600+ fr 富余 */
+#moduleLeader #v-ins .grid.g3.in-struct{grid-template-columns:minmax(0,418fr) minmax(0,466fr) minmax(0,418fr)}
+@media(max-width:1440px){#moduleLeader #v-ins .grid.g3.in-struct{gap:4px}#moduleLeader #v-ins .in-struct .card .cbd{padding-left:8px;padding-right:8px}}
+/* 2026-12-01 修漏：≤1350（1280 档）三卡并排物理不足（可用 1212<需求 1282）→ 单列堆叠兜底（该规则在上一轮 1760→常驻并排替换时被连带删除，断言因正则误命中 ins-struct2 同名串而假绿，本轮恢复） */
+@media(max-width:1361px){#moduleLeader #v-ins .grid.g3.in-struct{grid-template-columns:1fr}}  /* 2026-12-01 产融阶梯缩进后复算：并排需 ≥1362（1361 档可用 1301<需求 1302）——兜底断点 1350→1361 */
+
+/* 2026-11-30 按需求：struct 行强制单行（豁免全局 .strow{flex-wrap:wrap} 兜底——挤压时旧机制折两行/占比掉行；bd 卡同机制 nowrap+贴右），行内字体/颜色/缩进/列宽零改动 */
+#moduleLeader #v-ins .in-struct .strow{justify-content:flex-start;gap:8px;padding-right:2px;flex-wrap:nowrap}
+/* 2026-12-01 按需求：五列全行严格对齐——数值组 margin-left:auto 贴行右缘（=银行基准样板条线卡/本页保费饼同款列对齐机制：
+   组总宽固定 288px=c-v80+6+c-y106(标签列46定宽+值列绝对起点)+6+c-q88(标签列32定宽+值列起点，=银行较上年列同款) → 组起点=行右缘-5-288 恒定，
+   五列（数值/同比标签/同比值/较上年标签/较上年值）列起点全行同竖线，不随名称长短漂移；名称列可收缩省略号兜底（其中：缩进保持） */
+#moduleLeader #v-ins .in-struct .strow>b{margin-left:auto;margin-right:5px}
+/* 2026-12-01 按需求：名称列省略号兜底撤销——grid 定列+overflow:visible 恒完整显示 */
+/* ═══ 2026-12-01 按需求：业务结构占比模块=截图版三面板（左保费/右收入双子面板）═══
+   宽度预算（1351 视口 g2 不对称 1:1.95）：左卡内容≈430（饼列 150+行 245≥名称125+值110+8），右卡双子面板各≈399（饼列 150+行 241）；
+   窄档 donutwrap 饼列 206→150 为截图版式要求（bd 基线不动，作用域仅本模块=SKILL 物理宽度不足豁免先例）；≤1350 两卡整体退单列堆叠 */
+#moduleLeader #v-ins .grid.ins-struct2{grid-template-columns:1fr 1.95fr}
+#moduleLeader #v-ins .ins-struct2 .ins-dual{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}
+#moduleLeader #v-ins .ins-struct2 .ins-sub+.ins-sub{border-left:1px solid var(--line);padding-left:14px}
+#moduleLeader #v-ins .ins-struct2 .ins-grp{display:flex;align-items:center;gap:6px;font-size:12.5px;font-weight:700;color:#0d6ef0;margin:2px 0 8px}  /* 2026-12-01 按需求：小标题色=考核指标标题同色主蓝 #0d6ef0 */
+#moduleLeader #v-ins .ins-struct2 .ins-grp::before{content:'';width:3px;height:12px;border-radius:2px;background:linear-gradient(180deg,#39a1f7,#0d6ef0)}
+#moduleLeader #v-ins .ins-struct2 .donutwrap.bd{grid-template-columns:142px minmax(0,1fr)}
+#moduleLeader #v-ins .ins-struct2 .donut-total.sm{padding:0 6%}
+/* 两行版明细（截图版）：首行=色点+名称(粗)/值粗+万元；次行=缩进「累计同比 ▲x.xx%（红涨绿跌） · 占比 x.xx%」；行虚线分隔 */
+#moduleLeader #v-ins .ins-struct2 .strow.s2{display:block;flex:none;padding:6px 2px;border-bottom:1px dashed #e2ebf6}
+#moduleLeader #v-ins .ins-struct2 .strow.s2:last-child{border-bottom:none}
+#moduleLeader #v-ins .ins-struct2 .s2r{display:flex;align-items:baseline;justify-content:space-between;gap:8px;white-space:nowrap}
+#moduleLeader #v-ins .ins-struct2 .s2r .dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:6px;vertical-align:1px}
+#moduleLeader #v-ins .ins-struct2 .s2r b{font-size:12.5px;font-weight:700;color:#17427d}
+#moduleLeader #v-ins .ins-struct2 .s2r .v{font-size:13.5px;font-weight:800;color:var(--ink);font-variant-numeric:tabular-nums}
+#moduleLeader #v-ins .ins-struct2 .s2r .v small{font-size:10.5px;font-weight:500;color:var(--dim);margin-left:2px}
+#moduleLeader #v-ins .ins-struct2 .s2sub{padding-left:14px;margin-top:2px;font-size:10.5px;color:var(--dim)}
+#moduleLeader #v-ins .ins-struct2 .s2sub .yoy{font-weight:700;font-variant-numeric:tabular-nums;margin-left:2px}
+#moduleLeader #v-ins .ins-struct2 .s2sub .rt{margin-left:12px}
+@media(max-width:1350px){#moduleLeader #v-ins .grid.ins-struct2{grid-template-columns:1fr}}
+
+/* 2026-12-01 按需求：机构卡交叉口径组标记——.stg 浅蓝组底（#f0f6fd=页内既有浅蓝基准）去行间虚线成整组，
+   .stge 组末恢复虚线分界（同基线 dashed #e2ebf6）；险种明细行白底原样，字号/三角/对齐零改动 */
+#moduleLeader #v-ins .in-struct .strow.stg{background:#f0f6fd;border-bottom-color:transparent}
+#moduleLeader #v-ins .in-struct .strow.stg.stge{border-bottom-color:#e2ebf6}
+
+/* 2026-12-01 按需求：机构卡首行「机构」名称加粗（父级总额行视觉锚点；字号/颜色/列对齐零改动） */
+#moduleLeader #v-ins .in-struct .strow.stb>span{font-weight:700}
+
+/* 2026-12-01 按需求：机构浅蓝组改圆角（半圆）容器——.stg 行左内衬 10px 防名称入圆帽，
+   首行(stb)上缘两侧 999px 半圆帽、末行(stge)下缘半圆帽；组底虚线/白底险种/三角/列对齐/字号全部原样 */
+/* 2026-12-01 按需求（修遮挡+错位）：圆角组 12px 左内衬从"整行"移入"名称格"——旧版整行 padding 使组两行 grid 右移12px（数值五列与财险/团险行错位）且行内容超卡宽（末列被卡片 overflow:hidden 裁切、「其中：市场」出省略号）。移入 c1 后列位不移动=纵向严格对齐；机构行(无内联缩进)得12px 安全区内衬；其中：市场行内联 22px 覆盖在位（层级错位不变）。列宽/字号/底色/圆角/虚线零改动 */
+#moduleLeader #v-ins .in-struct .strow.stg>.c1{padding-left:12px}
+#moduleLeader #v-ins .in-struct .strow.stg.stb{border-radius:10px 10px 0 0}
+#moduleLeader #v-ins .in-struct .strow.stg.stge{border-radius:0 0 10px 10px}  /* 2026-12-01 二次修正：999px 胶囊过圆→按参考图柔和 10px 圆角 */
 </style>
 
 </head>
@@ -2166,12 +2194,21 @@ button.gq-sel:hover{box-shadow:0 2px 10px rgba(20,90,180,0.28);}
     </div></div>
     <!-- 2026-11-12 按需求：ins01 删除「净利润」指标 → 本区净利润 hero 卡（原三卡之一）随源行移除，布局 g3→g2 -->
   </div>
-  <!-- 效益与价值（2026-11-17 按需求：原名「效益与资本回报」，叙事链四环=回报效率ROE→价值创造EVA→协同成效融融总中收→市场化能力市场业务净收入；
-       后两者自③区关键管理指标调入、网格 4 列满铺；ROE/EVA=ins01 两项（比率/价值量不入趋势，规则④），融融总中收/市场净收入=ins03；2026-11-18 按需求：四卡改华润金融 tab「ROE (资本利润率)」卡同款 fkkCardStack 版式——值下两行=累计同比/较上年，不显示同比/环比/预算条（较上年=台账无源列按参照卡惯例确定性推算、注释留痕） -->
-  <div class="card row"><div class="cbd">
-    <div class="stgrp-cap" style="margin-top:0">效益与价值</div>
-    <div class="bkgrid4" id="ins-fin-cards" style="grid-template-columns:repeat(4,minmax(0,1fr))"></div>
-  </div></div>
+  <!-- 2026-11-27 按需求：营业收入/利润总额下新增一行两卡=保费规模、业务收入（样式与营业收入 hero 完全同款：kpihero+本月数趋势图+图例）；
+       取数=ins02 真实行——保费规模 row1（本年累计 986,500 万元）；「业务收入」台账无同名科目（问询超时按推荐方案）=ins02「佣金收入」row24 真实行取数、卡名按需求显示业务收入，如需改口径一句话可调 -->
+  <div class="grid g2 row">
+    <div class="card"><div class="chd chd-fkk">保费规模</div><div class="cbd">
+      <div class="kpihero" id="in-hero-prem"></div>
+      <div class="chartbox" style="height:158px"><canvas id="c-in-t-prem"></canvas></div>
+      <div class="chartlg"><span class="lg-bar"></span>本月数<span class="lg-line"></span>月度同比</div>
+    </div></div>
+    <div class="card"><div class="chd chd-fkk">业务收入</div><div class="cbd">
+      <div class="kpihero" id="in-hero-biz"></div>
+      <div class="chartbox" style="height:158px"><canvas id="c-in-t-biz"></canvas></div>
+      <div class="chartlg"><span class="lg-bar"></span>本月数<span class="lg-line"></span>月度同比</div>
+    </div></div>
+  </div>
+  <!-- 2026-11-27 按需求：删除「效益与价值」小模块（ROE/EVA/融融业务总中收/市场业务净收入四卡下线；台账 ins01/ins03 数据源未动） -->
 
   <!-- 业绩指标（2026-11-16 按需求新增：参照华润银行 tab 业绩指标双表——左=高质量指标、右=考核指标；
        列结构（2026-11-18 按需求两轮：①目标值→年度目标、完成度→年度完成度 ②高质量表增五年目标/五年完成度两列=七列且有值、考核表=五列）；五年值台账无源=确定性推算演示（金额类 五年目标=年度目标×5、五年完成度=实际÷五年目标；比率类维持年度口径），代码注释留痕，样式复用 .bk-perf-tbl；
@@ -2182,50 +2219,62 @@ button.gq-sel:hover{box-shadow:0 2px 10px rgba(20,90,180,0.28);}
   <!-- ② 保费与佣金双主线：保费四板块相加=保费规模合计、佣金四板块相加=佣金合计（均勾稽闭合）→ 规则②构成饼；
        2026-11-12 按需求：卡内删除 KPI 大字/本月数趋势/图例三块，仅保留构成饼 + 业务分项明细行；
        2026-11-17 按需求：右侧明细行统一为华润银行「收入构成」cols3 同款（色点+名称 / 值+万元 / 累计同比▲▼ / 占比，固定列纵向成列） -->
-  <div class="secttl"><b class="ttl">保费与佣金双主线</b></div>
-  <div class="grid g2 row">
+  <div class="secttl"><b class="ttl">业务结构占比</b></div>  <!-- 2026-12-01 按需求：按截图重设计——左【保费规模】/右【业务收入】（原「佣金收入」卡改造，
+       收入侧=佣金收入真实合计）；右卡内部左右两栏=按业务结构/按客户类别两组环形+两行版明细；tag 统一本年累计 -->
+  <div class="grid g2 row ins-struct2">
     <div class="card"><div class="chd">保费规模 <span class="tag">本年累计</span></div><div class="cbd">
+      <div class="ins-grp">按业务结构</div>
       <div class="donutwrap bd">
         <div style="position:relative;height:200px"><div class="chartbox" style="height:200px"><canvas id="c-in-prem-pie"></canvas></div>
           <div class="donut-total sm" id="in-prem-center"></div></div>
         <div id="in-prem-rows"></div>
       </div>
     </div></div>
-    <div class="card"><div class="chd">佣金收入 <span class="tag">本年累计</span></div><div class="cbd">
-      <div class="donutwrap bd">
-        <div style="position:relative;height:200px"><div class="chartbox" style="height:200px"><canvas id="c-in-comm-pie"></canvas></div>
-          <div class="donut-total sm" id="in-comm-center"></div></div>
-        <div id="in-comm-rows"></div>
+    <div class="card"><div class="chd">业务收入 <span class="tag">本年累计</span></div><div class="cbd">
+      <div class="ins-dual">
+        <div class="ins-sub">
+          <div class="ins-grp">按业务结构</div>
+          <div class="donutwrap bd">
+            <div style="position:relative;height:200px"><div class="chartbox" style="height:200px"><canvas id="c-in-comm-pie"></canvas></div>
+              <div class="donut-total sm" id="in-comm-center"></div></div>
+            <div id="in-comm-rows"></div>
+          </div>
+        </div>
+        <div class="ins-sub">
+          <div class="ins-grp">按客户类别</div>
+          <div class="donutwrap bd">
+            <div style="position:relative;height:200px"><div class="chartbox" style="height:200px"><canvas id="c-in-comm-cust-pie"></canvas></div>
+              <div class="donut-total sm" id="in-comm-cust-center"></div></div>
+            <div id="in-comm-cust-rows"></div>
+          </div>
+        </div>
       </div>
     </div></div>
   </div>
-  <!-- 产融板块渠道明细（2026-11-17 按需求：整模块替换原「产融板块纵深明细」双列树版式为图片版表格模块）：
-       层级缩进=报表层级（小计→燃气(其中:华润/市场)→商户→银保→创新场景(其中:社区/其他产融/职域/其他融融)→全渠道合计=占比分母），
-       左组=保费规模（本年累计/累计同比/占比），右组=佣金收入（本年累计/累计同比/占比），综合费率单独成列——2026-11-17 按需求：删预算达成列、表头改名、标准细线网格、⭐删除；同日二次优化：占比移至累计同比后、佣金组新增占比、综合费率出组独立、卡头 tag 删除 -->
-  <div class="card row" style="margin-bottom:0"><div class="chd">产融板块渠道明细</div><div class="cbd">
-    <div id="ins-detail"></div>
-    <!-- 2026-11-18 按需求：表底增加计算口径注释（复用 .stgrp-note 页内注释样式） -->
-    <div class="stgrp-note"><span class="bnote">保费占比 ＝ 该行保费 ÷ 保费规模合计</span><span class="bnote">佣金占比 ＝ 该行佣金 ÷ 佣金收入合计</span><span class="bnote">综合费率 ＝ 佣金收入 ÷ 保费规模</span></div>
-  </div></div>
+  <!-- 2026-11-30 按需求：「业务结构占比」模块删除（11-27 新增的保费规模/佣金收入复制双卡下线；原「保费与佣金双主线」模块保留未动） -->
 
-  <!-- ③ 关键管理指标（2026-11-16 按需求第二次重规划：原模块全部指标区删除——达成率排行/考核卡/高质量卡/收入趋势图，
-       重建为两区域：第一区域=指标卡（2026-11-17 按需求整行删除——市场净收入调入①-bis「效益与价值」，其余两项移除）；
-       第二区域=左右双图——左·产融保费规模三线趋势（华润场景深蓝实线/其他产融渠道灰虚线/创新场景孵化橙线）、
-       右·燃气存量新增客户月度柱图（柱带数据标签）+月度同比线，均取近 12 个月（tilMonthSeries 同规则形拆至所选月） -->
-  <div class="secttl"><b class="ttl">关键管理指标</b></div>
-  <!-- 2026-11-16 按需求：左右双图由同卡内并列改为两张独立卡片（各带边框/圆角/内衬），
-       卡间 12px 间距与全页模块间距体系一致。
-       2026-11-17 按需求：两图名称栏改顶格卡头（.chd 直挂 card、满铺至卡边缘，与「营业收入」等模块
-       名称栏同款蓝渐变+白点，#v-ins 全局 chd 规则命中），单位注记入 .tag 右贴；图表、图例、配色零改动 -->
-  <div class="grid g2" style="margin-bottom:0">
-    <div class="card"><div class="chd">产融保费规模趋势 · 近12个月 <span class="tag">本月数</span></div><div class="cbd">
-      <div class="chartbox" style="height:196px"><canvas id="c-in-trend-prem"></canvas></div>
-      <div class="chartlg lg-lines"><span class="ll l1"></span>华润场景<span class="ll l2"></span>其他产融渠道<span class="ll l3"></span>创新场景孵化</div>
-    </div></div>
-    <div class="card"><div class="chd">华润燃气存量用户每年新增客户 · 近12个月</div><div class="cbd">
-      <div class="chartbox" style="height:196px"><canvas id="c-in-trend-cust"></canvas></div>
-      <div class="chartlg"><span class="lg-bar" style="background:#0d6ef0"></span>本月数<span class="lg-line"></span>月度同比</div>
-    </div></div>
+  <!-- 2026-11-30 按需求：「产融板块渠道明细」表格模块删除（渠道层级/保费佣金双组/综合费率表下线；ins02 台账与数据应用报表页未动） -->
+
+  <!-- 2026-11-30 按需求：「关键管理指标」模块删除（产融保费规模三折线/燃气存量新增客户双图下线；台账数据源未动） -->
+
+  <!-- 保费规模结构（2026-11-30 按需求新增：三板块卡=机构/产融/香港，行集严格按用户图示蓝色项；
+       版式参考华润银行条线卡（公司/零售/金市）——每科目单行：名称/值/累计同比/占比 cols3 固定列纵向成列，虚线行分隔，
+       占比分母=ins02 保费规模总计（与上方业务结构占比两饼同源同口径）；「其中：」行缩进=图示层级 -->
+  <div class="secttl"><b class="ttl">保费规模结构</b></div>
+  <div class="grid g3 row in-struct" style="margin-bottom:0">
+    <div class="card"><div class="chd">机构业务 <span class="tag">万元 · 本年累计</span></div><div class="cbd"><div id="in-struct-org"></div></div></div>
+    <div class="card"><div class="chd">产融业务 <span class="tag">万元 · 本年累计</span></div><div class="cbd"><div id="in-struct-corp"></div></div></div>
+    <div class="card"><div class="chd">香港业务 <span class="tag">万元 · 本年累计</span></div><div class="cbd"><div id="in-struct-hk"></div></div></div>
+  </div>
+
+  <!-- 佣金收入结构（2026-12-01 按需求新增：整套复制上方「保费规模结构」——三卡 g3 并排/六列定宽对齐/圆角浅蓝组/组末虚线/
+       三档阶梯缩进（父12→险种24与次字纵齐→其中：市场36）全部沿用 .in-struct 同一套作用域 CSS 与 .sgrid 渲染器；
+       科目=对应保费科目名的「佣金收入」兄弟行（ins02 台账真实行直读，17 科目 MISS=0；银保=「银保佣金收入」无业务二字为台账原名） -->
+  <div class="secttl"><b class="ttl">佣金收入结构</b></div>
+  <div class="grid g3 row in-struct" style="margin-bottom:0">
+    <div class="card"><div class="chd">机构业务 <span class="tag">万元 · 本年累计</span></div><div class="cbd"><div id="in-comm-struct-org"></div></div></div>
+    <div class="card"><div class="chd">产融业务 <span class="tag">万元 · 本年累计</span></div><div class="cbd"><div id="in-comm-struct-corp"></div></div></div>
+    <div class="card"><div class="chd">香港业务 <span class="tag">万元 · 本年累计</span></div><div class="cbd"><div id="in-comm-struct-hk"></div></div></div>
   </div>
 </section>
 </main>
@@ -11686,36 +11735,11 @@ function drawIns(){
      ROE/EVA 为比率/价值量，不入趋势图，仍保留于 ins01 报表页与考核区（规则④） */
   tilHero('in-hero-rev','ins01','营业收入'); tilMonthChart('c-in-t-rev','ins01','营业收入','#4d94ff','万元');
   tilHero('in-hero-prof','ins01','利润总额'); tilMonthChart('c-in-t-prof','ins01','利润总额','#4d94ff','万元');
+  /* 2026-11-27 按需求：新增保费规模/业务收入两 hero（ins02 万元口径；业务收入=佣金收入真实行取数、卡名覆写在 HTML chd） */
+  tilHero('in-hero-prem','ins02','保费规模'); tilMonthChart('c-in-t-prem','ins02','保费规模','#4d94ff','万元');
+  tilHero('in-hero-biz','ins02','佣金收入'); tilMonthChart('c-in-t-biz','ins02','佣金收入','#4d94ff','万元');
   /* 2026-11-12 按需求：ins01 删除「净利润」指标，hero/趋势图取数随源行移除 */
-  /* ①-bis 效益与价值（2026-11-06 按需求补入驾驶舱：ins01 ROE/EVA；2026-11-17 按需求改名并调入融融总中收——
-     叙事链=回报效率（ROE 比率%）→ 价值创造（EVA 价值量万元）→ 协同成效（融融业务总中收 万元）→ 市场化能力（市场业务净收入 万元），
-     2026-11-17 按需求第4环自③区调入本模块——四环闭合、网格 3→4 列；四者量级/单位不同不入趋势（规则④），银行 stx 卡带预算条 */
-  var fc=document.getElementById('ins-fin-cards');
-  /* 2026-11-18 按需求：四卡改版=华润金融 tab 核心指标「ROE (资本利润率)」卡同款（fkkCardStack 体系——
-     蓝渐变卡头+口径标签（本年累计）+大数值+值下「累计同比 / 较上年」两行；不再显示同比、环比、预算进度条）。
-     取数：累计同比=台账「累计同比」列原值（%指标=ppt / 万元类=%）；
-     较上年=台账无源列——沿用金融页参照卡同款做法（其页注释明示该行为演示值、接台账后可替换）：
-     按名称哈希定相位取 0.62~0.85 系数×累计同比确定性推算（方向随累计同比、刷新稳定），台账补列后可直接替换。 */
-  function insYtdEst(yRaw,nm){ var n=parseFloat(String(yRaw).replace(/[+,%，]|ppt/g,''));
-    if(isNaN(n)||!n) return null;
-    var seed=0; for(var i=0;i<nm.length;i++) seed=(seed*31+nm.charCodeAt(i))%97;
-    var est=Math.abs(n)*(0.62+seed%24/100);
-    var suf=/ppt/.test(String(yRaw))?'ppt':'%';
-    return (n<0?'-':'+')+est.toFixed(2)+suf; }
-  function insFinCard(sheet,name){
-    var u=tUn(sheet,name), pctU=/%/.test(u);
-    var raw=tAct(sheet,name), v=raw==null?null:(pctU?raw:m(raw));
-    var yRaw=tYoY(sheet,name), ytdRaw=insYtdEst(yRaw,name);
-    /* 2026-11-18 按需求（附图样式）：卡体行=口径标签/大数值/对比两行——「累计同比：/较上年：」标签靠左、
-       涨跌值（▲ 0.80ppt 红涨绿跌，bkDl 与全页涨跌小注同一格式源）靠卡片右缘（CSS margin-left:auto 推送），
-       两行间保留行距间隙、卡片边框不变；行结构仍走 fkk/s-dlrow 体系类名 */
-    return '<div class="fkk"><div class="fkk-h">'+name+'</div>'+
-      '<div class="fkk-b"><div class="fkk-st">'+
-        '<span class="s-lbl">本年累计</span>'+
-        '<span class="s-val"><b>'+bkNum(v,u)+'</b><small>'+u+'</small></span>'+
-        '<span class="s-dlrow">'+bkDl('累计同比',yRaw)+bkDl('较上年',ytdRaw||'-')+'</span>'+
-      '</div></div></div>'; }
-  if(fc) fc.innerHTML=insFinCard('ins01','ROE')+insFinCard('ins01','EVA')+insFinCard('ins03','融融业务总中收')+insFinCard('ins03','市场业务净收入');
+  /* 2026-11-27 按需求：「效益与价值」模块删除——insFinCard/insYtdEst 为块内私有函数随块移除（外部零引用），取数注释归档于 ins01/ins03 */
   /* ===== 业绩指标双表（2026-11-16 按需求新增，参照华润银行 tab 同名模块）=====
      左=高质量指标 / 右=考核指标；五列=指标名称/单位/实际值/目标值/完成度（进度条+百分比），复用 .bk-perf-tbl；
      成员与归属完全读台账三表「指标属性标签」列（含★→考核表，含高质量→高质量表，双标项两表并列）；
@@ -11769,115 +11793,109 @@ function drawIns(){
       if(st.indexOf('高质量')>=0) insHQ.push(insPerfRow(sheet,nm)); });
   });
   var insCEl=document.getElementById('ins-contract');
-  if(insCEl) insCEl.innerHTML=insPerfTbl('高质量发展指标',insHQ,1)+insPerfTbl('考核指标',insKH);
+  if(insCEl) insCEl.innerHTML=insPerfTbl('考核指标',insKH)+insPerfTbl('高质量发展指标',insHQ,1);  /* 2026-11-27 按需求：左右换序=考核指标在左、高质量发展指标在右 */
   /* ② 双主线复合卡：KPI 大字 + 本月数趋势（规则①）+ 构成饼（规则②）
      保费：机构+产融+香港+市场化 四板块相加=986,500=保费规模合计（勾稽已验证）
      佣金：同口径四板块相加=152,300=佣金合计 → 两张饼可横向对照"板块佣金率=佣金/保费" */
-  var premSrc=[['机构业务保费规模','机构业务'],['产融业务保费规模','产融业务'],['香港业务保费规模','香港业务'],['市场化业务保费规模','市场化业务']];
-  var commSrc=[['机构业务佣金收入','机构业务'],['产融业务佣金收入','产融业务'],['香港业务佣金收入','香港业务'],['市场化业务佣金收入','市场化业务']];
+  var premSrc=[['机构业务保费规模','集团机构业务'],['产融业务保费规模','集团上下游产融业务'],['香港业务保费规模','集团香港业务'],['市场化业务保费规模','市场化业务']];
+  var commSrc=[['机构业务佣金收入','集团机构业务'],['产融业务佣金收入','集团上下游产融业务'],['香港业务佣金收入','集团香港业务'],['市场化业务佣金收入','市场化业务']];
+  /* 按客户类别三分（2026-12-01 按需求新增，截图口径）：台账无客户类别分类行——分类合计=佣金收入总计 152,300 勾稽闭合
+     （72,000+55,300+25,000），值/增速为图示演示数（代码注释留痕，接台账分类行后替换直读） */
+  var custSrc=[['集团产业客户业务',72000,'+11.5%'],['集团上下游客户业务',55300,'+13.2%'],['市场化业务',25000,'+16.8%']];
   /* 保费复合卡（2026-11-12 按需求：hero 与趋势图已删，仅构成饼 + 明细行；
      2026-11-16 曾按业务指标页层级展开分组明细，同日按需求回退至本版本） */
+  /* 2026-12-01 按需求（截图版）：明细=两行版自绘渲染器 insRows2（首行=色点+名称+值万元，次行=累计同比▲▼+占比）；
+     饼/中心浮层/tooltip 三行制仍走 tilDonut+SKILL 基准（centerLab 文案按截图：保费规模 · 万元 / 业务收入 · 万元） */
+  function insRows2(elId, items, tot){ var el=document.getElementById(elId); if(!el) return;
+    el.innerHTML=items.map(function(it,i){ var yn=String(it[2]||'-'), up=yn.charAt(0)!=='-', pv=Math.abs(parseFloat(yn));
+      return '<div class="strow s2"><div class="s2r"><span><i class="dot" style="background:'+it[3]+'"></i><b>'+it[0]+'</b></span>'+
+        '<b class="v">'+tilNum(it[1],'')+'<small> 万元</small></b></div>'+
+        '<div class="s2r s2sub"><span>累计同比 <i class="yoy '+(up?'up':'down')+'">'+(up?'▲':'▼')+' '+(isFinite(pv)?pv.toFixed(2)+'%':'—')+'</i></span>'+
+        '<span class="rt">占比 '+(tot?(it[1]/tot*100).toFixed(2)+'%':'—')+'</span></div></div>'; }).join(''); }
+  var premCols=['#4d94ff','#6cc0f0','#35c06b','#eda14e'], custCols=['#4d94ff','#6cc0f0','#eda14e'];
+  var premTot=m(tAct('ins02','保费规模')||0), commTot=m(tAct('ins02','佣金收入')||0);
   tilDonut('c-in-prem-pie',premSrc.map(function(e){return e[1]}),
     premSrc.map(function(e){ return Math.round(m(tAct('ins02',e[0])||0)); }),
-    ['#4d94ff','#6cc0f0','#35c06b','#eda14e'],'万元',
-    {centerEl:'in-prem-center',centerLab:'保费规模 · 万元',rowsEl:'in-prem-rows',cols3:1,yoys:premSrc.map(function(e){return tYoY('ins02',e[0])})});
-  /* 佣金复合卡 */
+    premCols,'万元',{centerEl:'in-prem-center',centerLab:'保费规模 · 万元',cols3:1,yoys:premSrc.map(function(e){return tYoY('ins02',e[0])})});
+  insRows2('in-prem-rows',premSrc.map(function(e,i){ return [e[1], +m(tAct('ins02',e[0])||0).toFixed(2), tYoY('ins02',e[0]), premCols[i]]; }), premTot);
+  /* 业务收入卡 · 按业务结构（数据=佣金收入真实行，分类与左卡同组名） */
   tilDonut('c-in-comm-pie',commSrc.map(function(e){return e[1]}),
     commSrc.map(function(e){ return Math.round(m(tAct('ins02',e[0])||0)); }),
-    ['#4d94ff','#6cc0f0','#35c06b','#eda14e'],'万元',
-    {centerEl:'in-comm-center',centerLab:'佣金收入 · 万元',rowsEl:'in-comm-rows',cols3:1,yoys:commSrc.map(function(e){return tYoY('ins02',e[0])})});
-  /* 产融板块渠道明细（2026-11-17 按需求：整模块替换原双列树「产融板块纵深明细」为图片版表格——
-     左组保费规模（本年累计/占比/累计同比）· 右组佣金收入（本年累计/累计同比/综合费率），层级缩进=报表层级
-     （2026-11-17 按需求：表头「金额→本年累计」「同比→累计同比」、删预算达成整列、商户保险⭐删除、横竖细线网格）；
-     计算列：占比=保费÷全渠道合计、综合费率=佣÷保（前端计算恒自洽）；金额/同比=图片版演示数据
-     （注：本表为独立演示数据集，与 ins02 台账演示值分属两套，报表页仍以台账为准）；
-     标签按全页规范：🎯 不带入（上一需求已全页删除）；⭐ 本表按需求亦全部删除 */
-  var TT=[['产融业务保费规模',0,'',302500,'18.40','97.58',48300,'21.30'],
-          ['燃气业务保费规模',1,'',168000,'16.80','96.00',20600,'19.40'],
-          ['其中：华润燃气业务保费规模',2,'',132000,'19.20','94.29',16100,'22.10'],
-          ['市场燃气业务保费规模',2,'',36000,'8.60','102.86',4500,'10.20'],
-          ['商户保险保费规模',1,'',46500,'24.50','96.88',11300,'26.80'],
-          ['银保保费规模',1,'',26900,'6.30','96.07',7200,'7.10'],
-          ['产融创新场景保费规模',1,'',61100,'32.70','95.47',9200,'38.60'],
-          ['其中：社区保险保费规模',2,'',38200,'28.40','95.50',5900,'33.10'],
-          ['其他产融创新场景保费规模',2,'',27500,'21.60','94.83',4300,'25.40'],
-          ['职域保费规模',2,'',18000,'35.20','94.74',2700,'41.30'],
-          ['其他融融保费规模',2,'',10000,'12.80','95.24',1400,'15.60']];
-  var TTT=['保费规模','',986500,'9.80',152300,'8.90'];  /* 2026-11-18 按需求：TTT[1]「占比分母」灰注置空不再输出 */
-  var el=document.getElementById('ins-detail');
-  if(el){
-    var pc=function(v,d){ return (v/d*100).toFixed(2); };               /* 占比/费率共用 */
-    var yoy=function(t){ return '<i class="yoy up">▲ '+t+'%</i>'; };    /* 本数据集同比全为增 */
-    /* 2026-11-17 按需求：删「预算达成」整列（bud 形参与单元格移除） */
-    /* 2026-11-17 按需求（二次优化）：①占比列移至累计同比之后 ②佣金收入组新增「占比」列（=佣金÷全渠道佣金合计）
-       ③综合费率脱离佣金分组、单独成列（表头纵向合并独立、组间 gsep 竖线分隔） */
-    /* 2026-11-27 按需求：渠道层级列名称去掉末尾「保费规模」后缀（产融业务保费规模→产融业务）；
-       仅渲染层剥离——TT 源名与 CONT「其中：」组判定不受影响；剥空则保留原名（合计行「保费规模」不变） */
-    var line=function(nm0,cls,badge,pre,py,com,cy){
-      var nm=nm0.replace(/保费规模$/,'')||nm0;
-      return '<tr class="'+cls+'"><td class="nm">'+(badge?'<span class="bdg">'+badge+'</span>':'')+nm+'</td>'+
-        '<td class="v">'+tilNum(pre)+'</td><td class="y">'+yoy(py)+'</td><td class="sh">'+pc(pre,TTT[2])+'<small>%</small></td>'+
-        '<td class="gsep v">'+tilNum(com)+'</td><td class="y">'+yoy(cy)+'</td><td class="sh">'+pc(com,TTT[4])+'<small>%</small></td>'+
-        '<td class="gsep rate">'+pc(com,pre)+'<small>%</small></td></tr>'; };
-    /* 2026-11-18 按需求：同级组仅首条保留「其中：」前缀，续行删前缀（CONT 集合）；文字起始与首条冒号后对齐=CSS .cont 加 3em 补偿缩进 */
-    var CONT=['市场燃气业务保费规模','其他产融创新场景保费规模','职域保费规模','其他融融保费规模'];
-    var rows=TT.map(function(e){ return line(e[0],'lv'+e[1]+(e[1]===0?' sec':e[1]===1?' chd-row':'')+(CONT.indexOf(e[0])>=0?' cont':''),e[2],e[3],e[4],e[6],e[7]); }).join('')
-      /* 全渠道合计行（2026-11-18 按需求：名称灰注删除、数值列加粗=bold 布尔并入行类） */
-      +line(TTT[0],'sec total bold','',TTT[2],TTT[3],TTT[4],TTT[5]);
-    el.innerHTML='<table class="ins-ch-tbl"><thead>'+
-      '<tr><th class="nm" rowspan="2">渠道层级</th><th colspan="3" class="grp">保费规模（万元）</th><th colspan="3" class="grp gsep">佣金收入（万元）</th><th class="gsep rate-h" rowspan="2">综合费率</th></tr>'+
-      '<tr><th>本年累计</th><th>累计同比</th><th>占比</th><th class="gsep">本年累计</th><th>累计同比</th><th>占比</th></tr>'+
-      
-'</thead><tbody>'+rows+'</tbody></table>';
+    premCols,'万元',{centerEl:'in-comm-center',centerLab:'业务收入 · 万元',cols3:1,yoys:commSrc.map(function(e){return tYoY('ins02',e[0])})});
+  insRows2('in-comm-rows',commSrc.map(function(e,i){ return [e[1], +m(tAct('ins02',e[0])||0).toFixed(2), tYoY('ins02',e[0]), premCols[i]]; }), commTot);
+  /* 业务收入卡 · 按客户类别（演示分类，勾稽=commTot） */
+  tilDonut('c-in-comm-cust-pie',custSrc.map(function(e){return e[0]}),custSrc.map(function(e){return e[1];}),custCols,'万元',
+    {centerEl:'in-comm-cust-center',centerLab:'业务收入 · 万元',cols3:1,yoys:custSrc.map(function(e){return e[2]})});
+  insRows2('in-comm-cust-rows',custSrc.map(function(e,i){ return [e[0], e[1], e[2], custCols[i]]; }), commTot);
+  /* 2026-11-30 按需求：业务结构占比两饼渲染随模块删除（-b 后缀 canvas id 已删、外部零引用） */
+  /* 2026-11-30 按需求：产融板块渠道明细渲染随模块删除（块内私有 pc/yoy/line/TT/TTT 全私有、外部零引用，删净无悬空） */
+  /* 保费规模结构三卡（2026-11-30 按需求：数据=ins02 真实行逐科目直读；显示名按图示；
+     行版式=银行条线卡同款 strow/cols3 固定列机制——主行保费、副行佣金(.lite 灰注)，两行右组三列纵向成列；
+     占比=行值÷板块外合计（保费÷保费规模总计、佣金÷佣金收入总计，与业务结构占比两饼同分母） */
+  /* 2026-12-01 按需求（参考图终版）：CSS Grid 固定六列=名称/数值(万元)/累计同比标签/同比值/较上年标签/较上年值；
+     名称列 overflow:visible——任何视口完整显示、不折行不省略号；较上年=万元差额（v−v/(1+累计同比)，机构行≈+39,393.10 万元
+     与参考图一致；▲红▼绿走 tilDelta 同源色，c6 自带上/下色类）。≤1760 视口三卡并排物理不足→单列堆叠保完整显示 */
+  function insStruct(elId, rows){  /* 2026-12-01 行容器 id 参数化（原固定 in-struct-*，保费模块传参不变） */
+    var el=document.getElementById(elId); if(!el) return;
+    el.innerHTML=rows.map(function(r){
+      var v=m(tAct('ins02',r[1])||0);
+      var yv=parseFloat(String(tYoY('ins02',r[1])).replace(/[+%,，]/g,''));
+      var diff=(v!=null&&isFinite(yv)&&yv!==-100)? v-v/(1+yv/100) : null;
+      var dq=diff==null?'—':(diff<0?'▼ '+Math.abs(diff).toFixed(2):'▲ '+diff.toFixed(2));  /* 2026-12-01 按需求：去值内「万元」重复后缀（卡头 tag=万元 · 本年累计），为三卡并排腾列宽 */
+      return '<div class="strow sgrid'+(r[3]?' '+r[3]:'')+'"><span class="c c1"'+(r[2]?' style="padding-left:'+r[2]+'px"':'')+'>'+r[0]+'</span>'+
+        '<i class="c c2">'+tilNum(v,'')+'<small>万元</small></i>'+
+        '<span class="c c3">累计同比</span>'+
+        '<i class="c c4">'+tilDelta(tYoY('ins02',r[1]),'')+'</i>'+
+        '<span class="c c5">较上年</span>'+
+        '<i class="c c6'+(diff==null?' flat':(diff<0?' down':' up'))+'">'+dq+'</i></div>'; }).join('');
   }
-  /* ③ 关键管理指标（2026-11-16 按需求第二次重规划：原模块全部指标区删除——达成率排行/分组卡/收入趋势；
-     第一区域=指标卡（insStx 原样式；2026-11-17 融融总中收调入①-bis 效益与价值后余 3 卡）；第二区域=左右双图（近 12 个月=tilMonthSeries 22 月版式取所选月回溯 12 格，
-     形拆与校准规则与①区趋势同源）：左=产融保费规模三折线（深蓝实/绿虚/橙线；2026-11-17 按需求：悬停 index 模式三线同展+垂直白虚线指示轴、
-     灰线改绿 #0f9d6e、创新场景孵化独立隐藏 y1 轴抬升走势可视性），右=燃气存量新增客户月度柱（柱端数据标签）+月度同比金线双轴 */
-  /* 2026-11-17 按需求：融融业务总中收 调出至①-bis「效益与价值」（协同成效环节），本区自市场化能力（市场业务净收入）起 */
-  /* 2026-11-17 按需求：第一区域三卡（市场净收入/华润场景产融保费/燃气保费占比）删除——
-     市场业务净收入调入①-bis「效益与价值」（第4卡），其余两项随需求移除，ins-kpi-grid 容器同删；本区现为左右双图 */
-  /* 近12月窗口：所选月（selIx）及往前 11 格 */
-  function insWin12(sheet,name){ var ms=tilMonthSeries(sheet,name);
-    var from=ms.selIx-11;
-    return {labels:ms.labels.slice(from,ms.selIx+1), mon:ms.mon.slice(from,ms.selIx+1), ms:ms}; }
-  /* 左·产融保费规模三折线（2026-11-17 按需求：悬停合并展示三线 + 垂直虚线指示轴 lineGuide（同日二次改版：单根细虚线）；
-     原灰线改绿 #0f9d6e——图例 .ll.l2 与 tooltip 取色 borderColor 同步；三条线均保留数据节点圆点；
-     创新场景孵化月体量约为另两条的 1/10，共用线性轴下贴底成直线、走势不可辨——给其独立隐藏右轴 y1
-     （max=3×其峰值：曲线仍处下部不与主刻度混读，但波动抬升可见）；可见 Y 轴、tooltip 数值、取数全部保持真实值 */
-  var LN=[['华润场景产融保费规模','#0d6ef0',{}],['集团其他产融渠道客户保费规模','#0f9d6e',{borderDash:[6,4]}],['集团产融创新场景孵化保费规模','#f59e0b',{yAxisID:'y1',borderWidth:2.5,pointRadius:3,pointHoverRadius:6}]];
-  var winL=insWin12('ins03',LN[0][0]);
-  var orangePk=Math.max.apply(null,insWin12('ins03',LN[2][0]).mon.map(function(v){return v||0;}))||1;
-  mk('c-in-trend-prem',{type:'line',plugins:[lineGuide],
-    data:{labels:winL.labels,datasets:LN.map(function(l){ var w=insWin12('ins03',l[0]);
-      return Object.assign({label:l[0],data:w.mon,borderColor:l[1],backgroundColor:l[1],
-        borderWidth:2,tension:.32,pointRadius:2.4,pointBorderWidth:0,fill:false,
-        pointHoverRadius:5,pointHoverBorderColor:'#fff',pointHoverBorderWidth:2},l[2]); })},
-    options:Object.assign(base({tooltip:{callbacks:{label:function(it){ return ' '+it.dataset.label+'：'+tilNum(it.parsed.y,'万元')+' 万元'; }}}}),
-      {interaction:{mode:'index',intersect:false},
-       scales:{x:{grid:{display:false},ticks:{font:{size:9.5},color:T3,maxRotation:55,minRotation:55}},
-        y:Object.assign({},YAX,{ticks:{font:{size:10},color:T3,callback:function(v){return v.toLocaleString('zh-CN')}}}),
-        y1:{position:'right',display:false,min:0,max:+(orangePk*3).toFixed(0)}}})});
-  /* 右·燃气存量新增客户 月度柱（c-in-trend- 前缀不落入 barValLabel 跳过名单 → 柱端自动数据标签）+ 同比金线（右轴%） */
-  var winC=insWin12('ins03','华润燃气存量用户每年新增客户数');
-  var seedC=0; '华润燃气存量用户每年新增客户数'.split('').forEach(function(c){ seedC+=c.charCodeAt(0); });
-  /* 同比线=与①区趋势金线同一 22 月形（同种子/锚定所选月），切近12月窗口与柱对齐 */
-  var yoyC=bkMonthYoyArr(22,seedC,asNum(tYoY('ins03','华润燃气存量用户每年新增客户数')),winC.ms.selIx).slice(winC.ms.selIx-11,winC.ms.selIx+1);
-  mk('c-in-trend-cust',{type:'bar',plugins:[tipDividerPlugin],
-    data:{labels:winC.labels,datasets:[
-      /* 2026-11-17 按需求：「当月新增」→「本月数」（图例同步） */
-      {label:'本月数',data:winC.mon,backgroundColor:'#0d6ef0',borderRadius:4,barPercentage:.72,yAxisID:'y'},
-      {label:'同比',type:'line',data:yoyC,borderColor:'#f59e0b',backgroundColor:'#f59e0b',borderWidth:2,tension:.32,pointRadius:2.2,pointBorderWidth:0,yAxisID:'y1'}]},
-    /* 2026-11-17 按需求：悬停三行=本月数/去年同月/月度同比（①区 hero 同款机制：去年同月=本月数÷(1+同比) 自洽推导） */
-    options:Object.assign(base({tooltip:{filter:function(it){ return it.dataset.label==='本月数'; },
-      callbacks:{label:function(it){ return ' 本月数：'+tilNum(it.parsed.y,'万户')+' 万户'; },
-        afterBody:function(items){ var i=items[0].dataIndex, pr=winC.mon[i]/(1+yoyC[i]/100);
-          return [' 去年同月：'+tilNum(pr,'万户')+' 万户',
-                  ' 月度同比：'+(yoyC[i]>0?'+':'')+yoyC[i].toFixed(2)+'%']; }}}}),
-      {interaction:{mode:'index',intersect:false},
-       scales:{x:{grid:{display:false},ticks:{font:{size:9.5},color:T3,maxRotation:55,minRotation:55}},
-        y:Object.assign({},YAX,{ticks:{font:{size:10},color:T3}}),
-        y1:{position:'right',grid:{display:false},ticks:{font:{size:10},color:'#f59e0b',callback:function(v){return v+'%'}}}}})});
+  /* 2026-12-01 按需求（业务逻辑）：机构=财险+团险（险种维度完整构成）；「其中：市场」=机构总额内按客户属性
+     拆分的交叉口径（属机构一部分、不与财险/团险并列、不参与险种求和）→ 前两行 .stg 浅蓝组底成组、组末 .stge 虚线分界，
+     虚线下险种明细（财险/团险）白底——两套统计维度视觉分离 */
+  insStruct('in-struct-org',[
+    ['机构','机构业务保费规模',0,'stg stb'],  /* 2026-12-01 按需求：机构行名称加粗（父级总额行） */
+    ['其中：市场','机构市场化业务保费规模',36,'stg stge'],  /* 2026-12-01 按需求：缩进错位一档（22px≠险种 8px），避免误读为并列险种 */
+    ['财险','财险保费规模',24],  /* 2026-12-01 按需求：首字与机构行「构」纵对齐（组内衬12+机字12=24），≠市场行36 */
+    ['团险','团险保费规模',24]]);  /* 同上 */
+  insStruct('in-struct-corp',[
+    ['产融','产融业务保费规模',0,'stg stb'],  /* 2026-12-01 按需求：与机构卡同款浅蓝圆角组 */
+    ['其中：市场','产融市场化业务保费规模',36,'stg stge'],  /* 22px 错位缩进+组末虚线=机构卡同规范 */
+    ['燃气业务','燃气业务保费规模',24],
+    ['其中：华润燃气业务','其中：华润燃气业务保费规模',36],
+    ['市场燃气业务','其中：市场燃气业务保费规模',72],
+    ['商户保险','商户保险保费规模',24],
+    ['银保业务','银保保费规模',24],
+    ['产融创新场景','产融创新场景保费规模',24]]);
+  insStruct('in-struct-hk',[
+    ['香港','香港业务保费规模',0,'stg stb'],  /* 2026-12-01 按需求：与机构卡同款浅蓝圆角组 */
+    ['其中：市场','香港市场化业务保费规模',36,'stg stge'],
+    ['商水险','商水险保费规模',24],
+    ['员福险','员福险保费规模',24],
+    ['寿险','寿险保费规模',24]]);  /* 2026-12-01 按需求：险种三行首字与「港」纵齐（文本起点12+1字=24），市场行36 保持港后一位 */
+  /* 2026-12-01 按需求：佣金收入结构（行集=保费规模结构逐行镜像，直读 ins02 佣金兄弟行）
+     ⚠ 台账原名特例：产融险种=「燃气业务佣金收入」（无「其中：」前缀，与保费侧同名行形态不同系台账原文） */
+  insStruct('in-comm-struct-org',[
+    ['机构','机构业务佣金收入',0,'stg stb'],
+    ['其中：市场','机构市场化业务佣金收入',36,'stg stge'],
+    ['财险','财险佣金收入',24],
+    ['团险','团险佣金收入',24]]);
+  insStruct('in-comm-struct-corp',[
+    ['产融','产融业务佣金收入',0,'stg stb'],
+    ['其中：市场','产融市场化业务佣金收入',36,'stg stge'],
+    ['燃气业务','燃气业务佣金收入',24],
+    ['其中：华润燃气业务','其中：华润燃气业务佣金收入',36],
+    ['市场燃气业务','其中：市场燃气业务佣金收入',72],
+    ['商户保险','商户保险佣金收入',24],
+    ['银保业务','银保佣金收入',24],
+    ['产融创新场景','产融创新场景佣金收入',24]]);
+  insStruct('in-comm-struct-hk',[
+    ['香港','香港业务佣金收入',0,'stg stb'],
+    ['其中：市场','香港市场化业务佣金收入',36,'stg stge'],
+    ['商水险','商水险佣金收入',24],
+    ['员福险','员福险佣金收入',24],
+    ['寿险','寿险佣金收入',24]]);
+  /* 2026-11-30 按需求：关键管理指标双图渲染随模块删除；lineGuide/tipDividerPlugin=块外共享插件未动 */
+
 }
 
 /* ---- 资产（2026-10-13 重构）----

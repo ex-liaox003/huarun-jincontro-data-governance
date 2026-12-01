@@ -728,49 +728,49 @@ button.gq-sel:hover{box-shadow:0 2px 10px rgba(20,90,180,0.28);}
    「其中：」三个全角字符宽 = 3×12px（ Courier 回退宋体时代的 3.25em/39px 已失效，随字体同步）；
    使删除前缀后的文字与组内首条「其中：」后的首字像素级左对齐；不影响行高/字号/其他列 */
 .data-table td.indicator-name .qz-gap{padding-left:3em;}
-/* 华润保险全部报表（固定 ins01-05 + 台账 led-ins01-05）指标名称列 4 级层级规范：
+/* 华润保险全部报表（固定 ins01/02/02b/04/05 + 台账 led-同键）指标名称列 4 级层级规范：
    层级只用缩进区分（一级顶格12px/二级28px/三级44px/四级60px）+ 左对齐 + #1f2937；
    字体/字重已并入全局「.sheet-panel 列表数据 微软雅黑·12px·600」统一规则（2026-11-05），
    ins02 一级 700/下级 400 行级覆写另见下方规则；覆盖全局 lv1/lv2 右对齐规则，仅作用保险面板 */
-#panel-ins01 td.indicator-name, #panel-ins02 td.indicator-name, #panel-ins03 td.indicator-name, #panel-ins04 td.indicator-name, #panel-ins05 td.indicator-name,
-#panel-led-ins01 td.indicator-name, #panel-led-ins02 td.indicator-name, #panel-led-ins03 td.indicator-name, #panel-led-ins04 td.indicator-name, #panel-led-ins05 td.indicator-name{
+#panel-ins01 td.indicator-name, #panel-ins02 td.indicator-name, #panel-ins02b td.indicator-name, #panel-ins04 td.indicator-name, #panel-ins05 td.indicator-name,
+#panel-led-ins01 td.indicator-name, #panel-led-ins02 td.indicator-name, #panel-led-ins02b td.indicator-name, #panel-led-ins04 td.indicator-name, #panel-led-ins05 td.indicator-name{
   color:#1f2937; text-align:left; padding-right:10px;
 }
-#panel-ins01 td.indicator-name.lv0, #panel-ins02 td.indicator-name.lv0, #panel-ins03 td.indicator-name.lv0, #panel-ins04 td.indicator-name.lv0, #panel-ins05 td.indicator-name.lv0,
-#panel-led-ins01 td.indicator-name.lv0, #panel-led-ins02 td.indicator-name.lv0, #panel-led-ins03 td.indicator-name.lv0, #panel-led-ins04 td.indicator-name.lv0, #panel-led-ins05 td.indicator-name.lv0{padding-left:12px;}
-#panel-ins01 td.indicator-name.lv1, #panel-ins02 td.indicator-name.lv1, #panel-ins03 td.indicator-name.lv1,
-#panel-led-ins01 td.indicator-name.lv1, #panel-led-ins02 td.indicator-name.lv1, #panel-led-ins03 td.indicator-name.lv1{padding-left:28px;}
-#panel-ins01 td.indicator-name.lv2, #panel-ins02 td.indicator-name.lv2, #panel-ins03 td.indicator-name.lv2,
-#panel-led-ins01 td.indicator-name.lv2, #panel-led-ins02 td.indicator-name.lv2, #panel-led-ins03 td.indicator-name.lv2{padding-left:44px;}
-#panel-ins01 td.indicator-name.lv3, #panel-ins02 td.indicator-name.lv3, #panel-ins03 td.indicator-name.lv3,
-#panel-led-ins01 td.indicator-name.lv3, #panel-led-ins02 td.indicator-name.lv3, #panel-led-ins03 td.indicator-name.lv3{padding-left:60px;}
+#panel-ins01 td.indicator-name.lv0, #panel-ins02 td.indicator-name.lv0, #panel-ins02b td.indicator-name.lv0, #panel-ins04 td.indicator-name.lv0, #panel-ins05 td.indicator-name.lv0,
+#panel-led-ins01 td.indicator-name.lv0, #panel-led-ins02 td.indicator-name.lv0, #panel-led-ins02b td.indicator-name.lv0, #panel-led-ins04 td.indicator-name.lv0, #panel-led-ins05 td.indicator-name.lv0{padding-left:12px;}
+#panel-ins01 td.indicator-name.lv1, #panel-ins02 td.indicator-name.lv1, #panel-ins02b td.indicator-name.lv1,
+#panel-led-ins01 td.indicator-name.lv1, #panel-led-ins02 td.indicator-name.lv1, #panel-led-ins02b td.indicator-name.lv1{padding-left:28px;}
+#panel-ins01 td.indicator-name.lv2, #panel-ins02 td.indicator-name.lv2, #panel-ins02b td.indicator-name.lv2,
+#panel-led-ins01 td.indicator-name.lv2, #panel-led-ins02 td.indicator-name.lv2, #panel-led-ins02b td.indicator-name.lv2{padding-left:44px;}
+#panel-ins01 td.indicator-name.lv3, #panel-ins02 td.indicator-name.lv3, #panel-ins02b td.indicator-name.lv3,
+#panel-led-ins01 td.indicator-name.lv3, #panel-led-ins02 td.indicator-name.lv3, #panel-led-ins02b td.indicator-name.lv3{padding-left:60px;}
 /* 2026-11-05 按需求：华润保险 02-业务指标（固定 + 台账）—— 一级指标（lv0）整行浅灰底，
-   与二级及以下白底形成分组视觉锚点；id 选择器仅作用 ins02 两面板，其他报表/模块不受影响 */
-#panel-ins02 .data-table tbody tr.row-lv0,
-#panel-led-ins02 .data-table tbody tr.row-lv0{background:#f3f4f6;}
+   与二级及以下白底形成分组视觉锚点；id 选择器仅作用 ins02/ins02b 四面板（保费规模结构+佣金收入结构，固定+台账），其他报表/模块不受影响 */
+#panel-ins02 .data-table tbody tr.row-lv0, #panel-ins02b .data-table tbody tr.row-lv0,
+#panel-led-ins02 .data-table tbody tr.row-lv0, #panel-led-ins02b .data-table tbody tr.row-lv0{background:#f3f4f6;}
 /* 一级行指标名称加粗——2026-11-05 恢复：业务指标（固定+台账）一级指标名称 700 加粗
    （全局统一 Courier New/600 之上的行级覆写；二/三/四级跟随全局 600 不再单独设置） */
-#panel-ins02 .data-table tbody tr.row-lv0 td.indicator-name,
-#panel-led-ins02 .data-table tbody tr.row-lv0 td.indicator-name{font-weight:700;}
+#panel-ins02 .data-table tbody tr.row-lv0 td.indicator-name, #panel-ins02b .data-table tbody tr.row-lv0 td.indicator-name,
+#panel-led-ins02 .data-table tbody tr.row-lv0 td.indicator-name, #panel-led-ins02b .data-table tbody tr.row-lv0 td.indicator-name{font-weight:700;}
 /* 2026-11-05 修复「一级加粗看不出效果」：中文经 Courier New 回退到宋体后为合成加粗——
    字重 ≥600 一律渲染为同一种伪粗体，700 与 600 视觉无差异。故二/三/四级名称回落 400 常规，
    与一级 700 拉开真实对比（呼应此前「二/三/四级无需加粗」需求；仅名称列，数值等其他列保持全局 600） */
-#panel-ins02 .data-table tbody tr.row-lv1 td.indicator-name,
-#panel-ins02 .data-table tbody tr.row-lv2 td.indicator-name,
-#panel-ins02 .data-table tbody tr.row-lv3 td.indicator-name,
-#panel-led-ins02 .data-table tbody tr.row-lv1 td.indicator-name,
-#panel-led-ins02 .data-table tbody tr.row-lv2 td.indicator-name,
-#panel-led-ins02 .data-table tbody tr.row-lv3 td.indicator-name{font-weight:400;}
+#panel-ins02 .data-table tbody tr.row-lv1 td.indicator-name, #panel-ins02b .data-table tbody tr.row-lv1 td.indicator-name,
+#panel-ins02 .data-table tbody tr.row-lv2 td.indicator-name, #panel-ins02b .data-table tbody tr.row-lv2 td.indicator-name,
+#panel-ins02 .data-table tbody tr.row-lv3 td.indicator-name, #panel-ins02b .data-table tbody tr.row-lv3 td.indicator-name,
+#panel-led-ins02 .data-table tbody tr.row-lv1 td.indicator-name, #panel-led-ins02b .data-table tbody tr.row-lv1 td.indicator-name,
+#panel-led-ins02 .data-table tbody tr.row-lv2 td.indicator-name, #panel-led-ins02b .data-table tbody tr.row-lv2 td.indicator-name,
+#panel-led-ins02 .data-table tbody tr.row-lv3 td.indicator-name, #panel-led-ins02b .data-table tbody tr.row-lv3 td.indicator-name{font-weight:400;}
 /* lv0 行灰底/白底、合并列白底等背景规则保留 */
 /* 合并单元格列（rowspan>1，如指标分类）不加背景：跨行合并单元格的底色由整段决定，
    刷白与下方白底子行衔接，不随 lv0 行变灰 */
-#panel-ins02 .data-table tbody tr.row-lv0 td[rowspan],
-#panel-led-ins02 .data-table tbody tr.row-lv0 td[rowspan]{background:#fff;}
+#panel-ins02 .data-table tbody tr.row-lv0 td[rowspan], #panel-ins02b .data-table tbody tr.row-lv0 td[rowspan],
+#panel-led-ins02 .data-table tbody tr.row-lv0 td[rowspan], #panel-led-ins02b .data-table tbody tr.row-lv0 td[rowspan]{background:#fff;}
 /* 一级行悬停保持浅灰（避免淡金高亮覆盖分组底色）；合并列悬停同白底逻辑改为极浅灰 */
-#panel-ins02 .data-table tbody tr.row-lv0:hover,
-#panel-led-ins02 .data-table tbody tr.row-lv0:hover{background:#eceef1;}
-#panel-ins02 .data-table tbody tr.row-lv0:hover td[rowspan],
-#panel-led-ins02 .data-table tbody tr.row-lv0:hover td[rowspan]{background:#f8f9fb;}
+#panel-ins02 .data-table tbody tr.row-lv0:hover, #panel-ins02b .data-table tbody tr.row-lv0:hover,
+#panel-led-ins02 .data-table tbody tr.row-lv0:hover, #panel-led-ins02b .data-table tbody tr.row-lv0:hover{background:#eceef1;}
+#panel-ins02 .data-table tbody tr.row-lv0:hover td[rowspan], #panel-ins02b .data-table tbody tr.row-lv0:hover td[rowspan],
+#panel-led-ins02 .data-table tbody tr.row-lv0:hover td[rowspan], #panel-led-ins02b .data-table tbody tr.row-lv0:hover td[rowspan]{background:#f8f9fb;}
 .data-table td.value{font-family:"Courier New",monospace; font-weight:600;}
 /* 2026-11-05 按需求：华润银行 01-资产负债简表（固定报表 panel-01）—— 表头下全部数据单元格字体统一为
    全局正文栈（微软雅黑优先，与 03-关键监测指标「监管要求」列字体一致；此前黑体版按本轮需求替换）
@@ -2413,7 +2413,7 @@ function renderTabs(){
   const fixedKids = document.createElement('div');
   fixedKids.className = 'nav-children open';
 
-  // 二级分组：5 家公司；华润银行 11 张报表（SHEETS，2026-11-16 新增考核指标/高质量发展指标），华润资产 4 张报表（ASSET_SHEETS），华润信托 6 张报表（TRUST_SHEETS，2026-11-09 新增集团经营看板指标、高质量发展指标；2026-09-23 删除风险指标页），华润保险 5 张报表（INSURANCE_SHEETS，2026-11-27 新增考核指标、高质量发展指标），华润租赁 6 张报表（LEASE_SHEETS，2026-11-26 新增考核指标、高质量发展指标；2026-11-27 删除其他指标）
+  // 二级分组：5 家公司；华润银行 11 张报表（SHEETS，2026-11-16 新增考核指标/高质量发展指标），华润资产 4 张报表（ASSET_SHEETS），华润信托 6 张报表（TRUST_SHEETS，2026-11-09 新增集团经营看板指标、高质量发展指标；2026-09-23 删除风险指标页），华润保险 5 张报表（INSURANCE_SHEETS，2026-11-27 新增考核指标、高质量发展指标；2026-11-30 业务指标拆分为保费规模结构/佣金收入结构两张、删除关键管理指标页），华润租赁 6 张报表（LEASE_SHEETS，2026-11-26 新增考核指标、高质量发展指标；2026-11-27 删除其他指标）
   // 默认全部收起（open:false），点击分组标题后展开
   const groups = [
     {label:'华润银行', open:false, data:SHEETS},
@@ -2859,9 +2859,9 @@ function renderPanel(key, s){
       <div class="overview-area" id="overview-${key}">
     `;
 
-    // KPI cards：无数据期间数值显示 N/A（同比/较年初由 deltaSpan 置 N/A）；华润资产卡片与华润保险业务指标(ins02)、华润银行损益表简表(02)/收入结构(04)/成本结构(05)删除较年初行；
+    // KPI cards：无数据期间数值显示 N/A（同比/较年初由 deltaSpan 置 N/A）；华润资产卡片与华润保险业务指标(ins02 保费规模结构/ins02b 佣金收入结构)、华润银行损益表简表(02)/收入结构(04)/成本结构(05)删除较年初行；
     // 华润租赁收入结构(lease01)改用单卡片级 k.noYtd（营业收入/利润总额不显示较年初，质效比率卡片保留），不走整表 hideYtd
-    const hideYtd = key.indexOf('asset') === 0 || key === 'ins02' || key === 'trust01' || key === '02' || key === '05' || key === '04';
+    const hideYtd = key.indexOf('asset') === 0 || key === 'ins02' || key === 'ins02b' || key === 'trust01' || key === '02' || key === '05' || key === '04';
     /* 2026-11-04 按需求：固定报表面板数字统一 2 位小数（千分位+2dp，fmtThousand 保留符号与 %/ppt 单位；非数值原样）
        2026-11-10 按需求：华润资产卡片「亿元」→「万元」展示层换算（kpiWan，仅视图，源 kpi 数据不动） */
     const fmtKpi = k => ({...k, value:fmtThousand(k.value), trend:fmtThousand(k.trend), ytd:fmtThousand(k.ytd)});
