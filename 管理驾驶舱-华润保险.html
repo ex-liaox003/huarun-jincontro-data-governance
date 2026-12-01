@@ -2049,12 +2049,16 @@ button.gq-sel:hover{box-shadow:0 2px 10px rgba(20,90,180,0.28);}
    2026-12-01 按需求（市场行缩进两字宽）：市场行内联缩进 22→36px（=合计行文本起点12+两汉字24，首字紧跟「构/融/港」后）；名称列 min 88→96px（36+5字×12 恰容=防省略号）；≤1440 卡距 8→5+cbd 10→8 补回 1351 档预算。
    2026-12-01 按需求（值组右移）：名称列 minmax(X,1fr) 吸收富余 → 数值五列成组贴行右缘（仅剩 cbd 内衬+行右衬 2px 少量留白）；
    名称起点与五列定宽/对齐全不变、字号颜色三角不动 */
-#moduleLeader #v-ins .in-struct .strow.sgrid{display:grid;grid-template-columns:minmax(96px,1fr) 92px 39px 50px 30px 66px;gap:0 5px;align-items:baseline;flex:none}
-#moduleLeader #v-ins #in-struct-corp .strow.sgrid,#moduleLeader #v-ins #in-comm-struct-corp .strow.sgrid{grid-template-columns:minmax(144px,1fr) 92px 39px 50px 30px 66px}
+#moduleLeader #v-ins .in-struct .strow.sgrid{display:grid;grid-template-columns:minmax(96px,1fr) 86px 38px 50px 29px 50px;gap:0 2px;align-items:baseline;flex:none}  /* 2026-12-01 列距5→3+c6 66→50(较上年%化后串长≤▲16.80%)+c2 84→80(11px值) */
+/* 2026-12-01 按需求（机构卡长名）：「其中：市场化业务保费规模」12字×10px（用户授权适当缩小，36 缩进锚「规」不动）→ 本卡名称列 min 158 恰容不出省略号；仅保费侧 org 卡（佣金侧短名不受影响） */
+#moduleLeader #v-ins #in-struct-org .strow.sgrid,#moduleLeader #v-ins #in-struct-hk .strow.sgrid{grid-template-columns:minmax(156px,1fr) 86px 38px 50px 29px 50px}  /* 2026-12-01 香港卡长名同机构卡处理 */
+#moduleLeader #v-ins #in-struct-org .strow.stge>.c1,#moduleLeader #v-ins #in-struct-corp .strow.stge>.c1,#moduleLeader #v-ins #in-struct-hk .strow.stge>.c1,#moduleLeader #v-ins #in-comm-struct-org .strow.stge>.c1,#moduleLeader #v-ins #in-comm-struct-corp .strow.stge>.c1,#moduleLeader #v-ins #in-comm-struct-hk .strow.stge>.c1{font-size:10px}  /* 2026-12-01 佣金侧 stge 长名同降档 */  /* 2026-12-01 产融卡同机构卡长名处理（仅保费侧两卡，佣金侧短名 12px 不变） */
+#moduleLeader #v-ins #in-struct-corp .strow.sgrid,#moduleLeader #v-ins #in-comm-struct-corp .strow.sgrid{grid-template-columns:minmax(156px,1fr) 86px 38px 50px 29px 50px}
+#moduleLeader #v-ins #in-comm-struct-org .strow.sgrid,#moduleLeader #v-ins #in-comm-struct-hk .strow.sgrid{grid-template-columns:minmax(156px,1fr) 86px 38px 50px 29px 50px}  /* 2026-12-01 佣金侧长名并轨：与保费侧六列需求一致 */  /* 2026-12-01 产融卡长名「其中：市场化业务保费规模」36+12字×10=156≤158（佣金侧共享本规则，最长名144不受影响） */
 #moduleLeader #v-ins .in-struct .strow.sgrid .c{min-width:0;white-space:nowrap;overflow:visible}
 #moduleLeader #v-ins .in-struct .strow.sgrid .c1{font-size:12px;overflow:hidden;text-overflow:ellipsis}  /* 兜底：物理极限外名称省略号防压叠数值（当前各档预算内不触发） */
-#moduleLeader #v-ins .in-struct .strow.sgrid .c2{text-align:right;font-size:12.5px;font-weight:800;color:#17427d;font-variant-numeric:tabular-nums}
-#moduleLeader #v-ins .in-struct .strow.sgrid .c2 small{font-size:9px;font-weight:500;color:var(--dim);margin-left:2px}
+#moduleLeader #v-ins .in-struct .strow.sgrid .c2{text-align:right;font-size:11px;font-weight:800;color:#17427d  /* 2026-12-01 按需求：指标值字号缩小（800 字重+藏蓝保持层级） */;font-variant-numeric:tabular-nums}
+#moduleLeader #v-ins .in-struct .strow.sgrid .c2 small{margin-left:2px}  /* 2026-12-01 按需求：「万元」字号/字重/颜色全同指标值（11px·800·#17427d 经继承） */
 #moduleLeader #v-ins .in-struct .strow.sgrid .c3,#moduleLeader #v-ins .in-struct .strow.sgrid .c5{font-size:9.5px;font-weight:400;color:#7a8ba6}
 #moduleLeader #v-ins .in-struct .strow.sgrid .c4{font-size:10.5px;font-weight:700;font-variant-numeric:tabular-nums}
 #moduleLeader #v-ins .in-struct .strow.sgrid .c4 i.yoy{margin-left:0}
@@ -2066,10 +2070,12 @@ button.gq-sel:hover{box-shadow:0 2px 10px rgba(20,90,180,0.28);}
    机构/香港卡需求≈339px 分窄列；1351px 视口起三卡行宽预算全满足（留 ≥3px 容差）（ cbd：机构≈340/产融≈497/香港≈340），模块内部字号/颜色/缩进零改动；
    ≤1350（1280 档物理极限，强并排必截断）仍退单列 */
 /* 2026-12-01 按需求：三卡常驻横向并排（一行三卡），仅 ≤1350（1280 物理极限档，强并排必截断）退单列。预算（保守度量）：行需求 org/hk=96+302=398、corp=144+302=446（数值组 92+39+50+30+66+4×5=302）；卡=行+边框2+cbd(≤1440 收紧 8×2)+行右衬2 → 418/466；1362 档可用=1362−52−8(卡距 4×2)=1302=需求闭合；1366 余 4、1440 余 78、1600+ fr 富余 */
-#moduleLeader #v-ins .grid.g3.in-struct{grid-template-columns:minmax(0,418fr) minmax(0,466fr) minmax(0,418fr)}
-@media(max-width:1440px){#moduleLeader #v-ins .grid.g3.in-struct{gap:4px}#moduleLeader #v-ins .in-struct .card .cbd{padding-left:8px;padding-right:8px}}
-/* 2026-12-01 修漏：≤1350（1280 档）三卡并排物理不足（可用 1212<需求 1282）→ 单列堆叠兜底（该规则在上一轮 1760→常驻并排替换时被连带删除，断言因正则误命中 ins-struct2 同名串而假绿，本轮恢复） */
-@media(max-width:1361px){#moduleLeader #v-ins .grid.g3.in-struct{grid-template-columns:1fr}}  /* 2026-12-01 产融阶梯缩进后复算：并排需 ≥1362（1361 档可用 1301<需求 1302）——兜底断点 1350→1361 */
+/* 2026-12-01 按需求：三卡强制同一行横向并排（堆叠兜底全撤）。minmax(480px,1fr)=卡片硬下限（480 为窄档紧收后完整行需求，
+   保证六列内容永不截断/不折行）；≥1533 视口三卡整行自然放下无滚动条（1536 每卡 492、1600+ 均分更宽）；
+   1366/1440 等不足档=三卡同行+模块行内横向滚动（overflow-x:auto，不遮挡不省略，横向拖动查看全部） */
+#moduleLeader #v-ins .grid.g3.in-struct{grid-template-columns:repeat(3,minmax(433px,1fr))  /* 2026-12-01 较上年%化轮极限收敛：行420(156+80+38+50+29+50+列距15+右衬2)+cbd10+边框2=432 */;overflow-x:auto}
+@media(max-width:1599px){#moduleLeader #v-ins .grid.g3.in-struct{gap:4px}#moduleLeader #v-ins .in-struct .card .cbd{padding-left:5px;padding-right:5px}}
+/* 2026-12-01 修漏：≤1350（1280 档）三卡并排物理不足（可用 1212<需求 1282）→ 单列堆叠兜底（该规则在上一轮 1760→常驻并排替换时被连带删除，断言因正则误命中 ins-struct2 同名串而假绿，本轮恢复） */  /* 2026-12-01 机构卡长名 158 列后：并排窄档总需求≈1380（含滚动条余量）→ 1366/1440 笔记本档堆叠，≥1451 并排 */  /* 2026-12-01 产融阶梯缩进后复算：并排需 ≥1362（1361 档可用 1301<需求 1302）——兜底断点 1350→1361 */
 
 /* 2026-11-30 按需求：struct 行强制单行（豁免全局 .strow{flex-wrap:wrap} 兜底——挤压时旧机制折两行/占比掉行；bd 卡同机制 nowrap+贴右），行内字体/颜色/缩进/列宽零改动 */
 #moduleLeader #v-ins .in-struct .strow{justify-content:flex-start;gap:8px;padding-right:2px;flex-wrap:nowrap}
@@ -2262,19 +2268,19 @@ button.gq-sel:hover{box-shadow:0 2px 10px rgba(20,90,180,0.28);}
        占比分母=ins02 保费规模总计（与上方业务结构占比两饼同源同口径）；「其中：」行缩进=图示层级 -->
   <div class="secttl"><b class="ttl">保费规模结构</b></div>
   <div class="grid g3 row in-struct" style="margin-bottom:0">
-    <div class="card"><div class="chd">机构业务 <span class="tag">万元 · 本年累计</span></div><div class="cbd"><div id="in-struct-org"></div></div></div>
-    <div class="card"><div class="chd">产融业务 <span class="tag">万元 · 本年累计</span></div><div class="cbd"><div id="in-struct-corp"></div></div></div>
-    <div class="card"><div class="chd">香港业务 <span class="tag">万元 · 本年累计</span></div><div class="cbd"><div id="in-struct-hk"></div></div></div>
+    <div class="card"><div class="chd">机构业务 <span class="tag">本年累计</span>  </div><div class="cbd"><div id="in-struct-org"></div></div></div>
+    <div class="card"><div class="chd">产融业务 <span class="tag">本年累计</span>  </div><div class="cbd"><div id="in-struct-corp"></div></div></div>
+    <div class="card"><div class="chd">香港业务 <span class="tag">本年累计</span>  </div><div class="cbd"><div id="in-struct-hk"></div></div></div>
   </div>
 
   <!-- 佣金收入结构（2026-12-01 按需求新增：整套复制上方「保费规模结构」——三卡 g3 并排/六列定宽对齐/圆角浅蓝组/组末虚线/
        三档阶梯缩进（父12→险种24与次字纵齐→其中：市场36）全部沿用 .in-struct 同一套作用域 CSS 与 .sgrid 渲染器；
        科目=对应保费科目名的「佣金收入」兄弟行（ins02 台账真实行直读，17 科目 MISS=0；银保=「银保佣金收入」无业务二字为台账原名） -->
-  <div class="secttl"><b class="ttl">佣金收入结构</b></div>
+  <div class="secttl"><b class="ttl">业务收入结构</b>  <!-- 2026-12-01 按需求：佣金收入结构→业务收入结构 --></div>
   <div class="grid g3 row in-struct" style="margin-bottom:0">
-    <div class="card"><div class="chd">机构业务 <span class="tag">万元 · 本年累计</span></div><div class="cbd"><div id="in-comm-struct-org"></div></div></div>
-    <div class="card"><div class="chd">产融业务 <span class="tag">万元 · 本年累计</span></div><div class="cbd"><div id="in-comm-struct-corp"></div></div></div>
-    <div class="card"><div class="chd">香港业务 <span class="tag">万元 · 本年累计</span></div><div class="cbd"><div id="in-comm-struct-hk"></div></div></div>
+    <div class="card"><div class="chd">机构业务 <span class="tag">本年累计</span>  </div><div class="cbd"><div id="in-comm-struct-org"></div></div></div>
+    <div class="card"><div class="chd">产融业务 <span class="tag">本年累计</span>  </div><div class="cbd"><div id="in-comm-struct-corp"></div></div></div>
+    <div class="card"><div class="chd">香港业务 <span class="tag">本年累计</span>  </div><div class="cbd"><div id="in-comm-struct-hk"></div></div></div>
   </div>
 </section>
 </main>
@@ -11841,7 +11847,7 @@ function drawIns(){
       var v=m(tAct('ins02',r[1])||0);
       var yv=parseFloat(String(tYoY('ins02',r[1])).replace(/[+%,，]/g,''));
       var diff=(v!=null&&isFinite(yv)&&yv!==-100)? v-v/(1+yv/100) : null;
-      var dq=diff==null?'—':(diff<0?'▼ '+Math.abs(diff).toFixed(2):'▲ '+diff.toFixed(2));  /* 2026-12-01 按需求：去值内「万元」重复后缀（卡头 tag=万元 · 本年累计），为三卡并排腾列宽 */
+      var dq=diff==null?'—':(diff<0?'▼ ':'▲ ')+Math.abs(yv).toFixed(2)+'%';  /* 2026-12-01 按需求：较上年=增速百分比 2 位小数（该口径下 ≡累计同比恒等——ins02 无独立较上年列，接台账补列后可替换真实值） */
       return '<div class="strow sgrid'+(r[3]?' '+r[3]:'')+'"><span class="c c1"'+(r[2]?' style="padding-left:'+r[2]+'px"':'')+'>'+r[0]+'</span>'+
         '<i class="c c2">'+tilNum(v,'')+'<small>万元</small></i>'+
         '<span class="c c3">累计同比</span>'+
@@ -11853,13 +11859,13 @@ function drawIns(){
      拆分的交叉口径（属机构一部分、不与财险/团险并列、不参与险种求和）→ 前两行 .stg 浅蓝组底成组、组末 .stge 虚线分界，
      虚线下险种明细（财险/团险）白底——两套统计维度视觉分离 */
   insStruct('in-struct-org',[
-    ['机构','机构业务保费规模',0,'stg stb'],  /* 2026-12-01 按需求：机构行名称加粗（父级总额行） */
-    ['其中：市场','机构市场化业务保费规模',36,'stg stge'],  /* 2026-12-01 按需求：缩进错位一档（22px≠险种 8px），避免误读为并列险种 */
+    ['保费规模总计','机构业务保费规模',0,'stg stb'],  /* 2026-12-01 按需求：改显示名，取数行=机构业务保费规模不变 */,  /* 2026-12-01 按需求：机构行名称加粗（父级总额行） */
+    ['其中：市场化业务保费规模','机构市场化业务保费规模',36,'stg stge'],  /* 2026-12-01 按需求：全名直出（36 缩进与「规」纵齐=现状已满足）；12字长名本卡 c1 降 10px+列min 158 单行完整 */,  /* 2026-12-01 按需求：缩进错位一档（22px≠险种 8px），避免误读为并列险种 */
     ['财险','财险保费规模',24],  /* 2026-12-01 按需求：首字与机构行「构」纵对齐（组内衬12+机字12=24），≠市场行36 */
     ['团险','团险保费规模',24]]);  /* 同上 */
   insStruct('in-struct-corp',[
-    ['产融','产融业务保费规模',0,'stg stb'],  /* 2026-12-01 按需求：与机构卡同款浅蓝圆角组 */
-    ['其中：市场','产融市场化业务保费规模',36,'stg stge'],  /* 22px 错位缩进+组末虚线=机构卡同规范 */
+    ['保费规模总计','产融业务保费规模',0,'stg stb'],  /* 2026-12-01 按需求：改显示名，取数行=产融业务保费规模不变（=本卡产融保费合计） */,  /* 2026-12-01 按需求：与机构卡同款浅蓝圆角组 */
+    ['其中：市场化业务保费规模','产融市场化业务保费规模',36,'stg stge'],  /* 2026-12-01 按需求：全名直出（36 缩进与「规」纵齐=现状已满足）；12字长名本卡 c1 降 10px+列min 158 单行完整 */,  /* 22px 错位缩进+组末虚线=机构卡同规范 */
     ['燃气业务','燃气业务保费规模',24],
     ['其中：华润燃气业务','其中：华润燃气业务保费规模',36],
     ['市场燃气业务','其中：市场燃气业务保费规模',72],
@@ -11867,21 +11873,21 @@ function drawIns(){
     ['银保业务','银保保费规模',24],
     ['产融创新场景','产融创新场景保费规模',24]]);
   insStruct('in-struct-hk',[
-    ['香港','香港业务保费规模',0,'stg stb'],  /* 2026-12-01 按需求：与机构卡同款浅蓝圆角组 */
-    ['其中：市场','香港市场化业务保费规模',36,'stg stge'],
+    ['保费规模总计','香港业务保费规模',0,'stg stb'],  /* 2026-12-01 按需求：改显示名，取数行=香港业务保费规模不变（=本卡香港保费合计） */,  /* 2026-12-01 按需求：与机构卡同款浅蓝圆角组 */
+    ['其中：市场化业务保费规模','香港市场化业务保费规模',36,'stg stge'],  /* 2026-12-01 按需求：全名直出（36 缩进与「规」纵齐=现状已满足；险种三行 24=「费」纵齐不动）；12字长名 c1 10px+列min 158 单行完整 */,
     ['商水险','商水险保费规模',24],
     ['员福险','员福险保费规模',24],
     ['寿险','寿险保费规模',24]]);  /* 2026-12-01 按需求：险种三行首字与「港」纵齐（文本起点12+1字=24），市场行36 保持港后一位 */
   /* 2026-12-01 按需求：佣金收入结构（行集=保费规模结构逐行镜像，直读 ins02 佣金兄弟行）
      ⚠ 台账原名特例：产融险种=「燃气业务佣金收入」（无「其中：」前缀，与保费侧同名行形态不同系台账原文） */
   insStruct('in-comm-struct-org',[
-    ['机构','机构业务佣金收入',0,'stg stb'],
-    ['其中：市场','机构市场化业务佣金收入',36,'stg stge'],
+    ['业务收入合计','机构业务佣金收入',0,'stg stb'],  /* 2026-12-01 按需求：对齐保费侧长名模式（本卡机构佣金合计） */,
+    ['其中：市场化业务收入','机构市场化业务佣金收入',36,'stg stge'],  /* 2026-12-01 按需求：对齐保费侧全名（c1 10px 规则已并卡） */,
     ['财险','财险佣金收入',24],
     ['团险','团险佣金收入',24]]);
   insStruct('in-comm-struct-corp',[
-    ['产融','产融业务佣金收入',0,'stg stb'],
-    ['其中：市场','产融市场化业务佣金收入',36,'stg stge'],
+    ['业务收入合计','产融业务佣金收入',0,'stg stb'],  /* 同上 */,
+    ['其中：市场化业务收入','产融市场化业务佣金收入',36,'stg stge'],  /* 同上 */,
     ['燃气业务','燃气业务佣金收入',24],
     ['其中：华润燃气业务','其中：华润燃气业务佣金收入',36],
     ['市场燃气业务','其中：市场燃气业务佣金收入',72],
@@ -11889,8 +11895,8 @@ function drawIns(){
     ['银保业务','银保佣金收入',24],
     ['产融创新场景','产融创新场景佣金收入',24]]);
   insStruct('in-comm-struct-hk',[
-    ['香港','香港业务佣金收入',0,'stg stb'],
-    ['其中：市场','香港市场化业务佣金收入',36,'stg stge'],
+    ['业务收入合计','香港业务佣金收入',0,'stg stb'],  /* 同上 */,
+    ['其中：市场化业务收入','香港市场化业务佣金收入',36,'stg stge'],  /* 同上 */,
     ['商水险','商水险佣金收入',24],
     ['员福险','员福险佣金收入',24],
     ['寿险','寿险佣金收入',24]]);
