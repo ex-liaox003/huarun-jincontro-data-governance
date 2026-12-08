@@ -10791,7 +10791,7 @@ function bkDonut(cid, labels, vals, cols, opts){ opts=opts||{};
       {label:'构成',data:vals,backgroundColor:cols,borderColor:'#ffffff',borderWidth:1.5,
        borderRadius:function(c){ var v=c.dataset.data[c.dataIndex]||0; return (tot>0 && v/tot<0.02)?0:(opts.radius!=null?opts.radius:7); },
        borderSpacing:3,hoverOffset:7}]},
-    options:Object.assign(base({tooltip:{enabled:false,external:pieTipExternal(),callbacks:lb,title:{display:!!yoyArr}}}),
+    options:Object.assign(base({tooltip:Object.assign({enabled:false,external:pieTipExternal(),callbacks:lb,title:{display:!!yoyArr}},opts.noTip!=null?{filter:function(it){return it.dataIndex!==opts.noTip}}:{})}),  /* 2026-12-02 按需求：opts.noTip=该扇区悬停不弹提示（同步银行页机制） */
       {cutout:opts.cutout||'66%',layout:{padding:6}})});
 }
 /* 双环构成饼（2026-10-28 按需求，条线营收构成）：内环=本年累计、外环=去年全年（浅色半透明同色系）
@@ -11241,10 +11241,12 @@ function drawBank(){
     var full=vals.reduce(function(a,b){return a+b;},0);
     var cols=[BK_PIE[0],BK_PIE[2],BK_PIE[4]];
     bkDestroyCanvases(/^c-bk-loan$/);
-    bkDonut('c-bk-loan',loanDisp,vals,cols,{yoy:loanYoys,kind:'time'});
+    bkDonut('c-bk-loan',loanDisp,vals,cols,{yoy:loanYoys,kind:'time',noTip:2});  /* 2026-12-02 按需求：第3片（其他=轧差）悬停不弹泡 */
     bkDonutCenter('bk-loan-center',full,'贷款 · 亿元','sm');
     var el=document.getElementById('bk-loan-rows');
     if(el) el.innerHTML=loanNames.map(function(n,i){
+      /* 2026-12-02 按需求：删「其他贷款」文字条目（饼图扇区/中心合计/占比分母零改动，轧差仍在图形与勾稽中） */
+      if(i>1) return '';
       return bkCompRow(cols[i],loanDisp[i],vals[i],loanYoys[i],'占比 '+(vals[i]/full*100).toFixed(2)+'%',1); }).join('');
   })();
   /* 贷款五级分类饼、监管红线监测两模块 2026-10-28 按需求整体删除（HTML+JS 同步移除） */

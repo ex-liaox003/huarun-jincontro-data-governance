@@ -1606,7 +1606,13 @@ button.gq-sel:hover{box-shadow:0 2px 10px rgba(20,90,180,0.28);}
 #moduleLeader .stx .budrow .btxt{font-size:11px;color:#33547e;flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:600}
 #moduleLeader .stx .budrow .btxt b{color:#17427d;font-weight:800}
 /* 业绩指标双表名称栏（2026-11-10 按需求：删除蓝渐变背景与白点，仅显示标题文字） */
-#moduleLeader #v-bank .chd.chd-perf,#moduleLeader #v-banks .chd.chd-perf,#moduleLeader #v-trust .chd.chd-perf{background:none;padding:8px 12px 2px;color:#0d6ef0;font-weight:700;letter-spacing:0}  /* 2026-11-10 按需求：标题文字用名称栏背景同族主蓝 #0d6ef0；简版（#v-banks 挂载态）同步 */
+#moduleLeader #v-bank .chd.chd-perf,#moduleLeader #v-banks .chd.chd-perf,#moduleLeader #v-trust .chd.chd-perf{background:none;padding:8px 12px 2px;color:#0d6ef0;font-weight:700;letter-spacing:0}
+/* 2026-12-02 按需求：业绩指标两卡等高——左「高质量发展指标」(8行)卡随右「考核指标」(11行)拉伸，
+   缺行部分卡体留白（表格自然顶对齐，不拉伸行高）。网格 align-items:stretch 已拉伸容器 div#ts-perf/#ts-kh，
+   但内部 .card 默认高度=内容高 → 补 flex 传导链：卡撑满容器、cbd flex-grow 吃剩余高度 */
+#moduleLeader #v-trust #ts-perf,#moduleLeader #v-trust #ts-kh{display:flex;flex-direction:column}
+#moduleLeader #v-trust #ts-perf .card,#moduleLeader #v-trust #ts-kh .card{flex:1;min-height:0;display:flex;flex-direction:column}
+#moduleLeader #v-trust #ts-perf .card .cbd,#moduleLeader #v-trust #ts-kh .card .cbd{flex:1}  /* 2026-11-10 按需求：标题文字用名称栏背景同族主蓝 #0d6ef0；简版（#v-banks 挂载态）同步 */
 #moduleLeader #v-bank .chd.chd-perf::before,#moduleLeader #v-banks .chd.chd-perf::before,#moduleLeader #v-trust .chd.chd-perf::before{content:none}
 /* 2026-11-10 按需求：总览「业务单元利润表」卡头净化——无背景条、无白点、无底部分隔线，仅标题文字 */
 #moduleLeader #v-overview .chd.chd-plain{background:none;border-bottom:none;color:#0d6ef0;font-weight:700;padding:9px 14px 0;letter-spacing:0}
@@ -2136,7 +2142,8 @@ button.gq-sel:hover{box-shadow:0 2px 10px rgba(20,90,180,0.28);}
 <section class="view on" id="v-trust">
   <!-- ① 核心经营指标：利润链三 hero 同行（KPI大字=累计 · 趋势=本月数，规则①）+ 效益与规模六卡（规则④：比率/存量不同尺度不入图） -->
   <div class="secttl"><b class="ttl">核心经营指标</b></div>
-  <div class="grid g3 row">
+  <!-- 2026-12-02 按需求：第一行删「净利润（含国信）」（g3→g2 两卡等宽）；新增第二行=复制第一行卡片结构的除国信口径两卡 -->
+  <div class="grid g2 row">
     <div class="card"><div class="chd chd-fkk">总收入（含国信）</div><div class="cbd">
       <div class="kpihero" id="ts-hero-rev"></div>
       <div class="chartbox" style="height:158px"><canvas id="c-ts-t-rev"></canvas></div>
@@ -2147,16 +2154,24 @@ button.gq-sel:hover{box-shadow:0 2px 10px rgba(20,90,180,0.28);}
       <div class="chartbox" style="height:158px"><canvas id="c-ts-t-prof"></canvas></div>
       <div class="chartlg"><span class="lg-bar"></span>本月数<span class="lg-line"></span>月度同比</div>
     </div></div>
-    <div class="card"><div class="chd chd-fkk">净利润（含国信）</div><div class="cbd">
-      <div class="kpihero" id="ts-hero-net"></div>
-      <div class="chartbox" style="height:158px"><canvas id="c-ts-t-net"></canvas></div>
+  </div>
+  <div class="grid g2 row">
+    <div class="card"><div class="chd chd-fkk">总收入（除国信）</div><div class="cbd">
+      <div class="kpihero" id="ts-hero-rev2"></div>
+      <div class="chartbox" style="height:158px"><canvas id="c-ts-t-rev2"></canvas></div>
+      <div class="chartlg"><span class="lg-bar"></span>本月数<span class="lg-line"></span>月度同比</div>
+    </div></div>
+    <div class="card"><div class="chd chd-fkk">利润总额（除国信）</div><div class="cbd">
+      <div class="kpihero" id="ts-hero-prof2"></div>
+      <div class="chartbox" style="height:158px"><canvas id="c-ts-t-prof2"></canvas></div>
       <div class="chartlg"><span class="lg-bar"></span>本月数<span class="lg-line"></span>月度同比</div>
     </div></div>
   </div>
   <div class="card row" style="margin-bottom:0"><div class="cbd">
     <!-- 2026-11-18 按需求：「效益与规模」组标题=保险「效益与价值」同款（stgrp-cap 纯文字标题行——无背景/无竖线/蓝字 12.5px 加粗；原 chd 卡头删除，口径说明降为 .lite 灰注） -->
     <div class="stgrp-cap" style="margin-top:0">效益与规模</div>
-    <div class="bkgrid6" id="ts-eff-cards"></div>
+    <!-- 2026-12-02 按需求：六卡→四收入项（bkgrid6→bkgrid4 一行四卡） -->
+    <div class="bkgrid4" id="ts-eff-cards"></div>
   </div></div>
 
   <!-- ② 业绩指标（2026-11-18 按需求改名+改版）：原「业绩合同指标」六卡整体替换为高质量指标表格——
@@ -2165,21 +2180,14 @@ button.gq-sel:hover{box-shadow:0 2px 10px rgba(20,90,180,0.28);}
   <div class="secttl"><b class="ttl">业绩指标</b></div>
   <div class="grid g2 row" style="align-items:stretch;margin-bottom:0">
     <div id="ts-perf"></div>
-    <!-- 2026-11-19 按需求：双口径卡绘图区加高、底部多余留白收紧。
-         根因：卡片被 grid align-items:stretch 拉到与左列业绩表卡同高（~302px），而画布原固定 168px，
-         多出 ~85px 全部堆在画布下方成为死白 → 柱子看起来矮、卡片下半部空。
-         改法：卡体改 flex 纵向、chartbox 用 flex:1 自动吃满剩余竖向空间（min-height:200px 兜底防塌），
-         cbd 上下内边距 13→6px。好处=任意视口宽度下绘图区高度自适应卡高，柱随之增高且不溢出、不残留白。
-         Y 轴范围（YAX 未动）、柱配色（GOLD/#4d94ff）、柱顶数值（barValLabel）、图例、轴标签文字全部原样。 -->
-    <div class="card" style="display:flex;flex-direction:column"><div class="chd chd-tr">双口径对比 <span class="tag">亿元 · 本年累计</span></div><div class="cbd" style="flex:1;min-height:0;display:flex;flex-direction:column;padding-top:6px;padding-bottom:6px">
-      <div class="chartbox" style="flex:1;min-height:200px;height:auto"><canvas id="c-ts-gx"></canvas></div>
-      <div id="ts-gx-rows"></div>
-    </div></div>
+    <!-- 2026-12-02 按需求：「双口径对比」卡删除（含国信/除国信对照由上方核心经营 hero 四卡承担），
+         同位新增「考核指标」表（五列含进度条版式同款）；行集=信托口径 11 行按用户截图（JS 装配块三档取数注释在位） -->
+    <div id="ts-kh"></div>
   </div>
 
   <!-- ③ 收入与规模（2026-11-18 按需求改名+重排：原「收入构成与双口径」；左=收入构成饼(原样)、右=分条线业务规模(自④区移入)；
        2026-11-19 按需求：两卡更名=左「业务收入 · 除国信」(tag 本年累计)、右「业务规模」(tag 本月末)） -->
-  <div class="secttl"><b class="ttl">收入与规模</b></div>
+  <div class="secttl"><b class="ttl">收入结构</b></div>
   <div class="grid g2 row">
     <div class="card"><div class="chd chd-tr">业务收入 · 除国信 <span class="tag">本年累计</span></div><div class="cbd">
       <div class="donutwrap bd">
@@ -2188,25 +2196,26 @@ button.gq-sel:hover{box-shadow:0 2px 10px rgba(20,90,180,0.28);}
         <div id="ts-rev-rows"></div>
       </div>
     </div></div>
-    <div class="card"><div class="chd chd-tr">业务规模 <span class="tag">本月末</span></div><div class="cbd">
+    <div class="card"><div class="chd chd-tr">华润元大基金收入 <span class="tag">本年累计</span></div><div class="cbd">
       <div class="donutwrap bd">
-        <div style="position:relative;height:200px"><div class="chartbox" style="height:200px"><canvas id="c-ts-scale"></canvas></div>
-          <div class="donut-total" id="ts-scale-center"></div></div>
-        <div id="ts-scale-rows"></div>
+        <div style="position:relative;height:200px"><div class="chartbox" style="height:200px"><canvas id="c-ts-fund-pie"></canvas></div>
+          <div class="donut-total" id="ts-fund-center"></div></div>
+        <div id="ts-fund-rows"></div>
       </div>
     </div></div>
   </div>
 
   <!-- ④ 业务结构（2026-11-18 按需求调整：分条线业务规模移入「收入与规模」行，本区余两张卡 g2 并列：
        元大基金管理规模=饼（2026-11-19 按需求替换原信托新三分类构成；公募+专户两行·中心=元大基金管理规模）｜资金运用规模=饼+cols3 明细
-       2026-11-19 按需求：区名「规模与业务结构」→「业务结构」；两卡左右互换=资金运用规模放左、元大基金管理规模放右） -->
-  <div class="secttl"><b class="ttl">业务结构</b></div>
+       2026-11-19 按需求：区名「规模与业务结构」→「业务结构」；两卡左右互换=资金运用规模放左、元大基金管理规模放右；
+       2026-12-02 两轮：左卡数据面换=华润元大基金收入；同需求再与③区右卡「业务规模」对调（业务规模移入本区左侧、元大基金收入移入③区右，见两区 HTML）） -->
+  <div class="secttl"><b class="ttl">规模结构</b></div>
   <div class="grid g2 row" style="margin-bottom:0">
-    <div class="card"><div class="chd chd-tr">资金运用规模 <span class="tag">本月末</span></div><div class="cbd">
+    <div class="card"><div class="chd chd-tr">业务规模 <span class="tag">本月末</span></div><div class="cbd">
       <div class="donutwrap bd">
-        <div style="position:relative;height:200px"><div class="chartbox" style="height:200px"><canvas id="c-ts-fund-pie"></canvas></div>
-          <div class="donut-total" id="ts-fund-center"></div></div>
-        <div id="ts-fund-rows"></div>
+        <div style="position:relative;height:200px"><div class="chartbox" style="height:200px"><canvas id="c-ts-scale"></canvas></div>
+          <div class="donut-total" id="ts-scale-center"></div></div>
+        <div id="ts-scale-rows"></div>
       </div>
     </div></div>
     <div class="card"><div class="chd chd-tr">元大基金管理规模 <span class="tag">本月末</span></div><div class="cbd">
@@ -9975,8 +9984,8 @@ function m(x){ return x*dateFactor(); }
 var TIP_UNIT={ 'c-bk-loan':'亿元','c-bk-dep':'亿元','c-bk-line':'亿元',
   'c-bk-t-recv':'亿元','c-bk-t-prof':'亿元','c-bk-rc-0':'亿元','c-bk-rc-1':'亿元',
   'c-bk-wf-0':'亿元','c-bk-wf-1':'亿元','c-bk-wf-2':'亿元','c-bk-wf-3':'亿元','c-bk-wf-4':'亿元','c-bk-raroc':'%','c-bk-eva':'亿元',
-  'c-ts-scale':'亿元','c-ts-rev':'亿元','c-ts-fund':'亿元','c-ts-gx':'亿元','c-ts-new3':'亿元',
-  'c-ts-t-rev':'亿元','c-ts-t-prof':'亿元','c-ts-t-net':'亿元',
+  'c-ts-scale':'亿元','c-ts-rev':'亿元','c-ts-fund':'亿元','c-ts-new3':'亿元',
+  'c-ts-t-rev':'亿元','c-ts-t-prof':'亿元','c-ts-t-rev2':'亿元','c-ts-t-prof2':'亿元',
   'c-in-prem':'万元','c-in-comm':'万元','c-in-mix':'万元',
   'c-in-t-rev':'万元','c-in-t-prof':'万元','c-in-t-prem':'万元','c-in-t-comm':'万元',
   'c-as-wf':'亿元','c-as-biz':'亿元','c-as-pl':'亿元','c-as-cmp':'亿元','c-as-risk':'亿元','c-as-cal':'亿元',
@@ -11530,7 +11539,9 @@ function drawTrust(){
   /* ① 核心经营：利润链三终点 hero 同行（规则①：KPI大字=本年累计 · 趋势图=本月数——柱=当月实际 虚线=去年同月） */
   tilHero('ts-hero-rev','trust01','总收入（含国信）'); tilMonthChart('c-ts-t-rev','trust01','总收入（含国信）','#4d94ff');
   tilHero('ts-hero-prof','trust01','利润总额（含国信）'); tilMonthChart('c-ts-t-prof','trust01','利润总额（含国信）','#4d94ff');
-  tilHero('ts-hero-net','trust01','净利润（含国信）'); tilMonthChart('c-ts-t-net','trust01','净利润（含国信）','#4d94ff');
+  /* 2026-12-02 按需求：删「净利润（含国信）」；第二行=除国信口径两卡（KPI大字=本年累计 · 趋势=本月数，与第一行同机制） */
+  tilHero('ts-hero-rev2','trust01','总收入（除国信）'); tilMonthChart('c-ts-t-rev2','trust01','总收入（除国信）','#4d94ff');
+  tilHero('ts-hero-prof2','trust01','利润总额（除国信）'); tilMonthChart('c-ts-t-prof2','trust01','利润总额（除国信）','#4d94ff');
   /* 效益与规模六卡（规则④：比率/存量和金额不同尺度→卡片行；ROE 含/除同排即口径对照） */
   var eff=document.getElementById('ts-eff-cards');
   /* 2026-11-18 按需求：效益与规模六卡对标保险「效益与价值」改版=fkkCardStack 同款（蓝渐变卡头+口径标签+
@@ -11554,7 +11565,9 @@ function drawTrust(){
         '<span class="s-dlrow">'+bkDl(cum?'累计同比':'同比',tYoY(sh,name))+
         bkDl(cum?'较上年':'较年初',tYtd(sh,name))+'</span>'+
       '</div></div></div>'; }
-  if(eff) eff.innerHTML=[['ROE（含国信）'],['ROE（除国信）'],['净资产',1,'trust01'],['资产负债率',1,'trust00'],['营业总成本',0,'trust00'],['已纳税总额',0,'trust00']].map(function(e){return tsEffCard(e[0],e[1],e[2])}).join('');  /* 2026-11-18 二次按需求：卡序=ROE×2→净资产→资产负债率→营业总成本→已纳税总额（后三项源 01-集团经营看板 trust00；资产负债率/净资产=本月末时点，营业总成本/已纳税总额=本年累计流量；信托管理规模/元大基金管理规模/总资产移出） */
+  /* 2026-12-02 按需求：效益与规模四卡=收入四项（全部 trust01 02-财务指标真实行本年累计直读，华润元大基金收入=万元口径台账原单位）
+     原六卡（ROE×2/净资产/资产负债率/营业总成本/已纳税总额）移出本模块；资产负债率/营业总成本/已纳税总额仍在下方看板数据源中 */
+  if(eff) eff.innerHTML=[['信托业务收入'],['固有业务收入'],['华润元大基金收入'],['国信投资收益']].map(function(e){return tsEffCard(e[0],0,'trust01')}).join('');
   /* ② 业绩合同指标（2026-10-26 新增，置于收入构成前——叙事顺序：结果→承诺→拆解）
      六项=华润信托年度业绩合同；占比/收益率由报表实时计算（trust03/04/05 同口径联动），
      规模子集类显示合同口径目标+关联报表基数行注；卡内达成条=合同目标完成度 */
@@ -11609,10 +11622,12 @@ function drawTrust(){
   /* ② 收入构成饼（2026-10-27 按需求改除国信口径六条线：证券受托/财富家办/公私募资管/固有/对公/行政服务；
      源 04-收入结构 trust03；财富家办映射「财富管理业务收入」行。条线口径交叠（合计≠除国信总收入），
      饼占比=各条线占六线合计之比；中心=六条线合计并在明细行注记口径。含国信口径拆解由右卡双口径条承担） */
+  /* 2026-12-02 按需求：右侧指标=证券受托/财富家办/标品资管/元大基金/固有业务/对公业务（+末行「其他收入」轧差）。
+     标品资管=trust03「其中：私募标品资管业务收入」行直读；元大基金=台账万元行折亿元入饼（e[3]=换算除数，明细同折） */
   var revParts=[['证券受托','#4d94ff','证券受托业务收入'],['财富家办','#6cc0f0','财富管理业务收入'],
-                ['公私募资管','#35c06b','公私募资管业务收入'],['固有业务','#eda14e','固有业务收入']];
-  /* 2026-11-18 按需求：对公业务、行政服务 两片删除（饼与明细行同步；四条线合计≠除国信总收入的口径特性不变） */
-  var revV=revParts.map(function(e){ return +m(tAct('trust03',e[2])||0).toFixed(2); });
+                ['标品资管','#35c06b','其中：私募标品资管业务收入'],['元大基金','#eda14e','华润元大基金收入',10000],
+                ['固有业务','#a0b4f0','固有业务收入'],['对公业务','#8fd8c8','对公业务收入']];
+  var revV=revParts.map(function(e){ return +(m(tAct('trust03',e[2])||0)/(e[3]||1)).toFixed(2); });
   var revSum=revV.reduce(function(a,b){return a+b;},0);
   tilDonut('c-ts-rev-pie',revParts.map(function(e){return e[0]}),revV,revParts.map(function(e){return e[1]}),'亿元',
     {centerEl:'ts-rev-center',centerLab:'总收入 · 亿元',cols3:1,yoys:revParts.map(function(e){return tYoY('trust03',e[2])}),rowsEl:'ts-rev-rows'});
@@ -11625,12 +11640,12 @@ function drawTrust(){
     var gap=+exTotal.toFixed(2)-revSum;
     function prevOf(sheet,nm){ var a=m(tAct(sheet,nm)||0), g=parseFloat(String(tYoY(sheet,nm)).replace(/[+%,]/g,''));
       return (!isFinite(g)||1+g/100===0)?a:a/(1+g/100); }
-    var gapPrev=prevOf('trust03','总收入（除国信）')-revParts.reduce(function(s,e){return s+prevOf('trust03',e[2])},0);
+    var gapPrev=prevOf('trust03','总收入（除国信）')-revParts.reduce(function(s,e){return s+prevOf('trust03',e[2])/(e[3]||1)},0);  /* 2026-12-02：万元行同折算 */
     var gapYoy=(gapPrev!==0&&gapPrev>0)?(gap/gapPrev-1)*100:null;
     var yoyHtml=(gapYoy==null||!isFinite(gapYoy))?'<i class="yoy flat">—</i>'
       :bkDelta((gapYoy>=0?'+':'')+gapYoy.toFixed(1)+'%','');
     var d=document.createElement('div'); d.className='strow';
-    d.innerHTML='<span><i style="display:inline-block;width:8px;height:8px;border-radius:2px;background:#9db4d0;margin-right:6px"></i>其他收入(轧差)</span>'+
+    d.innerHTML='<span><i style="display:inline-block;width:8px;height:8px;border-radius:2px;background:#9db4d0;margin-right:6px"></i>其他收入</span>'+
       '<b class="cols3"><i class="c-v">'+tilNum(gap,'亿元')+' 亿元</i>'+
       '<i class="c-y"><span class="lb">累计同比</span>'+yoyHtml+'</i>'+
       '<i class="c-p"><span class="lb">占比</span><span class="pv">'+(revSum?gap/revSum*100:0).toFixed(2)+'%</span></i></b>';
@@ -11638,16 +11653,35 @@ function drawTrust(){
   var revC=document.getElementById('ts-rev-center');
   if(revC) revC.innerHTML='<b>'+tilNum(revSum,'亿元')+'</b><small>总收入 · 亿元</small>';
   /* 盈利口径对照：含国信 / 剔除国信（规则④：同指标两口径→分组条形，柱差=国信贡献） */
-  var pairs=[['总收入','总收入（含国信）','总收入（除国信）'],['利润总额','利润总额（含国信）','利润总额（除国信）'],['净利润','净利润（含国信）','净利润（除国信）']];
-  tilDestroyCanvases('c-ts-gx');
-  mk('c-ts-gx',{type:'bar',data:{labels:pairs.map(function(p){return p[0]}),datasets:[
-      /* 2026-11-19 按需求：①含国信=橙（=总收入（含国信）hero 月度同比金线 GOLD #f59e0b）、除国信=蓝（=hero 本月数柱 #4d94ff）；
-         ②图例从右上角移至图表下方（legend 局部覆写 LGL，其他共用图不联动） */
-      {label:'含国信',__topAbove:1,data:pairs.map(function(p){ return +m(tAct('trust01',p[1])||0).toFixed(2); }),backgroundColor:GOLD,borderRadius:4},
-      {label:'剔除国信',__topAbove:1,data:pairs.map(function(p){ return +m(tAct('trust01',p[2])||0).toFixed(2); }),backgroundColor:'#4d94ff',borderRadius:4}]},
-    options:Object.assign(base({legend:Object.assign({},LGL,{position:'bottom',align:'center'})}),{scales:{y:YAX,x:NOG}})});
-  var el2=document.getElementById('ts-gx-rows');
-  if(el2) el2.innerHTML='';  /* 2026-11-18 按需求：下方 ROE（含/除国信）两行与「口径说明」行删除，图区独立成卡 */
+  /* 2026-12-02 按需求：「双口径对比」图删除，同位=考核指标表（截图 10 行）。
+     数据源=页内嵌华润保险台账 INSURANCE_SHEETS 的 ★考核行（act/bud/rate 全直读零推算）：
+     扫描序 ins01→ins02→ins03 天然=截图行序（营业收入/利润总额/ROE/EVA/华润燃气保费/香港佣金/存量占比/产融渠道保费/融融中收/市场净收入） */
+  /* 2026-12-02 二轮按需求：考核表换信托口径 11 行（行名/单位=用户截图，行序照截图）。取数三档如实标注
+     （单位换算/asNum 直读均与左侧高质量发展表 tsHQ 同族机制，不走 m() 日期缩放——考核台账口径承诺值不随日期系数动）：
+     ①直读：利润总额（含国信）/ROE（含国信）=trust01、自有资金投资收益率=trust02；
+       「金融业务收入（含国信）」=trust01「总收入（含国信）」行显示名映射（信托金融板块含国信收入合计口径；台账补同名行后改直读）
+     ②换算/派生：「主动管理类标品资管业务收入」=trust02「标品资管业务收入」亿元×10000=万元（截图单位）；
+       「财富管理与家办业务管理资产规模净新增」=trust02 财富家办业务规模 980 × 较年初+7.2% 反推净新增=规模−规模/(1+ytd)=+7.2%列→65.82
+     ③无源「—」5 行：EVA/增加值/全口径不良率/不良资产化解规模/华润元大基金净利润=信托台账 00-05 确无该行
+       （元大有「利润总额」行，利≠净利润不混用）→ 实际/目标/完成度「—」占位，接台账后按①式补真值
+     年度目标/完成度=左侧高质量表同款 estTarget 增速推算（演示值注释在位） */
+  var _wfR=tRow('trust02','财富家办业务规模'), wfA=_wfR?asNum(_wfR[TIL_COL.trust02.act]):null, wfY=_wfR?asNum(_wfR[TIL_COL.trust02.ytd]):null;  /* 净新增按较年初列（YTD 口径） */
+  var bpA=asNum(tAct('trust02','标品资管业务收入'));
+  var tsKH=[
+    {n:'金融业务收入（含国信）',u:tUn('trust01','总收入（含国信）'),act:asNum(tAct('trust01','总收入（含国信）')),y:tYoY('trust01','总收入（含国信）')},
+    {n:'利润总额（含国信）',u:tUn('trust01','利润总额（含国信）'),act:asNum(tAct('trust01','利润总额（含国信）')),y:tYoY('trust01','利润总额（含国信）')},
+    {n:'EVA',u:'亿元',act:null},
+    {n:'增加值',u:'亿元',act:null},
+    {n:'ROE（含国信）',u:'%',act:asNum(tAct('trust01','ROE（含国信）')),y:tYoY('trust01','ROE（含国信）')},
+    {n:'全口径不良率',u:'%',act:null},
+    {n:'不良资产化解规模',u:'亿元',act:null},
+    {n:'财富管理与家办业务管理资产规模净新增',u:'亿元',act:(wfA!=null&&wfY!=null&&wfY!==-100)?+(wfA-wfA/(1+wfY/100)).toFixed(2):null,y:tYoY('trust02','财富家办业务规模')},
+    {n:'主动管理类标品资管业务收入',u:'万元',act:bpA!=null?+(bpA*10000).toFixed(2):null,y:tYoY('trust02','标品资管业务收入')},
+    {n:'华润元大基金净利润',u:'万元',act:null},
+    {n:'自有资金投资收益率',u:'%',act:asNum(tAct('trust02','自有资金投资收益率')),y:tYoY('trust02','自有资金投资收益率')}
+  ].map(estTarget);
+  var khEl=document.getElementById('ts-kh');
+  if(khEl) khEl.innerHTML=insPerfTbl('考核指标',tsKH);  /* five 缺省=无五年两列，五列版式=截图同款 */
   /* ③ 元大基金管理规模饼（2026-11-19 按需求：原「信托新三分类构成」卡整体替换——
      明细=公募业务规模/专户业务规模（trust05 业务结构 06 表，两行相加 860+420=1,280 勾稽闭合），
      中心=元大基金管理规模 · 亿元 1,280（台账同名行值，与饼合计一致）；
@@ -11693,12 +11727,18 @@ function drawTrust(){
      tooltip 三行制=标题下横线+本月末/同比/占比（vLab/yLab 存量口径覆写）；明细同比台账直读（出险 ▼-12.00%） */
   tilDestroyCanvases('c-ts-fund-pie');
   (function(){
-    var fu=[['现金及流动性管理规模','#4d94ff'],['证券权益类规模','#6cc0f0'],['证券固定收益类规模','#35c06b'],
-            ['非证券类 - 剔除出险项目','#a0b4f0'],['长期股权投资','#8fd8c8'],['出险项目','#d64550']];
-    var vals=fu.map(function(e){ return +m(tAct('trust05',e[0].replace(/ - /g,'-'))||0).toFixed(1); });
-    tilDonut('c-ts-fund-pie',fu.map(function(e){return e[0]}),vals,fu.map(function(e){return e[1]}),'亿元',
-      {centerEl:'ts-fund-center',centerLab:'资金运用规模',rowsEl:'ts-fund-rows',cols3:1,vLab:'本月末',yLab:'同比',
-       yoys:fu.map(function(e){return tYoY('trust05',e[0].replace(/ - /g,'-'))})});
+    /* 2026-12-02 按需求：本卡数据面换=华润元大基金收入构成（trust03 万元行直读，单位万元；
+       vLab/yLab 走默认「本年累计/累计同比」——原本月末存量覆写随数据撤除）。
+       明细四项=债券型/货币型/权益及混合型/专户业务，末行「其他收入」=元大总收入−四项轧差
+       （当前台账勾稽 1,800+1,500+1,300+2,200=6,800=总收入 → 轧差=0.00 如实呈现，饼片零值不可见、明细行完整） */
+    var fu=[['债券型','#4d94ff','其中：债券型基金收入'],['货币型','#6cc0f0','其中：货币型基金收入'],
+            ['权益及混合型','#35c06b','其中：权益及混合型基金收入'],['专户业务','#a0b4f0','专户业务收入']];
+    var fuV=fu.map(function(e){ return +m(tAct('trust03',e[2])||0).toFixed(2); });
+    var fuGap=+((+m(tAct('trust03','华润元大基金收入')||0))-fuV.reduce(function(a,b){return a+b;},0)).toFixed(2);
+    fu.push(['其他收入','#9db4d0',null]); fuV.push(fuGap);
+    tilDonut('c-ts-fund-pie',fu.map(function(e){return e[0]}),fuV,fu.map(function(e){return e[1]}),'万元',
+      {centerEl:'ts-fund-center',centerLab:'元大基金收入 · 万元',rowsEl:'ts-fund-rows',cols3:1,
+       yoys:fu.map(function(e){return e[2]?tYoY('trust03',e[2]):'-'})});
   })();
 }
 /* 按精确 canvas id 销毁当前视图旧实例（tilDonut/tilMonthChart 与口径切换共用） */

@@ -1132,18 +1132,22 @@ button.gq-sel:hover{box-shadow:0 2px 10px rgba(20,90,180,0.28);}
 #moduleLeader .stgrid-4{grid-template-columns:repeat(4,1fr)}
 /* 一行 6 个指标卡网格（2026-10-20：业绩合同/资产负债核心科目/监管红线卡片化） */
 #moduleLeader .bkgrid6{display:grid;grid-template-columns:repeat(6,1fr);gap:10px}
+/* 一行 5 个指标卡网格（2026-12-08 按需求：租赁「风险指标」五卡模块新增） */
+#moduleLeader .bkgrid5{display:grid;grid-template-columns:repeat(5,1fr);gap:10px}
 /* 2026-10-30 按需求：银行 效益与定价行七卡一行（新增不良贷款率卡），六列网格覆写为七列；
    卡宽收窄后 spark 面积图同步缩窄（svg viewBox 等比缩放），避免值行在窄卡下贴边 */
 /* 2026-11-18 按需求：租赁「效益与定价」六卡 fkk 版式微调=信托页 #ts-eff-cards 同款五条规则
    （对比行 3px 间隙/标签左值右 em auto+8px 内衬/窄卡大数值 22px/卡头 12px 零字距）
    2026-11-18 再按需求：作用域扩至风险质量（#ls-scale-cards）与效益与战略导向（#ls-oth-grid）——三模块卡片同款；
    2026-11-19 按需求：风险模块删除后其作用位移交给规模与投放总量（#ls-scale-cards 为改名承接，下同）——
-   规模卡对比值右推（em margin-left:auto+8px 内衬）=信托「效益与规模」ROE（含国信）卡同款样式 */
-#moduleLeader #ls-eff-cards .fkk-st .s-dlrow,#moduleLeader #ls-scale-cards .fkk-st .s-dlrow,#moduleLeader #ls-oth-grid .fkk-st .s-dlrow{gap:3px}
-#moduleLeader #ls-eff-cards .fkk-st .s-dlrow .s-dlt,#moduleLeader #ls-scale-cards .fkk-st .s-dlrow .s-dlt,#moduleLeader #ls-oth-grid .fkk-st .s-dlrow .s-dlt{display:flex;align-items:baseline;width:100%;padding-right:8px;box-sizing:border-box}
-#moduleLeader #ls-eff-cards .fkk-st .s-dlrow .s-dlt em,#moduleLeader #ls-scale-cards .fkk-st .s-dlrow .s-dlt em,#moduleLeader #ls-oth-grid .fkk-st .s-dlrow .s-dlt em{margin-left:auto}  /* 2026-11-19 三修：按需求退回原始态（标签靠左、涨跌值靠卡右缘=金融/保险同款已定稿版式）；.lbl 贴列方案整体撤销 */
-#moduleLeader #ls-eff-cards .fkk-st .s-val b,#moduleLeader #ls-scale-cards .fkk-st .s-val b,#moduleLeader #ls-oth-grid .fkk-st .s-val b{font-size:22px}
-#moduleLeader #ls-eff-cards .fkk-h,#moduleLeader #ls-scale-cards .fkk-h,#moduleLeader #ls-oth-grid .fkk-h{font-size:12px;letter-spacing:0}
+   规模卡对比值右推（em margin-left:auto+8px 内衬）=信托「效益与规模」ROE（含国信）卡同款样式；
+   2026-12-08 按需求：规模与投放总量模块删除，其作用位移交「风险指标」五卡（#ls-risk-cards 新增承接）；
+   同日按需求：转型与战略成效模块（#ls-oth-grid）删除，死选择器出列——现存作用域=盈利与成本+风险指标两模块 */
+#moduleLeader #ls-eff-cards .fkk-st .s-dlrow,#moduleLeader #ls-risk-cards .fkk-st .s-dlrow{gap:3px}
+#moduleLeader #ls-eff-cards .fkk-st .s-dlrow .s-dlt,#moduleLeader #ls-risk-cards .fkk-st .s-dlrow .s-dlt{display:flex;align-items:baseline;width:100%;padding-right:8px;box-sizing:border-box}
+#moduleLeader #ls-eff-cards .fkk-st .s-dlrow .s-dlt em,#moduleLeader #ls-risk-cards .fkk-st .s-dlrow .s-dlt em{margin-left:auto}  /* 2026-11-19 三修：按需求退回原始态（标签靠左、涨跌值靠卡右缘=金融/保险同款已定稿版式）；.lbl 贴列方案整体撤销 */
+#moduleLeader #ls-eff-cards .fkk-st .s-val b,#moduleLeader #ls-risk-cards .fkk-st .s-val b{font-size:22px}
+#moduleLeader #ls-eff-cards .fkk-h,#moduleLeader #ls-risk-cards .fkk-h{font-size:12px;letter-spacing:0}
 #moduleLeader #bk-eff-cards{grid-template-columns:repeat(7,1fr)}
 #moduleLeader #bk-eff-cards .spark svg{width:88px;height:29px}
 /* 三列卡行（2026-10-28 资产负债核心科目：总资产/总负债/所有者权益三总量卡，与六联格同款卡版式） */
@@ -1642,7 +1646,7 @@ button.gq-sel:hover{box-shadow:0 2px 10px rgba(20,90,180,0.28);}
 #moduleLeader .card.fillrow{display:flex;flex-direction:column}
 #moduleLeader .card.fillrow>.cbd{flex:1;display:flex;flex-direction:column;justify-content:space-evenly}
 #moduleLeader .card.fillrow>.cbd .strow{padding:10px 2px}
-@media(max-width:1150px){#moduleLeader .stgrid2{grid-template-columns:1fr}#moduleLeader .stgrid,#moduleLeader .stgrid-4{grid-template-columns:repeat(2,1fr)}#moduleLeader .bkgrid6{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:1150px){#moduleLeader .stgrid2{grid-template-columns:1fr}#moduleLeader .stgrid,#moduleLeader .stgrid-4{grid-template-columns:repeat(2,1fr)}#moduleLeader .bkgrid6{grid-template-columns:repeat(3,1fr)}#moduleLeader .bkgrid5{grid-template-columns:repeat(3,1fr)}}
 #moduleLeader .chip{font-size:12px;color:#33547e;background:#f1f6fc;border:1px solid var(--line);border-radius:14px;padding:4px 12px}
 #moduleLeader .chip b{color:var(--blue2);font-weight:700;margin-left:6px;font-variant-numeric:tabular-nums}
 /* ---- 监管红线 / 进度 ---- */
@@ -2051,6 +2055,22 @@ button.gq-sel:hover{box-shadow:0 2px 10px rgba(20,90,180,0.28);}
 #moduleLeader #v-lease #ls-sector-rows .strow b.cols3 .c-y{width:88px;margin-left:10px}
 @media(max-width:1440px){#moduleLeader #v-lease #ls-sector-rows .strow b.cols3 .c-y{width:88px;margin-left:6px}}
 
+/* 2026-12-08 按需求：支出构成「资产减值损失（含信用减值损失）」名称换行两行显示，且右侧值/累计同比/占比
+   与上一行 cols3 纵向严格列对齐。根因（puppeteer 逐像素实测）：长名使行内溢出，名称列与数值组同被比例收缩
+   （全局 ≤1500 兜底 .strow>b.cols3{flex-wrap:wrap} 允许值组收缩换行）→ 1366 值组右偏 38.8px、1440 偏 17.9px、
+   占比列掉第二行。修法三步（仅作用本卡 #ls-cost-rows，其余环形卡不受影响）：
+   ① 值组护栏{flex-shrink:0;min-width:max-content;nowrap}：cols3 恒保自然宽不被挤压，行溢出全由名称列收缩吸收；
+   ② 名称列{white-space:normal;word-break:keep-all} 禁中文词内部断行，JS 侧于「（」前插 ​ 零宽空格构造显式
+     断点（U+FF08 行首禁则视同不可断，keep-all 下整串无断点撑爆行——ZWSP 恢复断点；实测无 ZWSP 时
+     min-content=171.8px 即此因），全名断两行「资产减值损失 ／ （含信用减值损失）」；
+   ③ ≤1250 极窄兜底{word-break:normal}：释放全部断点收缩为三行，保值组零挤压零溢出。
+   cols3 margin-left:auto 恒贴行右缘 → 三行 c-v/c-y/c-p 起始 X 逐像素一致（多档实测验证为准，见 git 记录）。
+   行 .strow align-items:baseline 不变→值组贴名称首行基线；短名行（营业成本/管理费用）单行原样。
+   3-ID 同特异度源序必胜（本块在 2040 环形规范统一组之后）。 */
+#moduleLeader #v-lease #ls-cost-rows .strow>b.cols3{flex-shrink:0;min-width:max-content;flex-wrap:nowrap}
+#moduleLeader #v-lease #ls-cost-rows .strow>span:first-child{white-space:normal;word-break:keep-all;overflow:visible;text-overflow:clip}
+@media(max-width:1250px){#moduleLeader #v-lease #ls-cost-rows .strow>span:first-child{word-break:normal}}
+
 /* 2026-11-19 按需求：租赁页新增业绩指标双表（样式=华润保险 insPerfTbl 同款）——f7 五年表列宽规则移植 + 素面标题栏作用域扩至本视图 */
 #moduleLeader .bk-perf-tbl.f7{font-size:11px}
 #moduleLeader .bk-perf-tbl.f7 td,#moduleLeader .bk-perf-tbl.f7 th{padding-left:4px;padding-right:4px}
@@ -2124,8 +2144,8 @@ button.gq-sel:hover{box-shadow:0 2px 10px rgba(20,90,180,0.28);}
 
 <main>
 <section class="view on" id="v-lease">
-  <!-- ① 核心经营与损益：流量类三终点 hero 同行（KPI=累计 · 趋势=本月数，规则①）；损益链→瀑布（规则③）；定价比率→六卡（规则④） -->
-  <div class="secttl"><b class="ttl">核心经营与损益</b></div>
+  <!-- ① 核心经营指标（2026-12-08 按需求由「核心经营与损益」更名）：流量类三终点 hero 同行（KPI=累计 · 趋势=本月数，规则①）；损益链→瀑布（规则③）；定价比率→六卡（规则④） -->
+  <div class="secttl"><b class="ttl">核心经营指标</b></div>
   <div class="grid g3 row">
     <div class="card"><div class="chd chd-fkk">营业收入</div><div class="cbd">
       <div class="kpihero" id="ls-hero-rev"></div>
@@ -2160,8 +2180,13 @@ button.gq-sel:hover{box-shadow:0 2px 10px rgba(20,90,180,0.28);}
       </div>
     </div></div>
   </div>
-  <div class="card row" style="margin-bottom:0"><div class="chd chd-plain">效益与价值</div><div class="cbd">
-    <div class="bkgrid6" id="ls-eff-cards"></div>
+  <!-- 2026-12-08 按需求：「效益与价值」更名为「盈利与成本」 -->
+  <div class="card row" style="margin-bottom:0"><div class="chd chd-plain">盈利与成本</div><div class="cbd">
+    <div class="bkgrid5" id="ls-eff-cards"></div>
+  </div></div>
+  <!-- 2026-12-08 按需求：盈利与成本下新增小模块「风险指标」五卡（不良资产余额/率、关注类资产余额/率=lease04 季度表；杠杆倍数=lease05） -->
+  <div class="card row" style="margin-bottom:0"><div class="chd chd-plain">风险指标</div><div class="cbd">
+    <div class="bkgrid5" id="ls-risk-cards"></div>
   </div></div>
 
   <!-- ② 业绩指标（2026-11-19 按需求新增，样式参照华润保险 tab 同名模块=insPerfTbl 移植）：
@@ -2169,20 +2194,20 @@ button.gq-sel:hover{box-shadow:0 2px 10px rgba(20,90,180,0.28);}
   <div class="secttl"><b class="ttl">业绩指标</b></div>
   <div class="grid g2 row" id="ls-contract" style="align-items:stretch;margin-bottom:0"></div>
 
-  <!-- ② 规模与投放结构：四大业务构成均勾稽闭合→饼（行业七板块=整体规模、产品三类=租赁业务规模、融资三类=整体融资规模）；投放对比→条形 -->
+  <!-- ② 规模与投放结构：四大业务构成均勾稽闭合→饼（行业七板块=整体规模、产品三类=租赁业务规模、融资三类=整体融资规模）；投放对比→条形
+       2026-12-08 按需求：删除「规模与投放总量」六卡模块（#ls-scale-cards，取数 lease03，git 历史可找回）；
+       四张饼卡更名：公司整体业务规模→存量业务-行业投向分布、公司整体业务新增投放→新增投放-行业投向分布、
+       产品业务规模→存量业务-业务模式分布、产品业务新增投放→新增投放-业务模式分布（canvas/取数 ID 不变） -->
   <div class="secttl"><b class="ttl">规模与投放结构</b></div>
-  <div class="card row"><div class="chd chd-plain">规模与投放总量 <span class="tag">亿元 · ★考核</span></div><div class="cbd">
-    <div class="bkgrid6" id="ls-scale-cards"></div>
-  </div></div>
   <div class="grid g2 row">
-    <div class="card"><div class="chd">公司整体业务规模 <span class="tag">本月末</span></div><div class="cbd">
+    <div class="card"><div class="chd">存量业务-行业投向分布 <span class="tag">本月末</span></div><div class="cbd">
       <div class="donutwrap bd">
         <div style="position:relative;height:200px"><div class="chartbox" style="height:200px"><canvas id="c-ls-sector-pie"></canvas></div>
           <div class="donut-total" id="ls-sector-center"></div></div>
         <div id="ls-sector-rows"></div>
       </div>
     </div></div>
-    <div class="card"><div class="chd">公司整体业务新增投放 <span class="tag">本年累计</span></div><div class="cbd">
+    <div class="card"><div class="chd">新增投放-行业投向分布 <span class="tag">本年累计</span></div><div class="cbd">
       <!-- 2026-11-18 按需求：横向条形改环形饼=左卡「行业赛道规模构成」同款结构（饼+中心合计+右侧 cols3 明细），canvas 沿用 c-ls-deploy id -->
       <div class="donutwrap bd">
         <div style="position:relative;height:200px"><div class="chartbox" style="height:200px"><canvas id="c-ls-deploy"></canvas></div>
@@ -2192,14 +2217,14 @@ button.gq-sel:hover{box-shadow:0 2px 10px rgba(20,90,180,0.28);}
     </div></div>
   </div>
   <div class="grid g2 row" style="margin-bottom:0">
-    <div class="card"><div class="chd">产品业务规模 <span class="tag">本月末</span></div><div class="cbd">
+    <div class="card"><div class="chd">存量业务-业务模式分布 <span class="tag">本月末</span></div><div class="cbd">
       <div class="donutwrap bd nw">
         <div style="position:relative;height:200px"><div class="chartbox" style="height:200px"><canvas id="c-ls-prod-pie"></canvas></div>
           <div class="donut-total" id="ls-prod-center"></div></div>
         <div id="ls-prod-rows"></div>
       </div>
     </div></div>
-    <div class="card"><div class="chd">产品业务新增投放 <span class="tag">本年累计</span></div><div class="cbd">
+    <div class="card"><div class="chd">新增投放-业务模式分布 <span class="tag">本年累计</span></div><div class="cbd">
       <div class="donutwrap bd">
         <div style="position:relative;height:200px"><div class="chartbox" style="height:200px"><canvas id="c-ls-fund-pie"></canvas></div>
           <div class="donut-total" id="ls-fund-center"></div></div>
@@ -2207,11 +2232,27 @@ button.gq-sel:hover{box-shadow:0 2px 10px rgba(20,90,180,0.28);}
       </div>
     </div></div>
   </div>
+  <!-- 2026-12-08 按需求：区块末尾新增「产融协同分布」两张饼卡（左右并排，版式=上排业务模式两卡同款）；
+       取数 lease03 产融协同分布组真实行：租赁/保理业务产融协同规模（52+16=68 与整体行勾稽闭合）、
+       租赁/保理业务产融协同新增投放（11.5+3.5=15 同闭合） -->
+  <div class="grid g2 row" style="margin-bottom:0">
+    <div class="card"><div class="chd">存量业务-产融协同分布 <span class="tag">本月末</span></div><div class="cbd">
+      <div class="donutwrap bd nw">
+        <div style="position:relative;height:200px"><div class="chartbox" style="height:200px"><canvas id="c-ls-syn-stock"></canvas></div>
+          <div class="donut-total" id="ls-syn-stock-center"></div></div>
+        <div id="ls-syn-stock-rows"></div>
+      </div>
+    </div></div>
+    <div class="card"><div class="chd">新增投放-产融协同分布 <span class="tag">本年累计</span></div><div class="cbd">
+      <div class="donutwrap bd">
+        <div style="position:relative;height:200px"><div class="chartbox" style="height:200px"><canvas id="c-ls-syn-new"></canvas></div>
+          <div class="donut-total" id="ls-syn-new-center"></div></div>
+        <div id="ls-syn-new-rows"></div>
+      </div>
+    </div></div>
+  </div>
 
-  <div class="secttl"><b class="ttl">转型与战略成效</b></div>
-  <div class="card row"><div class="cbd">
-    <div class="bkgrid6" id="ls-oth-grid"></div>
-  </div></div>
+  <!-- 2026-12-08 按需求：删除「转型与战略成效」模块（secttl + #ls-oth-grid 六卡；取数 lease05/lease03 台账未动，需要时从 git 历史找回） -->
 </section>
 </main>
 
@@ -12012,13 +12053,19 @@ function drawLease(){
   tilHero('ls-hero-net','lease01','净利润'); tilMonthChart('c-ls-t-net','lease01','净利润','#4d94ff');
   /* 支出构成饼（2026-11-18 按需求：原「损益瀑布」条形结构删除，改环形饼=收入构成同款版式）
      明细序=营业成本→管理费用→资产减值损失（台账原名原序）；中心=三项合计 36.65 亿元；
-     流量类=本年累计 → cols3 默认标签（本年累计/累计同比/占比）；同比取 lease01 col9 真实值 */
+     流量类=本年累计 → cols3 默认标签（本年累计/累计同比/占比）；同比取 lease01 col9 真实值
+     2026-12-08 按需求：第三片显示名改「资产减值损失（含信用减值损失）」（仅展示层，取数/同比仍按台账行名「资产减值损失」直读；
+     行结构改 parts 同款 [显示名,色,台账行名] 三元组——列宽/字号/对齐按 donut-standard §3 基线零改动，
+     窄屏（≤1439）名称列超长由基准原生省略号机制兜底（§4 条款），悬停饼块 tooltip 标题=全名） */
   (function(){
-    var cost=[['营业成本','#4d94ff'],['管理费用','#6cc0f0'],['资产减值损失','#a0b4f0']];
-    var v=cost.map(function(e){ return +m(Math.abs(tAct('lease01',e[0])||0)).toFixed(2); });
+    var cost=[['营业成本','#4d94ff','营业成本'],['管理费用','#6cc0f0','管理费用'],
+              /* 「（」前 ​ 零宽空格=配合 CSS word-break:keep-all 的唯一显式断点（见 2059 块注释②），
+                 使全名断两行「资产减值损失／（含信用减值损失）」；ZWSP 不可见，tooltip 标题/取数名不受影响 */
+              ['资产减值损失​（含信用减值损失）','#a0b4f0','资产减值损失']];
+    var v=cost.map(function(e){ return +m(Math.abs(tAct('lease01',e[2])||0)).toFixed(2); });
     tilDonut('c-ls-cost-pie',cost.map(function(e){return e[0]}),v,cost.map(function(e){return e[1]}),'亿元',
       {centerEl:'ls-cost-center',centerLab:'合计 · 亿元',rowsEl:'ls-cost-rows',cols3:1,
-       yoys:cost.map(function(e){return tYoY('lease01',e[0])})});
+       yoys:cost.map(function(e){return tYoY('lease01',e[2])})});
   })();
   /* 收入构成饼（2026-11-18 按需求：删除「其他收入」轧差片——饼=租赁+保理两项本体，
      中心/占比分母=两项合计 44.70（原分母=营业收入 46.8 与两项不闭合的轧差逻辑随之退役）；
@@ -12030,7 +12077,7 @@ function drawLease(){
       {centerEl:'ls-rev-center',centerLab:'营业收入 · 亿元'/* 2026-11-19 按需求改文案；中心数值=饼合计 租赁38.5+保理6.2=44.70（台账营业收入 46.80 含其他轧差 2.10 未入饼——口径差留痕，如需含轧差再调片集） */,rowsEl:'ls-rev-rows',cols3:1,
        yoys:parts.map(function(e){return tYoY('lease01',e[2])})});
   })();
-  /* 效益与价值六卡（2026-11-19 由「效益与定价」按需求更名；规则④：存量口径比率）
+  /* 盈利与成本九卡（2026-11-19 由「效益与定价」按需求更名；2026-12-08 改「盈利与成本」并扩为九卡两行；规则④：存量口径比率）
      2026-11-18 按需求：对齐华润保险规范=fkkCardStack 版式同款（蓝渐变卡头+口径标签+渐变大数值+值下
      「累计同比/较年初」标签左、▲▼红绿值靠卡右缘=bkDl 全页同一格式源）；取数=lease01 真实列
      （col9 累计同比 / col10 较年初，收益率/成本率均为 % 流量比率指标 → 口径标签=本年累计） */
@@ -12046,12 +12093,13 @@ function drawLease(){
     var suf=/ppt/.test(String(yRaw))?'ppt':'%';
     return (n<0?'-':'+')+est.toFixed(2)+suf; }
   function lsFkkCard(sheet,name,kal,opts){ opts=opts||{};
+    var disp=opts.disp||name; /* 2026-12-08 按需求：卡面显示名可与台账行名解耦（取数仍按台账行名） */
     var u=opts.u||tUn(sheet,name), pctU=/%/.test(u);
     var raw=opts.raw!=null?opts.raw:tAct(sheet,name), v=raw==null?null:((pctU||opts.noscale)?raw:m(raw));
     var yoy=opts.yoy!=null?opts.yoy:tYoY(sheet,name), ytd=opts.ytd!=null?opts.ytd:tYtdL(sheet,name);
   /* 2026-11-19 按需求：较年初无源列不再显「—」→ 确定性演示推算填充（lsYtdEst，接台账后替换） */
   if(ytd==null||ytd==='-'||ytd===''){ ytd=lsYtdEst(yoy,name)||ytd; }
-    return '<div class="fkk"><div class="fkk-h">'+name+'</div>'+
+    return '<div class="fkk"><div class="fkk-h">'+disp+'</div>'+
       '<div class="fkk-b"><div class="fkk-st">'+
         '<span class="s-lbl">'+kal+'</span>'+
         '<span class="s-val"><b>'+tilNum(v,u)+'</b><small>'+u+'</small></span>'+
@@ -12059,22 +12107,37 @@ function drawLease(){
       '</div></div></div>'; }
   /* 2026-11-19 按需求：模块改「效益与价值」，六卡=ROE/EVA/净息差(lease05)+公司整体业务收益率/公司整体融资成本率/公司整体业务新增投放收益率(lease01)，
      口径标签全显「本年累计」（租赁业务收益率/保理两项/租赁与保理成本率卡移出本模块）；
-     去重注：下方原九宫格 2026-11-19 已改「转型与战略成效」六卡（ROE/EVA/净息差/杠杆倍数退出），三科目唯一展示位=本模块 */
+     去重注：下方原九宫格 2026-11-19 已改「转型与战略成效」六卡（ROE/EVA/净息差/杠杆倍数退出），三科目唯一展示位=本模块
+     2026-12-08 按需求：模块改「盈利与成本」，六卡→九卡两行（bkgrid6 自然换行=6+3）；
+     同日再按需求：重排为 5+5 十卡两行（bkgrid6→bkgrid5）：
+     第一行 净息差(lease05)+公司整体业务收益率/公司整体业务新增投放收益率/公司整体融资成本率/公司整体新增融资成本率(lease01)；
+     第二行 ROE(lease05)+租赁业务收益率/保理业务收益率/租赁业务新增投放收益率/保理业务新增投放收益率(lease01)。EVA 卡不在清单（已移出）。
+     卡面名与台账行名差异用 disp 覆写：「租赁业务新增投放收益率」=台账行「租赁业务新增投放收益率收益率」
+     （台账行名双「收益率」为源数据笔误，取数按原行名直读）。「公司整体新增融资成本率」本轮按需求恢复台账原名展示（disp 撤除） */
   var effEl=document.getElementById('ls-eff-cards');
-  var EFF=[['lease05','ROE'],['lease05','EVA'],['lease05','净息差'],
-           ['lease01','公司整体业务收益率'],['lease01','公司整体融资成本率'],['lease01','公司整体业务新增投放收益率']];
-  if(effEl) effEl.innerHTML=EFF.map(function(e){ return lsFkkCard(e[0],e[1],'本年累计'); }).join('');
-  /* ② 规模六卡（2026-11-19 按需求：四卡 tilStx→六卡 fkk 版式；口径按 11-19 十分流=两投放卡 本年累计（累计同比+较上年）、其余四卡 本月末（同比+较年初）；
-     网格 bkgrid4→bkgrid6（≤1440 媒体降 3 列兜底已有）；全部 lease03 真实行，较年初=tYtdL col11 真实列；
-     原四卡中 整体业务规模净增量/绿色资产规模 移出本模块（绿色两卡仍在「转型与战略成效」展示，净增量同） */
-  var scEl=document.getElementById('ls-scale-cards');
-  if(scEl) scEl.innerHTML=[
-    '公司整体业务规模','能源电力领域规模','新赛道规模',
-    '公司整体业务新增投放','新赛道业务新增投放','公司整体产融协同规模'
-  ].map(function(nm){ /* 2026-11-19 按需求：除公司整体业务新增投放/新赛道业务新增投放（=本年累计 流量口径）外，其余四卡口径标签改「本月末」 */
-    var kal=(nm==='公司整体业务新增投放'||nm==='新赛道业务新增投放')?'本年累计':'本月末';
-    return lsFkkCard('lease03',nm,kal);
-  }).join('');
+  var EFF=[['lease05','净息差'],
+           ['lease01','公司整体业务收益率'],['lease01','公司整体业务新增投放收益率'],
+           ['lease01','公司整体融资成本率'],['lease01','公司整体新增融资成本率'],
+           ['lease05','ROE'],
+           ['lease01','租赁业务收益率'],['lease01','保理业务收益率'],
+           ['lease01','租赁业务新增投放收益率收益率',{disp:'租赁业务新增投放收益率'}],
+           ['lease01','保理业务新增投放收益率']];
+  if(effEl) effEl.innerHTML=EFF.map(function(e){ return lsFkkCard(e[0],e[1],'本年累计',e[2]); }).join('');
+  /* 风险指标五卡（2026-12-08 按需求：盈利与成本下新增小模块；bkgrid5 一行五卡，fkk 同款版式）
+     不良资产余额/不良资产率/关注类资产余额/关注类资产率 = lease04 季度表真实行，杠杆倍数 = lease05 真实行
+     （单位 x，时点比率 noscale 不随日期系数缩放）；
+     2026-12-08 再按需求：口径标签「本季末」改「本月末」（仅展示标签变化，取数行与列不变；
+     对比行标签联动不受影响——非「本年累计」口径均显 同比/较年初，与改前一致）；
+     注：2026-11-19 原「风险管控与质量明细」模块删除后，不良率/关注率两★行展示位=本模块+业绩指标考核表 */
+  var rkEl=document.getElementById('ls-risk-cards');
+  var RISK=[['lease04','不良资产余额'],['lease04','不良资产率'],
+            ['lease04','关注类资产余额'],['lease04','关注类资产率'],
+            /* 2026-12-08 按需求：杠杆倍数卡面单位「x」改「倍」（opts.u 覆写，仅本卡展示层；台账行原单位不动） */
+            ['lease05','杠杆倍数',{noscale:1,u:'倍'}]];
+  if(rkEl) rkEl.innerHTML=RISK.map(function(e){ return lsFkkCard(e[0],e[1],'本月末',e[2]); }).join('');
+  /* 规模六卡（2026-11-19 建，2026-12-08 按需求：「规模与投放总量」模块整体删除——#ls-scale-cards 网格与其 JS 填充一并下线；
+     原六卡=公司整体业务规模/能源电力领域规模/新赛道规模/公司整体业务新增投放/新赛道业务新增投放/公司整体产融协同规模
+     （均 lease03 真实行，台账数据源未动，需要时从 git 历史找回）。lsFkkCard 仍服务上方「盈利与成本」「风险指标」两模块，保留 */
   /* ===== 业绩指标双表（2026-11-19 按需求新增，样式参照华润保险 insPerfTbl 逐参数移植）=====
      成员=用户图示清单显式指定（不走台账标签自动扫描——租赁台账 star 列标记集合与图示不一致：
      高质量表 3 行中 公司整体融资成本率(lease01)/公司整体产融协同规模(lease03) 台账无「高质量」标；
@@ -12170,53 +12233,33 @@ function drawLease(){
       {centerEl:'ls-fund-center',centerLab:'合计 · 亿元',rowsEl:'ls-fund-rows',cols3:1,vLab:'本年累计',yLab:'累计同比',
        yoys:fu.map(function(e){return tYoY('lease03',e[0]+'业务新增投放')})});
   })();
+  /* 产融协同分布两饼（2026-12-08 按需求新增，版式=业务模式两卡同款）：
+     片名按需求显示「租赁业务/保理业务」，取数=lease03 产融协同分布组真实行（行48/49 规模、行51/52 新增投放）；
+     存量 52+16=68、新增 11.5+3.5=15 与整体行勾稽闭合已验证；配色沿用全页 租赁#4d94ff/保理#6cc0f0 系 */
+  (function(){
+    var sy=[['租赁业务','lease03','租赁业务产融协同规模','#4d94ff'],['保理业务','lease03','保理业务产融协同规模','#6cc0f0']];
+    var vals=sy.map(function(e){ return +m(tAct(e[1],e[2])||0).toFixed(2); });
+    tilDonut('c-ls-syn-stock',sy.map(function(e){return e[0]}),vals,sy.map(function(e){return e[3]}),'亿元',
+      {centerEl:'ls-syn-stock-center',centerLab:'产融协同规模 · 亿元',rowsEl:'ls-syn-stock-rows',cols3:1,vLab:'本月末',yLab:'同比',
+       yoys:sy.map(function(e){return tYoY(e[1],e[2])})});
+  })();
+  (function(){
+    var sy=[['租赁业务','lease03','租赁业务产融协同新增投放','#4d94ff'],['保理业务','lease03','保理业务产融协同新增投放','#6cc0f0']];
+    var vals=sy.map(function(e){ return +m(tAct(e[1],e[2])||0).toFixed(2); });
+    tilDonut('c-ls-syn-new',sy.map(function(e){return e[0]}),vals,sy.map(function(e){return e[3]}),'亿元',
+      {centerEl:'ls-syn-new-center',centerLab:'产融协调新增投放 · 亿元',rowsEl:'ls-syn-new-rows',cols3:1,vLab:'本年累计',yLab:'累计同比',
+       yoys:sy.map(function(e){return tYoY(e[1],e[2])})});
+  })();
   /* ③ 风险质量（lease04 季度表取原值；★率类=管控红线卡带预算条，余额类=明细行——量级悬殊规则④） */
   /* 2026-11-18 按需求：风险质量四卡改「效益与定价」同款 fkk 版式（蓝渐变卡头+本季末口径+大数值+同比/较年初两行）；
      lease04 为季度表=时点口径（卡头 ⓘ 保留原语义；原 amber/ok 语义色与预算条随版式统一退场——
      ★红线管控语义仍在名称栏 ⓘ 与下方「全年预算达成」进度条区承载） */
   /* 2026-11-19 按需求：风险管控与质量明细模块（含风险质量 secttl）整体删除——
      不良资产率/新增资产不良率/不良资产回收额/拨备覆盖率四卡及季度口径随之下线（台账数据源未动，需要时从 git 历史找回） */
-  /* ④ 转型与战略成效（2026-11-19 六卡重排，取数 lease05/lease03，详见块内注释） */
-  /* 2026-11-19 按需求：模块更名「转型与战略成效」，卡集重排为六卡（原九卡 ROE/EVA/净息差/杠杆倍数/绿色资产规模(旧口径)等退场；
-   ROE/EVA/净息差 去重问题随本改造自然解决——三科目唯一展示位=上方「效益与价值」模块）：
-   ①整体业务规模净增量 ②新赛道规模净增量 → 口径标签「本年累计」（台账 lease05 考核指标行★取数；lease05 表头实为季末口径，标签按用户指定展示）
-   ③新赛道规模占比 → 派生=新赛道规模÷公司整体业务规模（lease03 两真实行；同比/较年初按两父行真实增速反推，非造数）
-   ④直租业务+经营性业务规模占比 ⑤绿色资产规模 ⑥绿色资产规模占比 → 口径标签「本月末」（lease05 真实行）
-   六卡沿用 fkk 版式（bkDl 对比行两行制，标签随 kal 联动：本年累计→累计同比/较年初联动口径不变） */
-  var g=document.getElementById('ls-oth-grid');
-  if(g){
-    /* 派生：新赛道规模占比 = 新赛道规模 ÷ 公司整体业务规模 ×100（父行增速反推上年同期/年初占比得 ppt 差值） */
-    function ratioPct(num,den){ var a=tAct('lease03',num), b=tAct('lease03',den); return (a==null||b==null||!b)?null:a/b*100; }
-    function ratioDelta(num,den,gRow){ var yn=tYoY('lease03',num), yd=tYoY('lease03',den);
-      var gy=function(t){ var n=parseFloat(String(t)); return isNaN(n)?null:1+n/100; };
-      var a=tAct('lease03',num), b=tAct('lease03',den), pn=gy(yn), pd=gy(yd);
-      if(a==null||b==null||!b||!pn||!pd) return null;
-      var prev=a/pn/(b/pd)*100, cur=a/b*100; return (cur-prev); }
-    var ntCur=ratioPct('新赛道规模','公司整体业务规模');
-    var ntYoy=ratioDelta('新赛道规模','公司整体业务规模');
-    /* 较年初口径：父行取 较年初 列（tYtdL），反推法同上 */
-    var ntYtd=(function(){ var yn=tYtdL('lease03','新赛道规模'), yd=tYtdL('lease03','公司整体业务规模');
-      var gy=function(t){ var n=parseFloat(String(t)); return isNaN(n)?null:1+n/100; };
-      var a=tAct('lease03','新赛道规模'), b=tAct('lease03','公司整体业务规模'), pn=gy(yn), pd=gy(yd);
-      if(a==null||b==null||!b||!pn||!pd) return null;
-      return a/b*100 - a/pn/(b/pd)*100; })();
-    function pptStr(n){ return n==null?null:(n>=0?'+':'-')+Math.abs(n).toFixed(2)+'ppt'; }
-    var OT=[
-      ['lease05','整体业务规模净增量','本年累计','亿元',0],
-      ['lease05','新赛道规模净增量','本年累计','亿元',0],
-      ['%','新赛道规模占比','本月末',ntCur,ntYoy,ntYtd],
-      ['lease05','直租业务+经营性业务规模占比','本月末','%',0],
-      ['lease05','绿色资产规模','本月末','亿元',0],
-      ['lease05','绿色资产规模占比','本月末','%',0]
-    ];
-    g.innerHTML=OT.map(function(e){
-      if(e[0]==='%'){ /* 派生卡：raw+覆写对比串（台账无该科目行→不造数，父行反推） */
-        return lsFkkCard('lease05',e[1],e[2],{u:'%',raw:ntCur==null?null:ntCur.toFixed(2),
-          dl:bkDl('同比',pptStr(ntYoy)||'-')+bkDl('较年初',pptStr(ntYtd)||'-')});
-      }
-      return lsFkkCard(e[0],e[1],e[2],{u:e[3]});
-    }).join('');
-  }
+  /* ④ 转型与战略成效（2026-11-19 六卡重排，取数 lease05/lease03）
+     2026-12-08 按需求：模块整体删除——#ls-oth-grid 网格与其六卡填充 JS（含新赛道规模占比派生
+     ratioPct/ratioDelta 反推逻辑、整体业务规模净增量/新赛道规模净增量/直租+经营占比/绿色资产规模及占比）一并下线；
+     台账数据源未动，需要时从 git 历史找回。lsFkkCard/bkDl 等公共渲染函数仍服务上方各模块，保留 */
 }
 
 /* ================= 指标卡悬浮提示（2026-10-30 按需求）=================
