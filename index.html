@@ -2572,6 +2572,9 @@ const REVERSE_PROGRESS_ROWS = {
   /* 2026-11-16 按需求新增 10-考核指标（面板键 "010"）：模板红字口径「预算目标 − 实际值」三行（越低越好）；
      同日按需求修正：不良资产处置为正向指标（处置额越大越好），移出反向名单 → 进度条 88.10%（同 09 表） */
   '010': ['个贷不良率','不良资产率'],
+  /* 2026-12-08 按需求：华润信托 07-考核指标（指标清单改信托考核口径），
+     反向指标为「全口径不良率」（不良率越低越好，达成率文字化优于/超出预算 X ppt） */
+  'trust07': ['全口径不良率'],
   /* 2026-11-16 按需求：11-高质量发展指标（面板键 "011"）同名指标同步反向（与 09 同口径同数） */
   '011': ['对公新增风险管控额',
          /* 2026-12-02 按需求：个贷不良生成率（原小额不良生成率）加入 011 反向文字化（与 09 同口径） */
@@ -2590,6 +2593,8 @@ const REVERSE_PROGRESS_PLAIN = {
   '09': ['不良资产率','个贷不良生成率'],  /* 2026-12-02 按需求：改名同步（平色规则不变） */
   /* 2026-11-16 10-考核指标同款约定：个贷不良率语义色；不良资产率平色黑字（不良资产处置已移出反向名单走进度条） */
   '010': ['不良资产率'],
+  /* 2026-12-08 按需求：华润信托 07-考核指标 全口径不良率反向行平色（同 09 不良资产率规则） */
+  'trust07': ['全口径不良率'],
   /* 2026-12-02 按需求：011 个贷不良生成率反向行平色（同 09 规则） */
   '011': ['个贷不良生成率'],
   /* 2026-11-26 按需求：租赁 04-风险指标三反向行显示规则同银行 09「不良资产率」→ 平色 .progress-text */
@@ -2617,9 +2622,9 @@ const SHEET_NAME_RENAMES = {
   'asset02': { '生息资产规模': '生息资产余额', '自有出资规模': '自有出资余额' },
   /* 2026-11-17 按需求：华润信托更名去「私募」二字——04-收入结构「私募标品资管业务收入→标品资管业务收入」、
      05-规模结构「私募标品资管业务规模→标品资管业务规模」（展示层改名，固定报表+台账共用；
-     源数据不动——管理驾驶舱金融页 tC('trust04','其中：私募标品资管业务规模') 按原名取数零波及） */
-  'trust03': { '其中：私募标品资管业务收入': '其中：标品资管业务收入' },
-  'trust04': { '其中：私募标品资管业务规模': '其中：标品资管业务规模' }
+     源数据不动——管理驾驶舱金融页 tC('trust04','其中：私募标品资管业务规模') 按原名取数零波及）
+     2026-12-08 按需求：trust03 该映射撤销——源名已直改为「标品资管业务收入」（升二级、删其中前缀），驾驶舱内嵌副本独立不受波及 */
+  /* 2026-12-08 按需求：trust04 映射同步撤销——规模结构源名直改「标品资管业务规模」（升二级、删其中前缀） */
 };
 /* 2026-11-16 按需求：不带「其中：」前缀但需与组首前缀后首字左对齐的指定行——
    收入结构：公司/零售条线-贷款营收（二级指标缩进）；
@@ -3514,13 +3519,13 @@ function getColTypes(headers){
     const l = col.label;
     if(/指标名称/.test(l)) return 'name';
     if(/指标属性标签|是否考核/.test(l)) return 'assess';
-    if(/预算进度|预算达成率/.test(l)) return 'progress';
+    if(/预算进度|预算达成率|年度达成率|五年达成率/.test(l)) return 'progress';  /* 2026-12-08 按需求：高质量发展页新增 年度/五年达成率 列，进度条识别兼容 */
     if(/同比|较年初|环比/.test(l)) return 'delta';
     if(/指标类|指标项|指标口径/.test(l)) return 'group';
     if(/监管要求/.test(l)) return 'req';
     if(/^单位$/.test(l)) return 'unit';
     /* 2026-11-04 按需求：去年末 / 实际 / 全年预算 三类值列 → 右对齐 + 千分位（列类型 num） */
-    if(/^(去年末|实际|全年预算)$/.test(l)) return 'num';
+    if(/^(去年末|实际|全年预算|年度预算|五年预算)$/.test(l)) return 'num';  /* 2026-12-08 按需求：高质量发展页「年度/五年预算」沿用 num 右对齐+千分位 */
     return 'value';
   });
 }
@@ -3587,9 +3592,21 @@ function renderTable(s, colTypes, has, panelKey){
     const revLabels = sheetLeafLabels(s);
     const rNi = revLabels.findIndex(l=>/指标名称/.test(l));
     const rAi = revLabels.indexOf('实际');
-    const rBi = revLabels.indexOf('全年预算');
+    const rBi = revLabels.findIndex(l=>l==='全年预算'||l==='年度预算');  /* 2026-12-08 按需求：高质量发展页列名「年度预算」兼容 */
+    /* 2026-12-08 按需求（五年列）：达成率类列（年度/预算达成率、五年达成率）→ 预算列配对表——
+       每个达成率列取其前方最近的预算列（年度达成率↔年度预算、五年达成率↔五年预算；单达成率表天然仍配全年预算）；
+       反向前缀按列序区分：首个达成率列=「优于预算/超出预算」，其后（五年列）=「优于五年预算/超出五年预算」 */
+    const budIdxs = revLabels.map((l,i)=>((l==='全年预算'||l==='年度预算'||l==='五年预算')?i:-1)).filter(i=>i>=0);
+    const revCols = [];
+    revLabels.forEach((l,i)=>{ if(/达成率/.test(l) && !/监管|完成度/.test(l)) revCols.push(i); });
+    const pair = {}; const prefix = {};
+    revCols.forEach((ci,k)=>{
+      let b=rBi; budIdxs.forEach(bi=>{ if(bi<ci) b=bi; });
+      pair[ci]=b; prefix[ci]=k===0?'预算':'五年预算';
+    });
     if(rNi >= 0 && rAi >= 0 && rBi >= 0) rev = { names: REVERSE_PROGRESS_ROWS[panelKey],
       plain: (REVERSE_PROGRESS_PLAIN && REVERSE_PROGRESS_PLAIN[panelKey]) || [], ni:rNi, ai:rAi, bi:rBi,
+      pair:pair, prefix:prefix,
       ui: revLabels.indexOf('单位') };
   }
   s.rows.forEach((r,i)=>{
@@ -3715,7 +3732,9 @@ function renderTableRow(r, colTypes, lv, rowIdx, spanMap, has, rev){  // 整行�
       const revName = rev ? String(r[rev.ni]==null?'':r[rev.ni]).replace(/<[^>]*>/g,'').trim() : '';
       const revIdx = rev ? rev.names.indexOf(revName) : -1;
       const revPlain = revIdx >= 0 && rev.plain.indexOf(revName) >= 0;
-      const revTxt = (has !== false && revIdx >= 0) ? renderReverseBudgetCell(revPlain, r[rev.ai], r[rev.bi], rev.ui>=0?r[rev.ui]:null) : null;
+      const revBd = rev && rev.pair ? (rev.pair[i]!=null?rev.pair[i]:rev.bi) : (rev?rev.bi:-1);  /* 2026-12-08 按需求：达成率列按其配对预算列取数（年度↔年度/五年↔五年） */
+      const revPre = rev && rev.prefix ? (rev.prefix[i]||'预算') : '预算';
+      const revTxt = (has !== false && revIdx >= 0) ? renderReverseBudgetCell(revPlain, r[rev.ai], r[revBd], rev.ui>=0?r[rev.ui]:null, revPre) : null;
       if(revTxt) cells += revTxt;
       else if(revPlain && has !== false && (v===null || v==='-' || v===''))
         cells += `<td${rsAttr} class="progress-cell"><span class="progress-text plain-dash">${v===null?'N/A':'--'}</span></td>`;
@@ -3802,7 +3821,8 @@ function renderProgressCell(progress){
    2026-11-06 追加需求：plain=true（不良资产率/小额不良生成率，REVERSE_PROGRESS_PLAIN）时去语义色，
    文字样式与「不良资产处置」预算达成率一致 → 挂 .progress-text 类（微软雅黑 12px · 400 · 黑色，
    由全局 .sheet-panel .progress-text 规则驱动）；个贷不良率不在该需求内，保持语义色。 */
-function renderReverseBudgetCell(plain, actVal, budVal, unitVal){
+function renderReverseBudgetCell(plain, actVal, budVal, unitVal, preLabel){
+  preLabel = preLabel || '预算';  /* 2026-12-08 按需求：五年达成率列文字前缀「五年预算」（默认「预算」保持既有各表输出不变） */
   const parse = x=>{
     const s = String(x==null?'':x).replace(/[,，\s%｜％]/g,'');
     if(s==='' || s==='-') return null;
@@ -3817,9 +3837,9 @@ function renderReverseBudgetCell(plain, actVal, budVal, unitVal){
   const suf = (!u || u==='-' || /%|ppt/.test(u)) ? 'ppt' : u;
   const dif = +(bud - act).toFixed(2);
   let txt, cls;
-  if(dif > 0.005){ txt = '优于预算' + Math.abs(dif).toFixed(2) + suf; cls = 'rev-good'; }
-  else if(dif < -0.005){ txt = '超出预算' + Math.abs(dif).toFixed(2) + suf; cls = 'rev-bad'; }
-  else { txt = '与预算持平'; cls = 'rev-flat'; }
+  if(dif > 0.005){ txt = '优于'+preLabel+Math.abs(dif).toFixed(2) + suf; cls = 'rev-good'; }
+  else if(dif < -0.005){ txt = '超出'+preLabel+Math.abs(dif).toFixed(2) + suf; cls = 'rev-bad'; }
+  else { txt = '与'+preLabel+'持平'; cls = 'rev-flat'; }
   /* 2026-11-16 按需求：预算达成率列「优于预算」输出绿色字体——plain 平色行也挂 rev-good
      （仅颜色语义色；字体仍 .progress-text 12px/400 与「不良资产处置」达成率一致。
       plain 行的「超出预算/与预算持平」维持黑/不变，非 plain 行语义色原样） */
