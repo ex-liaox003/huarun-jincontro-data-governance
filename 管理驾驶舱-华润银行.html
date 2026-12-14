@@ -10782,7 +10782,9 @@ function bkDonut(cid, labels, vals, cols, opts){ opts=opts||{};
           afterBody:function(items){ var i=items[0].dataIndex;
             /* 2026-10-30 按需求：传 signedVals 时占比行同步带符号（分母不变=|值|合计，与明细行一致） */
             var sv=opts.signedVals?opts.signedVals[i]:vals[i];
-            return [yoyLine(yoyArr[i]), '占比：'+(sv/tot*100).toFixed(2)+'%']; }}
+            var _l=[yoyLine(yoyArr[i]), '占比：'+(sv/tot*100).toFixed(2)+'%'];
+            if(opts.tipCal) _l.push('计算口径：'+opts.tipCal);  /* 2026-12-02 按需求：气泡末行统计口径（缺省不传=零变化，仅贷款结构饼传入） */
+            return _l; }}
     /* 未传 yoy[] 的调用（信托/保险/资产/租赁页）：保持原单行格式 */
     :{label:function(it){ return it.label+'：'+bkNum(vals[it.dataIndex],'亿元')+' 亿元'; },
       afterBody:function(items){ var i=items[0].dataIndex;
@@ -11015,12 +11017,25 @@ function drawBank(){
                  ['营业外收支','#8fd8c8','其他支出(负数：净收益)',1],['所得税','#9db4d0']];
     var vals=deducts.map(function(e){ return +m(Math.abs(bkAct('02',e[0])||0)).toFixed(1); });
     var rowVals=deducts.map(function(e,i){ return e[3]? +(m(bkAct('02',e[0])||0)).toFixed(1) : vals[i]; });
-    /* 中心=明细行五项带符号合计（净额净收益时为负，相加=真实总支出）；饼片宽/占比按 |值| */
+    /* 2026-12-02 按需求（目标口径）：中心主数值=净总支出（五项带符号和，可为负、负显红）；
+       占比基数=五项中仅 >0 项之和（负/零项整体剔除、不取绝对值）；扇区与悬停占比=正值项÷基数、合计恒=100%；
+       负值项不入扇区（环形图不支持负片，原 |值| 入饼行为随本口径作废）；
+       中心区三层=净总支出(19px)→「占比基数 x 亿元」灰 10px→「含抵减 -x 亿元」红 9px（仅存在负项时，红=#d93025 模块警示红同系）；
+       三层总高 ~44px < 环心洞径 ~132px（200px 画布/cutout 66%），不与环体重叠、无需缩半径。明细行列表与数值原样（仅占比列随基数同步） */
     var total=+rowVals.reduce(function(a,b){return a+b;},0).toFixed(1);
-    var absTotal=+vals.reduce(function(a,b){return a+b;},0).toFixed(1);
-    bkDonut('c-bk-wf',deducts.map(function(e){return e[2]||e[0]}),vals,deducts.map(function(e){return e[1]}),
-      {yoy:deducts.map(function(e){ return bkTxt('02',e[0],'yoy'); }),kind:'period',signedVals:rowVals});
-    bkDonutCenter('bk-wf-center',total,'亿元');
+    var posIdx=[],negSum=0;
+    rowVals.forEach(function(v,i){ if(v>0)posIdx.push(i); else if(v<0)negSum+=v; });
+    negSum=+negSum.toFixed(1);
+    var base=+posIdx.reduce(function(a,i){return a+rowVals[i];},0).toFixed(1);
+    var pieD=posIdx.map(function(i){return deducts[i]}), pieV=posIdx.map(function(i){return rowVals[i]});
+    bkDonut('c-bk-wf',pieD.map(function(e){return e[2]||e[0]}),pieV,pieD.map(function(e){return e[1]}),
+      {yoy:pieD.map(function(e){ return bkTxt('02',e[0],'yoy'); }),kind:'period'});
+    (function(){ var wc=document.getElementById('bk-wf-center'); if(!wc) return;
+      wc.className='donut-total';
+      var h='<b'+(total<0?' style="color:#d93025"':'')+'>'+bkNum(total,'亿元')+'</b>';
+      h+='<small style="font-size:10px;line-height:1.25">占比基数 '+bkNum(base,'亿元')+' 亿元</small>';
+      if(negSum<0) h+='<small style="font-size:9px;line-height:1.25;color:#d93025">含抵减 '+bkNum(negSum,'亿元')+' 亿元</small>';
+      wc.innerHTML=h; })();
     /* 明细行（同左卡 revRows 格式：色点+名称 / 值 亿元 / 累计同比 / 占比=占总支出） */
     var rowsEl=document.getElementById('bk-wf-rows');
     if(rowsEl){
@@ -11031,7 +11046,7 @@ function drawBank(){
           '<b class="cols3">'+
           '<i class="c-v">'+bkNum(rowVals[i],'亿元')+' 亿元</i>'+
           '<i class="c-y"><span class="lb">累计同比</span>'+(y&&y!=='-'?bkDelta(y,''):'<i class="yoy flat">—</i>')+'</i>'+
-          '<i class="c-p"><span class="lb">占比</span><span class="pv">'+(absTotal?(rowVals[i]/absTotal*100).toFixed(2)+'%':'—')+'</span></i></b></div>'; }).join('');
+          '<i class="c-p"><span class="lb">占比</span><span class="pv">'+(rowVals[i]>0&&base>0?(rowVals[i]/base*100).toFixed(2)+'%':'—')+'</span></i></b></div>'; }).join('');  /* 2026-12-02 按需求：占比分母=占比基数（仅正值项），负/零项='—' */
     }
   })();
 
@@ -11242,7 +11257,7 @@ function drawBank(){
     var full=vals.reduce(function(a,b){return a+b;},0);
     var cols=[BK_PIE[0],BK_PIE[2],BK_PIE[4]];
     bkDestroyCanvases(/^c-bk-loan$/);
-    bkDonut('c-bk-loan',loanDisp,vals,cols,{yoy:loanYoys,kind:'time',noTip:2});  /* 2026-12-02 按需求：第3片（其他=轧差）悬停不弹泡 */
+    bkDonut('c-bk-loan',loanDisp,vals,cols,{yoy:loanYoys,kind:'time',noTip:2,tipCal:'单体报表口径'});  /* 2026-12-02 按需求：末行加「计算口径：单体报表口径」（仅本卡） */  /* 2026-12-02 按需求：第3片（其他=轧差）悬停不弹泡 */
     bkDonutCenter('bk-loan-center',full,'贷款 · 亿元','sm');
     var el=document.getElementById('bk-loan-rows');
     if(el) el.innerHTML=loanNames.map(function(n,i){

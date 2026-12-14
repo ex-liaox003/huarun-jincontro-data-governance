@@ -826,6 +826,13 @@ button.gq-sel:hover{box-shadow:0 2px 10px rgba(20,90,180,0.28);}
 .assess-tag.hq{background:#eaf7f0; color:#0d8a68;}
 /* 双标签并存（考核指标+高质量指标）时的间距；单元格过窄时自动换行 */
 .assess-tag + .assess-tag{margin-left:4px;}
+/* 2026-12-08 按需求：指标名称后缀的「口径徽章」（灰底灰字胶囊，与考核蓝/高质量绿语义标区分）；
+   现用于 06-存贷结构「其中：低成本存款年日均」→「系统取数口径」（展示层追加，见 SHEET_NAME_TAGS） */
+.data-table td.indicator-name .name-tag{
+  display:inline-block; margin-left:6px; padding:1px 8px; border-radius:5px;
+  background:#eef1f6; color:#5b6776; border:0.5px solid #d5dce8;
+  font-size:10.5px; font-weight:600; white-space:nowrap; line-height:1.6; vertical-align:1px;
+}
 .data-table td.yoy{font-family:"Courier New",monospace; white-space:nowrap;}
 .data-table td.yoy.up{color:var(--c-danger); font-weight:600;}
 .data-table td.yoy.down{color:var(--c-success); font-weight:600;}
@@ -2807,8 +2814,34 @@ function kpiWan(k, key){
 function applySheetViewRenders(view, key){
   /* 加工顺序（由内到外）：单位换算 → 重命名 → 标签覆写/白名单 → 预算两列门控（按覆写后
      展示层标签判定，名单外行标签已置空 → 预算两列强制 --）→ 单元格遮罩 → 「其中：」去冗
-     （标签加工必须在去冗之前：dedup 会把名称包进 span，破坏按名称的行匹配） */
-  return applyQzDedup(applySheetCellMask(applyBudgetTagGateView(applySheetTagView(renameSheetNames(applyUnitScaleView(view, key), key), key), key), key), key);
+     （标签加工必须在去冗之前：dedup 会把名称包进 span，破坏按名称的行匹配）
+     最外层=名称后缀口径徽章（在去冗之后追加，防破坏按名称的行匹配；见 applyNameTagView） */
+  return applyNameTagView(applyQzDedup(applySheetCellMask(applyBudgetTagGateView(applySheetTagView(renameSheetNames(applyUnitScaleView(view, key), key), key), key), key), key), key);
+}
+
+/* 2026-12-08 按需求：指定报表指定指标「名称后追加口径徽章」（灰底灰字胶囊 .name-tag）。
+   现用于数据应用→固定报表管理→华润银行→06-存贷结构「其中：低成本存款年日均」→「系统取数口径」。
+   仅固定报表视图链（renderPanel 与 catFilter 重渲染共用本链）；台账走独立链（buildLedgerView）不挂徽章、
+   驾驶舱/预算填报按源 SHEETS 直读零波及；源数据行名不动。
+   匹配=剥「其中：」前缀与去冗 span 后的净名（map 键同规整）；幂等防双挂。 */
+const SHEET_NAME_TAGS = {
+  '06': { '低成本存款年日均':'系统取数口径' }   /* 比对键=去前缀净名；页面原行名=「其中：低成本存款年日均」 */
+};
+function applyNameTagView(view, key){
+  const map = SHEET_NAME_TAGS[key];
+  if(!map || !view.rows) return view;
+  const ni = sheetLeafLabels(view).findIndex(l=>/指标名称/.test(l));
+  if(ni < 0) return view;
+  const norm = s => String(s==null?'':s).replace(/<[^>]*>/g,'').replace(/^其中[：:]\s*/,'').trim();
+  return Object.assign({}, view, {
+    rows: view.rows.map(r=>{
+      const cell = r[ni];
+      if(typeof cell === 'string' && cell.indexOf('name-tag') >= 0) return r;  /* 幂等：已挂不重复 */
+      const k = norm(cell);
+      if(map[k] === undefined) return r;
+      return r.map((v,i)=> i===ni ? (cell + '<span class="name-tag">' + map[k] + '</span>') : v);
+    })
+  });
 }
 
 function renderPanel(key, s){

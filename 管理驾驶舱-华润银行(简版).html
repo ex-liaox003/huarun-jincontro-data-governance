@@ -10780,7 +10780,9 @@ function bkDonut(cid, labels, vals, cols, opts){ opts=opts||{};
           afterBody:function(items){ var i=items[0].dataIndex;
             /* 2026-10-30 按需求：传 signedVals 时占比行同步带符号（分母不变=|值|合计，与明细行一致） */
             var sv=opts.signedVals?opts.signedVals[i]:vals[i];
-            return [yoyLine(yoyArr[i]), '占比：'+(sv/tot*100).toFixed(2)+'%']; }}
+            var _l=[yoyLine(yoyArr[i]), '占比：'+(sv/tot*100).toFixed(2)+'%'];
+            if(opts.tipCal) _l.push('计算口径：'+opts.tipCal);  /* 2026-12-02 按需求：气泡末行统计口径（缺省不传=零变化，仅贷款结构饼传入；同步银行页机制） */
+            return _l; }}
     /* 未传 yoy[] 的调用（信托/保险/资产/租赁页）：保持原单行格式 */
     :{label:function(it){ return it.label+'：'+bkNum(vals[it.dataIndex],'亿元')+' 亿元'; },
       afterBody:function(items){ var i=items[0].dataIndex;
@@ -11240,7 +11242,7 @@ function drawBank(){
     var full=vals.reduce(function(a,b){return a+b;},0);
     var cols=[BK_PIE[0],BK_PIE[2],BK_PIE[4]];
     bkDestroyCanvases(/^c-bk-loan$/);
-    bkDonut('c-bk-loan',loanDisp,vals,cols,{yoy:loanYoys,kind:'time',noTip:2});  /* 2026-12-02 按需求：第3片（其他=轧差）悬停不弹泡 */
+    bkDonut('c-bk-loan',loanDisp,vals,cols,{yoy:loanYoys,kind:'time',noTip:2,tipCal:'单体报表口径'});  /* 2026-12-02 按需求：第3片（其他=轧差）悬停不弹泡 */
     bkDonutCenter('bk-loan-center',full,'贷款 · 亿元','sm');
     var el=document.getElementById('bk-loan-rows');
     if(el) el.innerHTML=loanNames.map(function(n,i){
