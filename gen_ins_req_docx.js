@@ -1,5 +1,6 @@
 /* 将「华润保险-需求规格说明书.html」转换为交付用 Word 源文件（docx_build_ins.html）。
-   流程与 gen_bank_req_docx.js 一致；差异：3 张报表 / 6 张截图（已内嵌 img，无 proto 块）。
+   流程与 gen_bank_req_docx.js 一致；差异：5 张报表（ins01/02/02b/04/05）、无截图——
+   系统原型示意图为在线原型链接（6 处，2.1×5 + 2.2×1，2026-11 起取代旧实机截图）。
    产物由 Word COM 打开（gen_ins_req_docx.ps1），套用样式/页眉页脚/TOC 域后另存为 .docx。 */
 const fs = require('fs');
 const path = require('path');
@@ -22,6 +23,8 @@ function divBlockEnd(s, from){
 }
 
 /* ===== 1) 去 web 专属结构：打印样式、目录锚点 ===== */
+/* 原型外链先整体转纯文本（保留 URL 文字），避免后续去 </a> 造成 a 标签不闭合 */
+html = html.replace(/<a href="(https:[^"]+)"[^>]*>([\s\S]*?)<\/a>/g, '$2');
 function stripMediaPrint(s){
   const key = '@media print';
   let out = '', i = 0;
@@ -110,9 +113,9 @@ html = html.replace(/ class="(tip|dev-box|confirm-box)"/g, '');
 <p align="center" style="margin:170pt 0 0 0;font-family:'黑体';font-size:26pt;font-weight:bold;">华润保险模块</p>
 <p align="center" style="margin:0;font-family:'黑体';font-size:26pt;font-weight:bold;">数据应用需求文档</p>
 <p align="center" style="margin:16pt 0 0 0;font-size:13pt;">金控指标体系数据应用平台 —— 固定报表管理 / 报表台账管理</p>
-<p align="center" style="margin:150pt 0 0 0;font-size:13pt;">文档版本：V1.4</p>
+<p align="center" style="margin:150pt 0 0 0;font-size:13pt;">文档版本：V1.6</p>
 <p align="center" style="margin:6pt 0 0 0;font-size:13pt;">编制日期：2026-10-10</p>
-<p align="center" style="margin:6pt 0 0 0;font-size:13pt;">修订日期：2026-10-12</p>
+<p align="center" style="margin:6pt 0 0 0;font-size:13pt;">修订日期：2026-12-08</p>
 <p align="center" style="margin:6pt 0 0 0;font-size:13pt;">密　　级：内部资料</p>
 <p style="margin:0;page-break-after:always;">&nbsp;</p>`;
   html = html.slice(0, a) + cover + html.slice(end);
@@ -128,6 +131,8 @@ html = html.replace(/ class="(tip|dev-box|confirm-box)"/g, '');
 <tr><td>V1.2</td><td>2026-10-12</td><td>按业务反馈排版优化：①全文圆点（项目符号）列表统一改为序号编号；②有背景色的段落（提示框、特别说明框、导出名称高亮等）取消背景色与边框，以黑色字体按普通段落展示。</td><td></td><td></td></tr>
 <tr><td>V1.3</td><td>2026-10-12</td><td>按业务反馈修订 2.1.1.5 数值与涨跌显示规范：调整为 5 条编号规则——新增数值列千分位格式、保留 2 位小数口径；涨跌规范独立成条；同比/环比/较年初补充保留 2 位小数；占位符与比率类变动值规则保留（与华润银行模块文档口径一致）。</td><td></td><td></td></tr>
 <tr><td>V1.4</td><td>2026-10-12</td><td>按业务反馈统一 2.1.1.7 指标计算公式说明：表结构与公式口径调整为与华润银行模块文档完全一致（含时点值/期间值 × 金额类/比率类 四行，补齐「较年初」列及其计算口径）。</td><td></td><td></td></tr>
+<tr><td>V1.5</td><td>2026-11-27</td><td>按最新页面展示同步：①03-关键管理指标指标清单更新（新增集团产融创新场景孵化保费规模等高质量行、标签与位置调整）；②各节「系统原型示意图」由实机截图改为在线系统原型地址链接。</td><td></td><td></td></tr>
+<tr><td>V1.6</td><td>2026-12-08</td><td>按业务需求改版：①原「02-业务指标」拆分为 02-保费规模结构、03-佣金收入结构两张报表；②删除「关键管理指标」页面；③新增 04-考核指标、05-高质量发展指标两张报表；④05 表列名改年度口径（年度预算/年度达成率）并新增五年预算/五年达成率两列（2026-12-08 各业务单元统一改造）；⑤各报表指标明细说明表表头与页面同款两级表头，文档增设「时间类型」列；⑥指标概览卡片清单更新（保费规模结构/佣金收入结构各 4 卡）。</td><td></td><td></td></tr>
 </tbody>
 </table>
 <p style="margin:0;page-break-after:always;">&nbsp;</p>`;
@@ -154,10 +159,11 @@ html = html.split('<span class="xmark">✗</span>').join('<span class="xmark">×
 
 /* ===== 5) 自检 ===== */
 {
-  const nSec = (html.match(/<section id="sheet-ins0\d">/g) || []).length;
-  if(nSec !== 3) throw new Error('section 数异常: ' + nSec);
-  const imgN = (html.match(/<img src="shots_ins\//g) || []).length;
-  if(imgN !== 6) throw new Error('截图占位数 != 6（2.1×3 + 2.2×3），实际 ' + imgN);
+  const nSec = (html.match(/<section id="sheet-ins0\d[b]?">/g) || []).length;
+  if(nSec !== 5) throw new Error('section 数异常: ' + nSec);
+  const linkN = (html.match(/ex-liaox003\.github\.io/g) || []).length;
+  if(linkN !== 6) throw new Error('原型链接数 != 6（2.1×5 + 2.2×1），实际 ' + linkN);
+  if(/<img\b/.test(html)) throw new Error('正文仍含 <img>（截图链已下线，应仅存原型链接）');
 }
 
 /* ===== 6) 正文包进 Section1 + Office 命名空间 ===== */

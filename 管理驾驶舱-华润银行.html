@@ -10757,7 +10757,7 @@ function pieTipExternal(){
   };
 }
 function bkDonut(cid, labels, vals, cols, opts){ opts=opts||{};
-  var tot=vals.reduce(function(a,b){return a+b;},0);
+  var tot=opts.pctTot!=null?opts.pctTot:vals.reduce(function(a,b){return a+b;},0);  /* 2026-12-02 按需求：pctTot=占比分母覆写（支出构成传五带符号合计），缺省零变化 */
   var dec=opts.dec!=null?opts.dec:2;
   var yoyArr=opts.yoy||null, kind=opts.kind||'period';
   var lbl1=kind==='time'?'本月末':'本年累计';  /* 2026-11-19 按需求：「本年累计数」→「本年累计」 */
@@ -11017,25 +11017,16 @@ function drawBank(){
                  ['营业外收支','#8fd8c8','其他支出(负数：净收益)',1],['所得税','#9db4d0']];
     var vals=deducts.map(function(e){ return +m(Math.abs(bkAct('02',e[0])||0)).toFixed(1); });
     var rowVals=deducts.map(function(e,i){ return e[3]? +(m(bkAct('02',e[0])||0)).toFixed(1) : vals[i]; });
-    /* 2026-12-02 按需求（目标口径）：中心主数值=净总支出（五项带符号和，可为负、负显红）；
-       占比基数=五项中仅 >0 项之和（负/零项整体剔除、不取绝对值）；扇区与悬停占比=正值项÷基数、合计恒=100%；
-       负值项不入扇区（环形图不支持负片，原 |值| 入饼行为随本口径作废）；
-       中心区三层=净总支出(19px)→「占比基数 x 亿元」灰 10px→「含抵减 -x 亿元」红 9px（仅存在负项时，红=#d93025 模块警示红同系）；
-       三层总高 ~44px < 环心洞径 ~132px（200px 画布/cutout 66%），不与环体重叠、无需缩半径。明细行列表与数值原样（仅占比列随基数同步） */
+    /* 2026-12-02 按需求（口径回调）：中心=五项带符号合计（业务及管理费+税金及附加+信用减值损失+所得税+其他支出，可为负）；
+       饼图不显示其他支出（负/零值项不入扇区，环形图不支持负片）；各扇区/悬停占比分母=该合计值（bkDonut pctTot 覆写）；
+       右侧明细「其他支出」行占比=负值÷合计→如实展示负数占比 */
     var total=+rowVals.reduce(function(a,b){return a+b;},0).toFixed(1);
-    var posIdx=[],negSum=0;
-    rowVals.forEach(function(v,i){ if(v>0)posIdx.push(i); else if(v<0)negSum+=v; });
-    negSum=+negSum.toFixed(1);
-    var base=+posIdx.reduce(function(a,i){return a+rowVals[i];},0).toFixed(1);
+    var posIdx=[];
+    rowVals.forEach(function(v,i){ if(v>0)posIdx.push(i); });
     var pieD=posIdx.map(function(i){return deducts[i]}), pieV=posIdx.map(function(i){return rowVals[i]});
     bkDonut('c-bk-wf',pieD.map(function(e){return e[2]||e[0]}),pieV,pieD.map(function(e){return e[1]}),
-      {yoy:pieD.map(function(e){ return bkTxt('02',e[0],'yoy'); }),kind:'period'});
-    (function(){ var wc=document.getElementById('bk-wf-center'); if(!wc) return;
-      wc.className='donut-total';
-      var h='<b'+(total<0?' style="color:#d93025"':'')+'>'+bkNum(total,'亿元')+'</b>';
-      h+='<small style="font-size:10px;line-height:1.25">占比基数 '+bkNum(base,'亿元')+' 亿元</small>';
-      if(negSum<0) h+='<small style="font-size:9px;line-height:1.25;color:#d93025">含抵减 '+bkNum(negSum,'亿元')+' 亿元</small>';
-      wc.innerHTML=h; })();
+      {yoy:pieD.map(function(e){ return bkTxt('02',e[0],'yoy'); }),kind:'period',pctTot:total});
+    bkDonutCenter('bk-wf-center',total,'亿元');
     /* 明细行（同左卡 revRows 格式：色点+名称 / 值 亿元 / 累计同比 / 占比=占总支出） */
     var rowsEl=document.getElementById('bk-wf-rows');
     if(rowsEl){
@@ -11046,7 +11037,7 @@ function drawBank(){
           '<b class="cols3">'+
           '<i class="c-v">'+bkNum(rowVals[i],'亿元')+' 亿元</i>'+
           '<i class="c-y"><span class="lb">累计同比</span>'+(y&&y!=='-'?bkDelta(y,''):'<i class="yoy flat">—</i>')+'</i>'+
-          '<i class="c-p"><span class="lb">占比</span><span class="pv">'+(rowVals[i]>0&&base>0?(rowVals[i]/base*100).toFixed(2)+'%':'—')+'</span></i></b></div>'; }).join('');  /* 2026-12-02 按需求：占比分母=占比基数（仅正值项），负/零项='—' */
+          '<i class="c-p"><span class="lb">占比</span><span class="pv">'+(total?(rowVals[i]/total*100).toFixed(2)+'%':'—')+'</span></i></b></div>'; }).join('');  /* 2026-12-02 按需求（回调）：占比分母=五项带符号合计，负值项如实显负占比 */
     }
   })();
 

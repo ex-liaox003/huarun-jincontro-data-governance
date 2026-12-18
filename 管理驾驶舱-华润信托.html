@@ -2196,7 +2196,7 @@ button.gq-sel:hover{box-shadow:0 2px 10px rgba(20,90,180,0.28);}
         <div id="ts-rev-rows"></div>
       </div>
     </div></div>
-    <div class="card"><div class="chd chd-tr">华润元大基金收入 <span class="tag">本年累计</span></div><div class="cbd">
+    <div class="card"><div class="chd chd-tr">元大基金收入 <span class="tag">本年累计</span></div><div class="cbd">
       <div class="donutwrap bd">
         <div style="position:relative;height:200px"><div class="chartbox" style="height:200px"><canvas id="c-ts-fund-pie"></canvas></div>
           <div class="donut-total" id="ts-fund-center"></div></div>
@@ -9136,13 +9136,13 @@ const TRUST_SHEETS = {
       [{l:"实际"},{l:"环比"},{l:"实际"},{l:"同比"},{l:"较年初"}]
     ],
     rows: [
-      ["1","总收入（含国信）","亿元","1.62","+3.2%","18.65","+9.6%","+7.8%"],
+      ["1","总收入（含国信）","亿元","1.62","+3.2%","18.65","+9.6%","+7.8%","20.50","91.0%"],
       ["2","总收入（除国信）","亿元","1.45","+3.0%","16.52","+9.2%","+7.6%"],
       ["3","信托业务收入","亿元","1.05","+2.8%","11.86","+8.5%","+6.9%"],
       ["4","固有业务收入","亿元","0.41","+3.5%","4.66","+10.8%","+8.6%"],
       ["5","华润元大基金收入","万元","620.00","+4.2%","6,800.00","+13.6%","+10.2%"],
       ["6","国信投资收益","亿元","0.18","+5.0%","2.13","+12.5%","+9.2%"],
-      ["7","利润总额（含国信）","亿元","1.12","+3.1%","12.68","+10.5%","+8.2%"],
+      ["7","利润总额（含国信）","亿元","1.12","+3.1%","12.68","+10.5%","+8.2%","14.00","90.6%"],
       ["8","利润总额（除国信）","亿元","0.94","+2.9%","10.55","+10.1%","+7.9%"],
       ["9","净利润（含国信）","亿元","0.84","+3.0%","9.51","+10.8%","+8.4%"],
       ["10","净利润（除国信）","亿元","0.70","+2.8%","7.91","+10.3%","+8.0%"],
@@ -11356,7 +11356,7 @@ function bkGovBondRow(name,act,yoy,ytd,tipCal){
    取数辅助复用资产 tab 的 asNum/asDeltaTxt（同 IIFE 内函数声明提升）。 */
 var TIL_COL = {
   trust00:{nm:1,un:2,mval:3,act:5,yoy:6,mom:4,ytd:7},  /* 2026-11-12 总览信托组「资产负债率」卡取数（01-集团经营看板，列位同 trust01） */
-  trust01:{nm:1,un:2,mval:3,act:5,yoy:6,mom:4,ytd:7}, trust03:{nm:1,un:2,mval:3,act:5,yoy:6,mom:4},
+  trust01:{nm:1,un:2,mval:3,act:5,yoy:6,mom:4,ytd:7,bud:8,rate:9},  /* 2026-12-02 按需求：含国信两行补预算/达成列（其余行无此列=不显环） */ trust03:{nm:1,un:2,mval:3,act:5,yoy:6,mom:4},
   trust04:{nm:1,un:2,act:5,yoy:6,mom:4,ytd:7}, trust05:{nm:1,un:2,act:5,yoy:6,mom:4,ytd:7},
   trust02:{nm:2,un:3,act:6,yoy:7,ytd:8},  /* 2026-11-18 03-高质量发展指标（序号0/维度1/名称2/单位3/当月实际4/环比5/截止实际6/同比7/较年初8） */
   ins01:{nm:1,un:2,star:3,mval:4,act:6,yoy:7,mom:5,bud:8,rate:9},
