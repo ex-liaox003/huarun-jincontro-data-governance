@@ -12163,8 +12163,16 @@ function drawLease(){
         else if(it.bud!=null){ bud5=+(it.bud*5).toFixed(2); rt5=it.act==null?null:+(it.act/bud5*100).toFixed(1); } }
       var doneCell=function(rt){ return rt==null?'<td class="pt-v">—</td>'
         : '<td class="pt-bar"><div class="pb"><div class="pb-t"><i class="pb-f" style="width:'+Math.min(100,rt).toFixed(1)+'%"></i></div><span class="pb-p">'+rt.toFixed(1)+'%</span></div></td>'; };
+      /* 2026-12-02 按需求：反向指标行（it.inv，比率类=越低越好）完成度列删进度条改文字——
+         差值=年度目标−实际：>0 →「优于预算 x ppt」绿；<0 →「超出预算 |x| ppt」红；=0 持平（差值按 2 位小数，银行页反向行同款语义规则） */
+      var doneNow=doneCell(it.rt);
+      if(it.inv&&it.act!=null&&it.bud!=null){
+        var dd=Math.round((it.bud-it.act)*100)/100;
+        doneNow='<td class="pt-txt"><span class="'+(dd>0?'pt-good':(dd<0?'pt-bad':''))+'">'+
+          (dd>0?('优于预算 '+dd.toFixed(2)+'ppt'):(dd<0?('超出预算 '+Math.abs(dd).toFixed(2)+'ppt'):'与预算持平'))+'</span></td>';
+      }
       return '<tr><td class="pt-nm">'+it.n+'</td><td class="pt-u">'+it.u+'</td>'+
-        '<td class="pt-v">'+fmt(it.act)+'</td><td class="pt-v pt-tar">'+fmt(it.bud)+'</td>'+doneCell(it.rt)+
+        '<td class="pt-v">'+fmt(it.act)+'</td><td class="pt-v pt-tar">'+fmt(it.bud)+'</td>'+doneNow+
         (five?'<td class="pt-v pt-tar">'+fmt(bud5)+'</td>'+doneCell(rt5):'')+'</tr>'; }).join('');
     return '<div class="card" style="margin-bottom:0"><div class="chd chd-perf">'+title+'</div>'+
       '<div class="cbd" style="padding:6px 12px 8px">'+
@@ -12182,10 +12190,11 @@ function drawLease(){
                if(a==null||!b||!isFinite(pa)||!isFinite(pb)) return '-';
                var cur=a/b*100, prev=(a/(1+pa/100))/(b/(1+pb/100))*100;
                return (cur>=prev?'+':'-')+Math.abs(cur-prev).toFixed(2)+'ppt'; })()} ];
+  function lsInv(r){ if(r) r.inv=1; return r; }  /* 2026-12-02 按需求：反向指标标记（null 容错） */
   var lsKH=[ lsPerfRow('lease01','营业收入'), lsPerfRow('lease01','利润总额'),
             /* 2026-11-27 按需求：EVA 移至利润总额下、ROE 移至 EVA 下（余行原序） */
             lsPerfRow('lease05','EVA'), lsPerfRow('lease05','ROE'),
-            lsPerfRow('lease04','不良资产率'), lsPerfRow('lease04','关注类资产率'), lsPerfRow('lease04','新增资产不良率'), lsPerfRow('lease04','不良资产回收额'),
+            lsInv(lsPerfRow('lease04','不良资产率')), lsInv(lsPerfRow('lease04','关注类资产率')), lsInv(lsPerfRow('lease04','新增资产不良率')), lsPerfRow('lease04','不良资产回收额'),  /* 2026-12-02 按需求：三比率行=反向指标（越低越好），完成度列改「优于/超出预算 x ppt」文字行 */
             lsPerfRow('lease05','整体业务规模净增量'), lsPerfRow('lease05','新赛道规模净增量'),
             lsPerfRow('lease05','直租业务+经营性业务规模占比') ];
   var lsCEl=document.getElementById('ls-contract');
