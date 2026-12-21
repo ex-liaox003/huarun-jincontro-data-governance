@@ -11552,21 +11552,22 @@ function drawTrust(){
      较上年/较年初同列取数口径说明：两词同一基准（年初 ≡ 上年末），仅标签随卡片口径措辞分流，
      数值=台账「较年初」列真实值直读、零推算零造数；缺列显示「—」占位（页面既有约定）。
      卡头 ⓘ 图标删除（无交互绑定的纯装饰 span，仅本模块六卡模板；其他 fkk 卡不受影响） */
-  function tsEffCard(name,point,sheet){
+  function tsEffCard(name,point,sheet,conv){
     var sh=sheet||'trust01';   /* 2026-11-18 按需求：支持跨表取数（资产负债率/营业总成本/已纳税总额=trust00 01-集团经营看板） */
     var u=tUn(sh,name), pctU=/%/.test(u);
-    var raw=tAct(sh,name), v=raw==null?null:(pctU?raw:m(raw));
+    var raw=tAct(sh,name), v=raw==null?null:(pctU?raw:m(raw)/(conv||1));  /* 2026-12-02 按需求：conv=显示单位换算除数（元大基金万元行折亿元），缺省不传零变化 */
+    var du=conv?'亿元':u;
     var cum=!point;   /* 本年累计 / 本月末 两口径分流（标签联动，取数列不变） */
     return '<div class="fkk"><div class="fkk-h">'+name+'</div>'+
       '<div class="fkk-b"><div class="fkk-st">'+
         '<span class="s-lbl">'+(point?'本月末':'本年累计')+'</span>'+
-        '<span class="s-val"><b>'+tilNum(v,u)+'</b><small>'+(u==='亿元'?'亿':u)+'</small></span>'+
+        '<span class="s-val"><b>'+tilNum(v,du)+'</b><small>'+du+'</small></span>'  /* 2026-12-02 按需求：数值单位后缀不再缩写（亿→亿元，% 类不受影响） */+
         '<span class="s-dlrow">'+bkDl(cum?'累计同比':'同比',tYoY(sh,name))+
         bkDl(cum?'较上年':'较年初',tYtd(sh,name))+'</span>'+
       '</div></div></div>'; }
-  /* 2026-12-02 按需求：效益与规模四卡=收入四项（全部 trust01 02-财务指标真实行本年累计直读，华润元大基金收入=万元口径台账原单位）
+  /* 2026-12-02 按需求：效益与规模四卡=收入四项（全部 trust01 02-财务指标真实行本年累计直读，华润元大基金收入=台账万元行折亿元显示（conv:10000））
      原六卡（ROE×2/净资产/资产负债率/营业总成本/已纳税总额）移出本模块；资产负债率/营业总成本/已纳税总额仍在下方看板数据源中 */
-  if(eff) eff.innerHTML=[['信托业务收入'],['固有业务收入'],['华润元大基金收入'],['国信投资收益']].map(function(e){return tsEffCard(e[0],0,'trust01')}).join('');
+  if(eff) eff.innerHTML=[['信托业务收入'],['固有业务收入'],['华润元大基金收入',0,'trust01',10000],['国信投资收益']].map(function(e){return tsEffCard(e[0],e[1],e[2],e[3])}).join('');  /* 2026-12-02 按需求：四卡单位统一亿元——元大基金行经 conv:10000 折算显示，台账原单位零改动 */
   /* ② 业绩合同指标（2026-10-26 新增，置于收入构成前——叙事顺序：结果→承诺→拆解）
      六项=华润信托年度业绩合同；占比/收益率由报表实时计算（trust03/04/05 同口径联动），
      规模子集类显示合同口径目标+关联报表基数行注；卡内达成条=合同目标完成度 */
