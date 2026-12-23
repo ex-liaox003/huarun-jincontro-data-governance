@@ -2681,9 +2681,13 @@ const SHEET_TAG_OVERRIDES = {
    ★/是（考核）或 高质量 才显示数值，其余行两列强制 '-'（渲染 --）；空标签行源本为 '-' 幂等 */
 const SHEET_BUDGET_TAG_GATED = ['06','07','08','09','lease03'];
 function applySheetTagView(view, key){
+  /* 2026-12-15 按需求：口径级标签展示名单 view.tagBlank——名单内行「指标属性标签」列展示为 --
+     （仅视图置空；源行★不动——预算填报清单按源★扫描，清单收录不受展示影响。
+     华润资产 01-收入结构 财务考核口径 营业收入） */
+  const blank = view.tagBlank;
   const keep = SHEET_TAG_WHITELIST[key];
   const ovr = SHEET_TAG_OVERRIDES[key];
-  if((!keep && !ovr) || !view.rows) return view;
+  if((!keep && !ovr && !(blank && blank.length)) || !view.rows) return view;
   const labels = sheetLeafLabels(view);
   const ci = labels.indexOf('指标属性标签');
   const ni = labels.findIndex(l=>/指标名称/.test(l));
@@ -2691,8 +2695,10 @@ function applySheetTagView(view, key){
   return Object.assign({}, view, {
     rows: view.rows.map(r=>{
       const nm = String(r[ni]==null?'':r[ni]).replace(/^其中[：:]\s*/,'').trim();
+      if(blank && blank.indexOf(nm) >= 0) return r.map((v,i)=> i===ci ? '' : v);
       if(ovr) return ovr[nm] !== undefined ? r.map((v,i)=> i===ci ? ovr[nm] : v) : r.map((v,i)=> i===ci ? '' : v);
-      return keep.indexOf(nm) >= 0 ? r : r.map((v,i)=> i===ci ? '' : v);  /* 置空 → 渲染 -- 占位 */
+      if(keep) return keep.indexOf(nm) >= 0 ? r : r.map((v,i)=> i===ci ? '' : v);  /* 置空 → 渲染 -- 占位 */
+      return r;
     })
   });
 }
@@ -2727,6 +2733,10 @@ function applyQzDedup(view, key){
   const lv = view.levels || [];
   const QZ = /^其中[：:]\s*/;
   const forceAlign = (typeof QZ_FORCE_ALIGN!=='undefined' && QZ_FORCE_ALIGN[key]) || null;
+  /* 2026-12-15 按需求：口径级「其中：」前缀保留名单（view.qzKeep）——名单内行即使在组内非首位
+     也不去冗（前缀原样显示、不加 qz-gap 占位），用于语义上与前序子组不同类的行
+     （华润资产 01-收入结构 财务考核口径 产融业务收入/轻资产业务收入） */
+  const qzKeep = (view.qzKeep && view.qzKeep.length) ? view.qzKeep : null;
   const firstAt = {};   /* lv -> 本组（同一父项区间）内该层级首行行号 */
   const keepFirst = {}; /* lv -> 本组首行是否带「其中：」前缀（决定本组是否去冗） */
   let prevLv = -1;
@@ -2736,6 +2746,11 @@ function applyQzDedup(view, key){
     if(L <= prevLv){ for(let k=L+1;k<12;k++) delete firstAt[k]; } // 本层级以下分组结束
     prevLv = L;
     const nm = String(r[ni]==null?'':r[ni]);
+    if(qzKeep && qzKeep.indexOf(nm.replace(QZ,'').trim()) >= 0){
+      /* 前缀保留行（view.qzKeep）：跳过去冗，「其中：」原样显示；若恰为组首亦登记（防后续行误判） */
+      if(firstAt[L] === undefined){ firstAt[L] = i; keepFirst[L] = true; }
+      return r;
+    }
     if(firstAt[L] === undefined){          /* 本组首行：保留原样 */
       firstAt[L] = i; keepFirst[L] = QZ.test(nm);
       return r;
@@ -2818,13 +2833,43 @@ function kpiWan(k, key){
   const n = parseFloat(String(k.value==null?'':k.value).replace(/[,，]/g,''));
   return Object.assign({}, k, {unit:'万元', value: isNaN(n) ? k.value : (n*10000).toFixed(2)});
 }
+/* 2026-12-15 按需求：华润资产 05-考核指标/06-高质量发展指标 固定报表「指标口径」列——口径名后的
+   全角括号范围后缀（如 财务考核口径（横琴+渝康））换行显示、保留括号（视图层插 <br>，
+   普通值单元格原样输出 HTML——qz-gap span 同机制；源数据不动，台账取源值仍单行显示）。 */
+function applyCaliberWrapView(view, key){
+  if(key !== 'asset05' && key !== 'asset06' || !view.rows) return view;
+  const labels = sheetLeafLabels(view);
+  const ci = labels.indexOf('指标口径');
+  if(ci < 0) return view;
+  return Object.assign({}, view, {
+    rows: view.rows.map(r=>{
+      const v = String(r[ci]==null?'':r[ci]);
+      const m = v.match(/^(.+?)（.+）$/);   // 仅「名称（范围）」形态才换行；无括号行（如 资产香港(含深圳)口径 半角括号）不动
+      if(!m) return r;
+      return r.map((x,i)=> i===ci ? m[1]+'<br>'+v.slice(m[1].length) : x);
+    })
+  });
+}
 /* 展示层视图加工统一入口：单位换算 + 指标重命名 + 单元格遮罩 + 「其中：」组内去冗（固定报表/台账/分类筛选重渲染共用，保证各路径一致） */
 function applySheetViewRenders(view, key){
   /* 加工顺序（由内到外）：单位换算 → 重命名 → 标签覆写/白名单 → 预算两列门控（按覆写后
      展示层标签判定，名单外行标签已置空 → 预算两列强制 --）→ 单元格遮罩 → 「其中：」去冗
      （标签加工必须在去冗之前：dedup 会把名称包进 span，破坏按名称的行匹配）
-     最外层=名称后缀口径徽章（在去冗之后追加，防破坏按名称的行匹配；见 applyNameTagView） */
-  return applyNameTagView(applyQzDedup(applySheetCellMask(applyBudgetTagGateView(applySheetTagView(renameSheetNames(applyUnitScaleView(view, key), key), key), key), key), key), key);
+     外层=名称后缀口径徽章（在去冗之后追加，防破坏按名称的行匹配；见 applyNameTagView）
+     最外=指标口径换行（asset05/asset06；纯字符串插入不影响按名称匹配） */
+  return applyCaliberWrapView(
+    applyNameTagView(
+      applyQzDedup(
+        applySheetCellMask(
+          applyBudgetTagGateView(
+            applySheetTagView(
+              renameSheetNames(applyUnitScaleView(view, key), key),
+              key),
+            key),
+          key),
+        key),
+      key),
+    key);
 }
 
 /* 2026-12-08 按需求：指定报表指定指标「名称后追加口径徽章」（灰底灰字胶囊 .name-tag）。
@@ -2943,7 +2988,7 @@ function renderPanel(key, s){
     s.calibers.forEach((c,ci)=>{
       html += `<div class="table-wrap caliber-pane${ci===0?' active':''}" data-pane="${ci}">`;
       const hide = (s.hideCols || []).concat(c.hideCols || []);
-      const view = applySheetViewRenders(hide.length ? hideColsView(s, hide, c) : {headers:s.headers, rows:c.rows, levels:c.levels, spans:c.spans}, key);
+      const view = applySheetViewRenders(hide.length ? hideColsView(s, hide, c) : {headers:s.headers, rows:c.rows, levels:c.levels, spans:c.spans, qzKeep:c.qzKeep, tagBlank:c.tagBlank}, key);
       html += renderTable(view, getColTypes(view.headers), has, key);
       html += `</div>`;
     });
@@ -3062,7 +3107,7 @@ function ledgerBaseView(s, ci){
   if(s.calibers && s.calibers.length){
     const c = s.calibers[ci||0] || s.calibers[0];
     const hide = (s.hideCols||[]).concat(c.hideCols||[]);
-    return hide.length ? hideColsView(s, hide, c) : {headers:s.headers, rows:c.rows, levels:c.levels, spans:c.spans};
+    return hide.length ? hideColsView(s, hide, c) : {headers:s.headers, rows:c.rows, levels:c.levels, spans:c.spans, qzKeep:c.qzKeep, tagBlank:c.tagBlank};
   }
   return s.hideCols ? hideColsView(s, s.hideCols) : s;
 }
@@ -3087,7 +3132,7 @@ function buildLedgerView(s, y, ci, key){
      月度形状系数 flow/ratio 判定基于数值本身不受单位影响） */
   const view = applyUnitScaleView(ledgerBaseView(s, ci), key || '');
   const leaves = ledgerLeaves(view);
-  const KEEP = ['序号','指标维度','指标分类','指标分项','指标名称','单位'];
+  const KEEP = ['序号','指标维度','指标分类','指标分项','指标名称','指标口径','单位'];  /* 2026-12-15 按需求：台账结构列白名单加入「指标口径」（仅含该列的表显示——华润资产 05-考核/06-高质量发展；keepIdx 按源列序收集，名称后口径前天然落位） */
   const keepIdx = [];
   leaves.forEach((L,i)=>{ if(KEEP.indexOf(L.label) >= 0) keepIdx.push(i); });
   /* 截止本月末（季度表为截止本季末）的「实际」列 = 台账取数列 */
@@ -3140,7 +3185,7 @@ function buildLedgerView(s, y, ci, key){
       return nc >= 0 ? {col:nc, row:sp.row, rs:sp.rs} : null;
     }).filter(Boolean);
   }
-  return {headers, rows, levels:view.levels, spans};
+  return {headers, rows, levels:view.levels, spans, qzKeep:view.qzKeep, tagBlank:view.tagBlank};
 }
 
 /* 渲染单个台账面板：无 KPI 卡片，仅 台账头部（年度筛选+导出） + 表格 */
@@ -3158,7 +3203,7 @@ function renderLedgerPanel(key, s){
   const calIdx = (s.calibers && s.calibers.length) ? (ledgerCalSel[lk] || 0) : 0;
   const yOpts = ledgerYears().map(yy=>`<option value="${yy}"${yy===y?' selected':''}>${yy}年</option>`).join('');
   /* 台账展示层加工与固定报表一致（指标重命名 03 ROA/ROE、「其中：」组内去冗；09 遮罩仅固定报表口径，台账不遮蔽较年初；资产亿元→万元在 buildLedgerView 内换算） */
-  const view = applyQzDedup(applySheetTagView(renameSheetNames(buildLedgerView(s, y, calIdx, key), key), key), key);
+  const view = applyCaliberWrapView(applyQzDedup(applySheetTagView(renameSheetNames(buildLedgerView(s, y, calIdx, key), key), key), key), key);  /* 2026-12-15 按需求：台账口径列同步换行显示（applyCaliberWrapView 仅 asset05/asset06 生效） */
 
   let html = `
     <div class="panel-header">
@@ -3589,7 +3634,7 @@ function hideColsView(s, hideCols, src){
     const key = (L.r > 1) ? L.group : (L.group + '/' + L.label);
     if(hideCols.indexOf(key) >= 0) hidden.push(i);
   });
-  if(!hidden.length) return {headers:s.headers, rows:base.rows, levels:base.levels, spans:base.spans};
+  if(!hidden.length) return {headers:s.headers, rows:base.rows, levels:base.levels, spans:base.spans, qzKeep:base.qzKeep};
   const keep = leaves.filter((L,i)=>hidden.indexOf(i) < 0);
   const h1 = [], h2 = [];
   let i = 0;
@@ -3607,7 +3652,7 @@ function hideColsView(s, hideCols, src){
   if(spans){
     spans = spans.map(sp=>Object.assign({}, sp, {col: sp.col - hidden.filter(h=>h < sp.col).length}));
   }
-  return {headers:[h1,h2], rows:rows, levels:base.levels, spans:spans};
+  return {headers:[h1,h2], rows:rows, levels:base.levels, spans:spans, qzKeep:base.qzKeep};
 }
 
 function renderTable(s, colTypes, has, panelKey){
