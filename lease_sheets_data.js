@@ -67,12 +67,13 @@ const LEASE_SHEETS = {
     count: 25,
     levels: [0,1,1,0,0,0,0,1,1,0,0, 0,1,1,0,1,1,0,1,1,0,1,1,0,0],
     /* 2026-09-24 指标卡片：营业收入/利润总额/公司整体业务收益率/公司整体融资成本率（比率卡片数值与明细表序号13/16一致，2026-11-25 插 EVA 行后随移）；
-       同比行标签统一为「累计同比」(trendLabel)；损益卡片（营业收入/利润总额）不显示较年初(noYtd)，质效比率卡片保留较年初 */
+       同比行标签统一为「累计同比」(trendLabel)；损益卡片（营业收入/利润总额）不显示较年初(noYtd)，质效比率卡片保留较年初
+       2026-12-25 按需求：四卡同比行标签「累计同比」改「同比」(trendLabel) */
     kpi: [
-      {label:"营业收入",value:"46.80",unit:"亿元",trend:"+7.2%",ytd:"+4.8%",dir:"up",type:"",trendLabel:"累计同比",noYtd:true},
-      {label:"利润总额",value:"10.15",unit:"亿元",trend:"+9.5%",ytd:"+6.2%",dir:"up",type:"",trendLabel:"累计同比",noYtd:true},
-      {label:"公司整体业务收益率",value:"6.85",unit:"%",trend:"+0.15ppt",ytd:"+0.08ppt",dir:"up",type:"",trendLabel:"累计同比"},
-      {label:"公司整体融资成本率",value:"3.15",unit:"%",trend:"-0.22ppt",ytd:"-0.12ppt",dir:"down",type:"",trendLabel:"累计同比"}
+      {label:"营业收入",value:"46.80",unit:"亿元",trend:"+7.2%",ytd:"+4.8%",dir:"up",type:"",trendLabel:"同比",noYtd:true},
+      {label:"利润总额",value:"10.15",unit:"亿元",trend:"+9.5%",ytd:"+6.2%",dir:"up",type:"",trendLabel:"同比",noYtd:true},
+      {label:"公司整体业务收益率",value:"6.85",unit:"%",trend:"+0.15ppt",ytd:"+0.08ppt",dir:"up",type:"",trendLabel:"同比"},
+      {label:"公司整体融资成本率",value:"3.15",unit:"%",trend:"-0.22ppt",ytd:"-0.12ppt",dir:"down",type:"",trendLabel:"同比"}
     ],
     headers: [
       [{l:"指标分类",r:2},{l:"序号",r:2},{l:"指标名称",r:2},{l:"单位",r:2},{l:"指标属性标签",r:2},{l:"当月值",c:3},{l:"截至本月末",c:3},{l:"全年预算",r:2},{l:"预算达成率",r:2}],
@@ -163,10 +164,10 @@ const LEASE_SHEETS = {
       {label:"公司整体业务规模",value:"680.00",unit:"亿元",trend:"+9.5%",ytd:"+6.2%",dir:"up",type:""},
       {label:"能源电力领域规模",value:"262.00",unit:"亿元",trend:"+12.5%",ytd:"+8.0%",dir:"up",type:""},
       {label:"新赛道规模",value:"85.00",unit:"亿元",trend:"+16.5%",ytd:"+10.8%",dir:"up",type:""},
-      /* 2026-09-24：新增投放行「截至本月末(实际/同比)」恢复有值后，本卡取截至本月末口径（128.00/同比+10.5%）；较年初无值不显示该行(noYtd)；
-         同比行标签改为「累计同比」(trendLabel，同 lease01 规则) */
-      {label:"公司整体业务新增投放",value:"128.00",unit:"亿元",trend:"+10.5%",dir:"up",type:"",noYtd:true,trendLabel:"累计同比"},
-      {label:"售后回租业务规模",value:"455.00",unit:"亿元",trend:"+8.2%",ytd:"+5.2%",dir:"up",type:""},
+      /* 2026-12-25 按需求：售后回租业务规模卡改为绿色资产规模（与本表序号21行同源勾稽：152.00/+14.5%/+9.0%） */
+      {label:"绿色资产规模",value:"152.00",unit:"亿元",trend:"+14.5%",ytd:"+9.0%",dir:"up",type:""},
+      /* 2026-12-25 按需求：卡序调整——本卡移到「绿色资产规模」后；同比行标签「累计同比」改「同比」(trendLabel) */
+      {label:"公司整体业务新增投放",value:"128.00",unit:"亿元",trend:"+10.5%",dir:"up",type:"",noYtd:true,trendLabel:"同比"},
       {label:"公司整体产融协同规模",value:"68.00",unit:"亿元",trend:"+9.8%",ytd:"+6.2%",dir:"up",type:""}
     ],
     /* 2026-09-24 优化：① 指标分类/指标分项 按业务分组 rowspan 合并

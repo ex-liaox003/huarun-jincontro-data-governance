@@ -2187,7 +2187,7 @@ button.gq-sel:hover{box-shadow:0 2px 10px rgba(20,90,180,0.28);}
 <section class="view on" id="v-ins">
   <!-- ① 核心经营指标：ins01 四项全★考核（2026-11-12 按需求删除净利润，hero 区 g3→g2）；收入/利润=流量→hero+本月数趋势（规则①），ROE/EVA=比率/价值量→银行 stx 卡行（规则④，2026-11-06 补入驾驶舱） -->
   <div class="secttl"><b class="ttl">核心经营指标</b></div>
-  <div class="grid g2 row">
+  <div class="grid g3 row">
     <div class="card"><div class="chd chd-fkk">营业收入</div><div class="cbd">
       <div class="kpihero" id="in-hero-rev"></div>
       <div class="chartbox" style="height:158px"><canvas id="c-in-t-rev"></canvas></div>
@@ -2198,22 +2198,15 @@ button.gq-sel:hover{box-shadow:0 2px 10px rgba(20,90,180,0.28);}
       <div class="chartbox" style="height:158px"><canvas id="c-in-t-prof"></canvas></div>
       <div class="chartlg"><span class="lg-bar"></span>本月数<span class="lg-line"></span>月度同比</div>
     </div></div>
-    <!-- 2026-11-12 按需求：ins01 删除「净利润」指标 → 本区净利润 hero 卡（原三卡之一）随源行移除，布局 g3→g2 -->
-  </div>
-  <!-- 2026-11-27 按需求：营业收入/利润总额下新增一行两卡=保费规模、业务收入（样式与营业收入 hero 完全同款：kpihero+本月数趋势图+图例）；
-       取数=ins02 真实行——保费规模 row1（本年累计 986,500 万元）；「业务收入」台账无同名科目（问询超时按推荐方案）=ins02「佣金收入」row24 真实行取数、卡名按需求显示业务收入，如需改口径一句话可调 -->
-  <div class="grid g2 row">
     <div class="card"><div class="chd chd-fkk">保费规模</div><div class="cbd">
       <div class="kpihero" id="in-hero-prem"></div>
       <div class="chartbox" style="height:158px"><canvas id="c-in-t-prem"></canvas></div>
       <div class="chartlg"><span class="lg-bar"></span>本月数<span class="lg-line"></span>月度同比</div>
     </div></div>
-    <div class="card"><div class="chd chd-fkk">业务收入</div><div class="cbd">
-      <div class="kpihero" id="in-hero-biz"></div>
-      <div class="chartbox" style="height:158px"><canvas id="c-in-t-biz"></canvas></div>
-      <div class="chartlg"><span class="lg-bar"></span>本月数<span class="lg-line"></span>月度同比</div>
-    </div></div>
+    <!-- 2026-11-12 按需求：ins01 删除「净利润」指标 → 净利润 hero 卡随源行移除；2026-12-25 按需求：保费规模并入第一行（利润总额后），首行三卡 g2→g3 -->
+    <!-- 2026-11-27 按需求新增保费规模/业务收入两卡；2026-12-25 按需求：删除业务收入卡（ins02 佣金收入取数链路随卡移除），保费规模卡上移至第一行 -->
   </div>
+
   <!-- 2026-11-27 按需求：删除「效益与价值」小模块（ROE/EVA/融融业务总中收/市场业务净收入四卡下线；台账 ins01/ins03 数据源未动） -->
 
   <!-- 业绩指标（2026-11-16 按需求新增：参照华润银行 tab 业绩指标双表——左=高质量指标、右=考核指标；
@@ -11742,7 +11735,7 @@ function drawIns(){
   tilHero('in-hero-prof','ins01','利润总额'); tilMonthChart('c-in-t-prof','ins01','利润总额','#4d94ff','万元');
   /* 2026-11-27 按需求：新增保费规模/业务收入两 hero（ins02 万元口径；业务收入=佣金收入真实行取数、卡名覆写在 HTML chd） */
   tilHero('in-hero-prem','ins02','保费规模'); tilMonthChart('c-in-t-prem','ins02','保费规模','#4d94ff','万元');
-  tilHero('in-hero-biz','ins02','佣金收入'); tilMonthChart('c-in-t-biz','ins02','佣金收入','#4d94ff','万元');
+  /* 2026-12-25 按需求：业务收入 hero 卡删除，in-hero-biz/c-in-t-biz 渲染随卡移除 */
   /* 2026-11-12 按需求：ins01 删除「净利润」指标，hero/趋势图取数随源行移除 */
   /* 2026-11-27 按需求：「效益与价值」模块删除——insFinCard/insYtdEst 为块内私有函数随块移除（外部零引用），取数注释归档于 ins01/ins03 */
   /* ===== 业绩指标双表（2026-11-16 按需求新增，参照华润银行 tab 同名模块）=====

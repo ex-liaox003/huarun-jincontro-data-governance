@@ -903,6 +903,15 @@ button.gq-sel:hover{box-shadow:0 2px 10px rgba(20,90,180,0.28);}
 .caliber-pane.active{display:block;}
 .kpi-row.caliber-pane.active{display:grid;}
 
+/* ===== 列表上方口径标识（2026-12-25 按需求：华润银行 04-收入结构/05-成本结构=单体考核口径、06-存贷结构=单体报表口径；
+   标识外观复用 .caliber-tab.active（资产负债简表口径页签同款），原 cal-label/cal-tag 灰字+浅蓝胶囊样式退役） ===== */
+.caliber-note{display:flex; align-items:center; gap:8px; margin-bottom:12px;}
+/* ===== 列表下方口径备注（2026-12-25 按需求：01/02/04/05/06 表格后脚注） ===== */
+.caliber-remark{margin-top:10px; padding-top:8px; border-top:1px dashed var(--c-border); font-size:12px; color:var(--c-text-light); line-height:1.8;}
+.caliber-remark .rk-label{font-weight:600; color:var(--c-text);}  /* 2026-12-25 按需求：备注与内容换行显示（label/正文各占一行） */
+.caliber-remark .rk-body{margin-top:2px;}
+.caliber-remark .rk-key{color:var(--c-primary); font-weight:600;}
+
 /* ===== 指标分类筛选条（华润保险-业务指标：表头上方按分类过滤明细行） ===== */
 .cat-filter{display:flex; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:12px;}
 .cat-filter-label{font-size:13px; font-weight:600; color:var(--c-text);}
@@ -2670,13 +2679,27 @@ const QZ_FORCE_ALIGN = {
 const SHEET_TAG_WHITELIST = {
   '06': ['低成本存款占比','产融协同低成本存款余额','科技金融余额']
 };
+/* 2026-12-25 按需求：华润银行固定报表列表上方口径标识——04-收入结构/05-成本结构=单体考核口径、
+   06-存贷结构=单体报表口径。仅展示层（固定报表面板 table-card 顶部），
+   台账/驾驶舱/预算填报按源数据取数零波及 */
+const SHEET_CALIBER_NOTE = { '04':'单体考核口径', '05':'单体考核口径', '06':'单体报表口径' };
+/* 2026-12-25 按需求：华润银行固定报表列表最下方口径备注——01/02=合并报表口径释义、
+   04/05=单体考核口径释义、06=单体报表口径释义。仅展示层（table-card 底部、表格之后），
+   台账/驾驶舱零波及；名单值为备注句数组（首段「××口径」自动蓝色强调） */
+const SHEET_CALIBER_REMARK = {
+  '01': ['合并报表口径：包含村镇银行数据'],
+  '02': ['合并报表口径：包含村镇银行数据'],
+  '04': ['单体考核口径：条线考核相关指标使用该口径'],
+  '05': ['单体考核口径：条线考核相关指标使用该口径'],
+  '06': ['单体报表口径：不含村镇银行数据']
+};
 /* 2026-11-16 按需求：08-客群结构/09-风险情况「指标属性标签」列映射覆写——名单内行按指定值显示，
-   名单外一律置空（渲染 --）。08 基石客户/代发客户数 源=★|高质量指标，需求只保留「高质量」单标签。
+   名单外一律置空（渲染 --）。08 基石客户/代发客户数 源=★|高质量指标，需求只保留「高质量」单标签。2026-12-25 按需求行名改公司基石客户/零售代发客户数，键同步。
    09 需求五行为考核(★)×3+高质量×2，源标签恰好一致，此处显式固化规则（名单外源本无标签，行为不变）。
    仅展示层（固定报表），源数据不动：【预算值填报管理】/管理驾驶舱按源 ★ 取数零波及 */
 const SHEET_TAG_OVERRIDES = {
   '08': { '公司有效客户数':'高质量指标', '新增有效授信客户数':'★',
-          '基石客户':'高质量指标', '代发客户数':'高质量指标', '零售高净值客户数':'高质量指标' },
+          '公司基石客户':'高质量指标', '零售代发客户数':'高质量指标', '零售高净值客户数':'高质量指标' },
   '09': { '不良资产率':'★', '个贷不良率':'★', '不良资产处置':'★',
           '个贷不良生成率':'高质量指标', '对公新增风险管控额':'高质量指标' }  /* 2026-12-02 按需求：改名同步 */
 };
@@ -2978,6 +3001,8 @@ function renderPanel(key, s){
 
   // Data table：无数据期间表头/指标行保留，数值类单元格显示「-」
   html += `<div class="table-card">`;
+  /* 2026-12-25 按需求：名单报表列表上方口径标识（样式复用 01-资产负债简表口径页签 .caliber-tab.active 同款蓝底白字，静态 cursor:default 不可点；同日追改：删「口径：」二字仅留口径名） */
+  if(SHEET_CALIBER_NOTE[key]) html += `<div class="caliber-note"><span class="caliber-tab active" style="cursor:default"><span class="caliber-tab-name">${SHEET_CALIBER_NOTE[key]}</span></span></div>`;
   if(s.calibers){
     // 按指标口径分页签：表格上方显示口径名称，点击切换对应口径的指标明细
     html += `<div class="caliber-tabs" data-key="${key}">`;
@@ -3010,6 +3035,11 @@ function renderPanel(key, s){
     html += `<div class="table-wrap">`;
     html += renderTable(view, getColTypes(view.headers), has, key);
     html += `</div>`;
+  }
+  /* 2026-12-25 按需求：SHEET_CALIBER_REMARK 名单报表在列表最下方显示口径备注 */
+  if(SHEET_CALIBER_REMARK[key]){
+    html += SHEET_CALIBER_REMARK[key].map(t=>{ const i=t.indexOf('：');
+      return `<div class="caliber-remark"><div class="rk-label">备注：</div><div class="rk-body">${i>0?`<span class="rk-key">${t.slice(0,i)}</span>：${t.slice(i+1)}`:t}</div></div>`; }).join('');
   }
   html += `</div>`; // table-card
 
@@ -3659,6 +3689,14 @@ function hideColsView(s, hideCols, src){
 }
 
 function renderTable(s, colTypes, has, panelKey){
+  /* 2026-12-16 按需求：报表台账期间列（1月末~12月末 / 季度表 Q1~Q4）指标值**右对齐**——
+     台账为单级表头、期间列标签形如「N月末」「QN」（固定报表两级表头无此列名，天然零波及）；
+     命中的 value 列改标 num 类型 → 复用现成 num 分支（右对齐 + 千分位 2dp + --/N/A 占位同机制）。
+     仅台账表格视图（buildLedgerView 产物）命中，固定报表/分类筛选/驾驶舱零扰动 */
+  if(s.headers && s.headers.length === 1){
+    const _labs = sheetLeafLabels(s);
+    colTypes = colTypes.map((t,i)=> (t === 'value' && /^\d+月末$|^Q\d$/.test(String(_labs[i]==null?'':_labs[i]))) ? 'num' : t);
+  }
   /* 2026-11-05 按需求：页面指标仅一级（无 lv1+ 行）→ 表格加 all-lv0 标记，
      配合 CSS 取消一级行灰底（无下级对照，灰底无层级意义） */
   const allLv0 = !s.levels || s.levels.every(v=>!v);
